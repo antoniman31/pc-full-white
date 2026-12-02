@@ -2,8 +2,8 @@
   "meta": {
     "project": "PC Full White",
     "owner": "AntoniMan31",
-    "last_verified": "2026-11-28",
-    "next_verification": "2026-12-01",
+    "last_verified": "2026-12-02",
+    "next_verification": "2026-12-15",
     "currency": "EUR",
     "prime_limit": 5200,
     "pc_limit": 3775,
@@ -12,25 +12,25 @@
     "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 320 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
     "workflow_subtitle": "6 phases · Gaming · Dev Android · IA locale · Mai-Juin 2027",
     "last_run": {
-      "date": "2026-11-28",
+      "date": "2026-12-02",
       "tracked": 29,
-      "verified": 16,
-      "updated": 7,
+      "verified": 14,
+      "updated": 4,
       "searches": {
-        "used": 26,
+        "used": 24,
         "budget": 40
       }
     }
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5165.03,
-    "total_complete": 5586.21,
-    "margin_vs_prime": 34.97,
-    "pc_total": 4065.04,
-    "pc_margin": -290.04,
+    "remaining_to_buy": 5212.21,
+    "total_complete": 5633.39,
+    "margin_vs_prime": -12.21,
+    "pc_total": 4112.22,
+    "pc_margin": -337.22,
     "mobilier_2026_total": 600.31,
-    "periph_2027_remaining": 4564.72
+    "periph_2027_remaining": 4611.9
   },
   "pc_components": [
     {
@@ -46,31 +46,31 @@
           "retailer": "Grosbill",
           "url": "https://www.grosbill.com/processeur/amd-ryzen-7-9800x3d-148505.aspx",
           "price": 404.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Cybertek",
           "url": "https://www.cybertek.fr/processeur/amd-ryzen-7-9800x3d-148505.aspx",
           "price": 414.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wpr_puis_ref_est_in20025379.html",
-          "price": 455.69,
-          "seen": "2026-11-28"
+          "price": 489.99,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00650664.html",
           "price": 499.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202410210084.html",
           "price": 499.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -88,7 +88,7 @@
           "retailer": "PC&Co",
           "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
           "price": 256.9,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Amazon.fr",
@@ -116,8 +116,8 @@
         {
           "retailer": "Rue du Commerce",
           "url": "https://www.rueducommerce.fr/p/r24074098366.html",
-          "price": 886.1,
-          "seen": "2026-11-28"
+          "price": 901.51,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Amazon.fr",
@@ -132,27 +132,27 @@
       "icon": "💿",
       "name": "SSD",
       "model": "Samsung 990 PRO 2To PCIe 4.0 · 7 450 Mo/s · slot M.2_1 (PCIe 5.0 rétrocompatible)",
-      "price": 539.39,
+      "price": 579.99,
       "status": "to_buy",
       "note": "4 To écarté (597 €, pénurie NAND)",
       "offers": [
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ssd_puis_ref_est_in20014575.html",
-          "price": 539.39,
-          "seen": "2026-11-28"
+          "price": 579.99,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00512964.html",
           "price": 599.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202208170009.html",
           "price": 599.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -181,19 +181,19 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wgfx_pcie_puis_ref_est_in20027237.html",
           "price": 1699.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00666549.html",
           "price": 1739.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202502100015.html",
           "price": 1739.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -243,31 +243,31 @@
           "retailer": "Cybertek",
           "url": "https://www.cybertek.fr/alimentation/corsair-atx-850w-80-gold-rm850e-blanc-151930.aspx",
           "price": 119.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Grosbill",
           "url": "https://www.grosbill.com/alimentation/corsair-atx-850w-80-gold-rm850e-blanc-151930.aspx",
           "price": 119.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20028130.html",
-          "price": 120.89,
-          "seen": "2026-11-28"
+          "price": 129.99,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00677515.html",
           "price": 134.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202504100019.html",
           "price": 134.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -277,38 +277,38 @@
       "icon": "❄️",
       "name": "AIO",
       "model": "ARCTIC Liquid Freezer III Pro 360 A-RGB Blanc · ACFRE00188A · pâte thermique incluse",
-      "price": 97.64,
+      "price": 99.99,
       "status": "to_buy",
       "offers": [
-        {
-          "retailer": "TopAchat",
-          "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_reliq_puis_ref_est_in20028061.html",
-          "price": 97.64,
-          "seen": "2026-11-28"
-        },
         {
           "retailer": "Grosbill",
           "url": "https://www.grosbill.com/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
           "price": 99.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
+        },
+        {
+          "retailer": "TopAchat",
+          "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_reliq_puis_ref_est_in20028061.html",
+          "price": 104.99,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Cybertek",
           "url": "https://www.cybertek.fr/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
           "price": 104.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00686389.html",
           "price": 109.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202504020033.html",
           "price": 109.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -326,7 +326,7 @@
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/ARCTIC-P12-Reverse-RGB-White/dp/B0FJRXWRXF/",
           "price": 32.49,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -336,27 +336,27 @@
       "icon": "🌀",
       "name": "Ventilos BOTTOM ×3",
       "model": "ARCTIC P14 Pro Reverse A-RGB 140mm blanc → CHA_FAN 2 · ARGB n°2",
-      "price": 41.82,
+      "price": 44.97,
       "status": "to_buy",
       "note": "",
       "offers": [
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20030417.html",
-          "price": 41.82,
-          "seen": "2026-11-28"
+          "price": 44.97,
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202511060037.html",
           "price": 47.85,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00716214.html",
           "price": 47.85,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -366,27 +366,27 @@
       "icon": "🌀",
       "name": "Ventilo REAR ×1",
       "model": "ARCTIC P14 Pro A-RGB 140mm blanc → CHA_FAN 1 · ARGB n°1",
-      "price": 14.87,
+      "price": 15.95,
       "status": "to_buy",
       "note": "Pas de version Reverse du BioniX pour l'instant — veille en cours",
       "offers": [
         {
-          "retailer": "TopAchat",
-          "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20029261.html",
-          "price": 14.87,
-          "seen": "2026-11-28"
-        },
-        {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202507240019.html",
           "price": 15.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00699283.html",
           "price": 15.95,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
+        },
+        {
+          "retailer": "TopAchat",
+          "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20029261.html",
+          "price": 15.99,
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -566,7 +566,7 @@
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Xiaomi-Gaming-Monitor-7-5mm-Desktop/dp/B0D1W426NX/",
           "price": 134.65,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Darty",
@@ -623,7 +623,7 @@
           "retailer": "ONKRON",
           "url": "https://onkron.fr/products/g160-blanc-support-de-bureau-pour-2-ecrans-pc-de-13-a-32-et-10-kg-max-chacun",
           "price": 60.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         },
         {
           "retailer": "Darty",
@@ -734,7 +734,7 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-70335189/",
           "price": 169,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -750,7 +750,7 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-50563752/",
           "price": 50,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -766,7 +766,7 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-79628017/",
           "price": 89.98,
-          "seen": "2026-11-28"
+          "seen": "2026-12-02"
         }
       ]
     },
@@ -948,15 +948,9 @@
       "offers": [
         {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=catalogid:1715346999820025305,productid:8320686469990999751,headlineOfferDocid:14844819517850166108,imageDocid:3700059240912156317,gpcid:15651883121602127382,mid:576462827612459855,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 6.99,
-          "seen": "2026-11-15"
-        },
-        {
-          "retailer": "Leroy Merlin France (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=catalogid:18087523551509579,productid:6811625908894191525,headlineOfferDocid:7249127477579192162,imageDocid:9212071651921305568,gpcid:1505601337374874426,mid:576462531724920341,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 11.76,
-          "seen": "2026-11-15"
+          "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=productid:114417531864378830,headlineOfferDocid:114417531864378830,imageDocid:3151219232061491351,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 8.79,
+          "seen": "2026-12-02"
         }
       ]
     }
@@ -1408,6 +1402,12 @@
       "label": "28/11",
       "pc_total": 4065,
       "budget_total": 5586
+    },
+    {
+      "date": "2026-12-02",
+      "label": "02/12",
+      "pc_total": 4112,
+      "budget_total": 5633
     }
   ],
   "price_history_components": [
@@ -1419,10 +1419,10 @@
       "trend": "up",
       "series": [
         367,
-        363,
         489.99,
         489.99,
         544.99,
+        404.99,
         404.99,
         404.99,
         404.99
@@ -1439,11 +1439,11 @@
       "trend": "down",
       "series": [
         270,
-        290,
         283.9,
         283.9,
         252.9,
         252.9,
+        256.9,
         256.9,
         256.9
       ],
@@ -1459,8 +1459,8 @@
       "trend": "up",
       "series": [
         549,
-        535,
         652.52,
+        669.84,
         669.84,
         669.84,
         669.84,
@@ -1474,18 +1474,18 @@
     {
       "component": "SSD (4To réf. → 990 PRO 2To)",
       "ref": 570,
-      "current": 539.39,
-      "evolution": -30.61,
-      "trend": "down",
+      "current": 579.99,
+      "evolution": 9.99,
+      "trend": "up",
       "series": [
         570,
-        672,
         469.99,
         469.99,
         529.99,
         529.99,
         529.99,
-        539.39
+        539.39,
+        579.99
       ],
       "refs": [
         "ssd"
@@ -1499,10 +1499,10 @@
       "trend": "up",
       "series": [
         1079,
-        1479,
         1469.99,
         1469.99,
         1469.99,
+        1699.99,
         1699.99,
         1699.99,
         1699.99
@@ -1519,7 +1519,7 @@
       "trend": "up",
       "series": [
         99.9,
-        100,
+        126.92,
         126.92,
         126.92,
         126.92,
@@ -1539,12 +1539,12 @@
       "trend": "up",
       "series": [
         99,
-        100,
         129.99,
         129.99,
         129.99,
         129.99,
         129.99,
+        119.99,
         119.99
       ],
       "refs": [
@@ -1554,18 +1554,18 @@
     {
       "component": "AIO LF III Pro 360",
       "ref": 99.75,
-      "current": 97.64,
-      "evolution": -2.11,
-      "trend": "down",
+      "current": 99.99,
+      "evolution": 0.24,
+      "trend": "stable",
       "series": [
         99.75,
-        100,
         99.99,
         99.99,
         99.99,
         99.99,
         99.99,
-        97.64
+        97.64,
+        99.99
       ],
       "refs": [
         "aio"
@@ -1574,18 +1574,18 @@
     {
       "component": "Ventilos P12/P14 Pro",
       "ref": 76,
-      "current": 88.29,
-      "evolution": 12.29,
+      "current": 92.52,
+      "evolution": 16.52,
       "trend": "up",
       "series": [
         76,
-        76,
         92.7,
         92.7,
         92.7,
         92.52,
         92.52,
-        88.29
+        88.29,
+        92.52
       ],
       "refs": [
         "ventilos_side",
@@ -1658,23 +1658,23 @@
   ],
   "price_history_dates": [
     "Réf.",
-    "30/09",
     "21/10",
     "24/10",
     "01/11",
     "13/11",
     "15/11",
-    "28/11"
+    "28/11",
+    "02/12"
   ],
   "price_history_total_series": [
     3249,
-    3773,
     3877,
     3894,
     3978,
     4068,
     4072,
-    4065
+    4065,
+    4112
   ],
   "purchase_recap": [
     {
@@ -1716,7 +1716,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4065.04,
+      "price": 4112.22,
       "refs": [
         "pc_total"
       ]
