@@ -10,7 +10,7 @@ const src = readFileSync(new URL("../../site/app.js", import.meta.url), "utf-8")
 const blocs = [...src.matchAll(/\/\/ >>> logique pure[^\n]*\n([\s\S]*?)\n\/\/ <<< fin logique pure/g)].map((m) => m[1]);
 assert.ok(blocs.length >= 4, `blocs de logique pure trouvés : ${blocs.length}`);
 const L = vm.runInNewContext(
-  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic })",
+  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic, tuilesDeFiche, nombresUnites, ecartsFiche })",
   {},
 );
 const BASE = JSON.parse(readFileSync(new URL("../../scraper/tests/fixtures/prices_baseline.json", import.meta.url), "utf-8"));
@@ -161,3 +161,37 @@ test("estDoubleClic : deux appuis à moins de 350 ms, pas un seul ni deux trop e
   assert.equal(L.estDoubleClic(1000, 1350), false);
   assert.equal(L.estDoubleClic(1000, 900), false);   // une horloge qui recule ne compte pas
 });
+
+const fiche = (...lignes) => ({ groupes: [{ titre: "T", lignes }] });
+
+test("tuilesDeFiche : trois chiffres clés par type de produit, tirés des libellés de la fiche", () => {
+  const cpu = fiche(["Nombre de core", "8"], ["Nombre de Threads", "16"], ["Fréquence en mode Turbo", "5.2 GHz"], ["TDP", "120 W"]);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", cpu)), [{ n: "8 / 16", u: "cœurs / threads" }, { n: "5.2 GHz", u: "boost" }, { n: "120 W", u: "TDP" }]);
+  const aio = fiche(["Compatibilité radiateur AIO", "Radiateur 360 mm · Radiateur 240 mm"], ["Vitesse de rotation maxi", "3000 RPM"], ["Débit d'air maxi", "77 CFM"]);
+  assert.equal(L.tuilesDeFiche("aio", aio)[0].n, "360 mm");                  // le premier format, pas la phrase entière
+});
+
+test("tuilesDeFiche : une tuile absente est omise, moins de deux tuiles = aucune, produit inconnu = aucune", () => {
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", fiche(["TDP", "120 W"], ["Nombre de core", "8"]))), []);   // cœurs sans threads, boost absent : une seule tuile, donc aucune
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", fiche(["TDP", "120 W"]))), []);
+  assert.deepEqual(json(L.tuilesDeFiche("clavier", fiche(["TDP", "120 W"], ["Nombre de core", "8"]))), []);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", null)), []);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", { groupes: "x" })), []);
+});
+
+test("nombresUnites : espaces de milliers, virgule décimale et unités collées sont reconnus", () => {
+  const n = (t) => [...L.nombresUnites(t).keys()].sort();
+  assert.deepEqual(n("7 450 Mo/s · 2To · 140mm · 5,2 GHz · 850W"), ["140 mm", "2 to", "5.2 ghz", "7450 mo/s", "850 w"]);
+  assert.deepEqual(n("PCIe 4.0 · 8c/16t · 12V-2x6"), []);                  // pas d'unité : ignoré
+  assert.deepEqual(n("2 GB de cache"), []);                                  // « GB » n'est pas « g » : le (?![a-z/]) l'empêche
+});
+
+test("ecartsFiche : un chiffre écrit à la main absent de la fiche est signalé, jamais l'inverse", () => {
+  const f = fiche(["Fréquence CPU", "4.7 GHz"], ["Fréquence en mode Turbo", "5.2 GHz"], ["Vitesse en lecture", "7450 Mo/s"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "Ryzen · 4.7/5.2 GHz", fiche: f })), []);
+  assert.deepEqual(json(L.ecartsFiche({ model: "SSD · 7 450 Mo/s", fiche: f })), []);        // « 7 450 » = « 7450 »
+  assert.deepEqual(json(L.ecartsFiche({ model: "Ryzen · 5.5 GHz", fiche: f })), ["5.5 GHz"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "Écran", specs: { Dalle: "IPS · 144 Hz · 1 ms" }, fiche: f })), ["144 Hz", "1 ms"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "5.5 GHz" })), []);                           // sans fiche : rien à comparer
+});
+

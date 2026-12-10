@@ -1514,15 +1514,26 @@ function offersHTML(item) {
   const offers = (item.offers || []).filter(o => /^https:\/\//.test(o.url))
     .sort((a, b) => (a.price == null) - (b.price == null) || (a.price || 0) - (b.price || 0));
   if (!offers.length) return "";
-  const links = offers.map(o => `
-    <a class="offer-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="offer-shop">${esc(o.retailer)}</span>
-      <span class="offer-price">${o.price == null ? "prix sur le site" : fmtEURprecise(o.price)}</span>
+  const meilleur = typeof offers[0].price === "number" ? offers[0].price : null;
+  const lien = (o, i) => {
+    const prix = typeof o.price === "number" ? o.price : null;
+    const best = i === 0 && prix !== null, ecart = prix !== null && meilleur !== null && !best ? prix - meilleur : 0;
+    const barre = prix !== null && meilleur !== null && !best ? `<span class="offer-bar" aria-hidden="true"><i style="width:${Math.max(40, Math.round(meilleur / prix * 100))}%"></i></span>` : "";
+    return `
+    <a class="offer-link${best ? " offer-best" : ""}" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="offer-shop">${best ? '<span class="offer-tag">Meilleur prix</span>' : ""}${esc(o.retailer)}${barre}</span>
+      <span class="offer-price">${prix === null ? "prix sur le site" : fmtEURprecise(prix)}</span>
+      <span class="offer-delta">${ecart > 0 ? `+${Math.round(ecart)} €<span class="sr-only"> de plus que le moins cher</span>` : ""}</span>
       <span class="offer-seen">${o.seen ? "vu le " + esc(o.seen.split("-").reverse().join("/")) : ""}</span>
       <span aria-hidden="true">${ICO("out")}</span>
       <span class="sr-only">, s'ouvre dans un nouvel onglet</span>
-    </a>`).join("");
-  return `<div class="item-offers"><p class="item-section-title">Où acheter (${offers.length})<span class="sr-only"> : ${esc(item.name)}</span></p><div class="offer-list">${links}</div></div>`;
+    </a>`;
+  };
+  // Trois offres visibles ; les suivantes derrière un bouton natif (<details>), sans script.
+  const visibles = offers.slice(0, 3).map((o, i) => lien(o, i)).join("");
+  const autres = offers.length > 3
+    ? `<details class="offer-more"><summary>Voir les ${offers.length - 3} autres</summary>${offers.slice(3).map((o, i) => lien(o, i + 3)).join("")}</details>` : "";
+  return `<div class="item-offers"><p class="item-section-title">Où acheter (${offers.length})<span class="sr-only"> : ${esc(item.name)}</span></p><div class="offer-list">${visibles}${autres}</div></div>`;
 }
 
 // Les articles se présentent en cartes repliables : une ligne (nom, modèle abrégé, prix), puis,
@@ -1596,6 +1607,45 @@ function specsHTML(item) {
   return `<p class="item-section-title">Caractéristiques<span class="sr-only"> : ${esc(item.name)}</span></p><div class="spec-grid">${rows}</div>`;
 }
 
+// >>> logique pure testée par tests/unit/logique.mjs
+// Trois chiffres clés par type de produit, lus dans la fiche technique (libellés LDLC). Une tuile absente de la fiche est
+// simplement omise ; moins de deux tuiles, on n'en montre aucune (les pastilles de la ligne courte restent).
+const TUILES = {
+  cpu: [{ u: "cœurs / threads", k: [/^nombre de core/i, /^nombre de threads/i], sep: " / " }, { u: "boost", k: [/^fréquence en mode turbo/i] }, { u: "TDP", k: [/^tdp$/i] }],
+  ssd: [{ u: "capacité", k: [/^capacité$/i] }, { u: "lecture", k: [/^vitesse en lecture/i] }, { u: "écriture", k: [/^vitesse en écriture/i] }],
+  gpu: [{ u: "mémoire", k: [/^taille mémoire vidéo/i] }, { u: "boost", k: [/^fréquence boostée/i] }, { u: "consommation", k: [/^consommation/i] }],
+  boitier: [{ u: "GPU max", k: [/^longueur max\. carte graphique/i] }, { u: "ventirad max", k: [/^hauteur max\. ventilateur cpu/i] }, { u: "alim max", k: [/^longueur max\. alimentation/i] }],
+  alim: [{ u: "puissance", k: [/^puissance$/i] }, { u: "modularité", k: [/^modularité/i] }, { u: "certification", k: [/^norme\(s\) 80 plus/i] }],
+  aio: [{ u: "radiateur", k: [/^compatibilité radiateur aio/i], re: /\d+\s*mm/ }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }],
+};
+TUILES.ventilos_bottom = TUILES.ventilo_rear = TUILES.ventilos_side = [{ u: "diamètre", k: [/^diamètre ventilateur/i] }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }];
+function tuilesDeFiche(id, fiche) {
+  if (!fiche || !Array.isArray(fiche.groupes) || !TUILES[id]) return [];
+  const lignes = fiche.groupes.flatMap(g => Array.isArray(g.lignes) ? g.lignes : []);
+  const out = [];
+  for (const t of TUILES[id]) {
+    const vals = t.k.map(re => { const l = lignes.find(([k]) => re.test(k)); const v = l ? String(l[1]) : ""; return t.re ? ((v.match(t.re) || [""])[0]) : v; });
+    if (vals.every(Boolean)) out.push({ n: vals.join(t.sep || ""), u: t.u });
+  }
+  return out.length >= 2 ? out : [];
+}
+// Nombres suivis d'une unité (« 7 450 Mo/s », « 140mm », « 5.2 GHz ») : de quoi comparer une description écrite à la main à la fiche.
+const UNITES_FICHE = "mo/s|go/s|mt/s|gbps|ghz|mhz|khz|hz|mm|cm|ms|rpm|cfm|kg|go|to|mo|w|g";
+function nombresUnites(texte) {
+  const re = new RegExp(`(\\d{1,3}(?:[ \\u00a0]\\d{3})+|\\d+)(?:[.,](\\d+))?\\s*(${UNITES_FICHE})(?![a-z/])`, "gi");
+  const out = new Map();
+  for (const m of String(texte).matchAll(re)) out.set(`${m[1].replace(/[ \u00a0]/g, "")}${m[2] ? "." + m[2] : ""} ${m[3].toLowerCase()}`, m[0].trim());
+  return out;
+}
+// Chiffres de la description (modèle, caractéristiques) qui ne figurent dans aucune ligne de la fiche : à vérifier.
+function ecartsFiche(item) {
+  if (!item || !item.fiche || !Array.isArray(item.fiche.groupes)) return [];
+  const fiche = nombresUnites(item.fiche.groupes.flatMap(g => g.lignes || []).map(([k, v]) => `${k} ${v}`).join(" · "));
+  const ecrit = nombresUnites([item.model || "", ...Object.values(item.specs || {})].join(" · "));
+  return [...ecrit].filter(([cle]) => !fiche.has(cle)).map(([, brut]) => brut);
+}
+// <<< fin logique pure
+
 // Fiche technique complète lue par le relevé (scraper/specs.py), repliée par défaut : elle compte souvent 20 à 50 lignes. Elle vient
 // du web, donc chaque texte est échappé et l'adresse n'est reprise que si elle est en https. Sans fiche, la carte le dit au lieu de se taire.
 function ficheHTML(item) {
@@ -1613,6 +1663,21 @@ function ficheHTML(item) {
   const origine = https(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la fiche<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
   return `<details class="fiche"><summary>Fiche technique complète · ${total} lignes</summary><div class="fiche-in">${groupes}`
     + `<p class="item-hint">Fiche ${esc(f.source)} lue le ${esc(formatDateFR(f.date))}. ${origine}</p></div></details>`;
+}
+
+function tuilesHTML(item) {
+  if (item.local) return "";
+  const t = tuilesDeFiche(item.id, item.fiche);
+  return t.length ? `<div class="tuiles">${t.map(x => `<div class="tuile"><span class="tuile-n">${esc(x.n)}</span><span class="tuile-u">${esc(x.u)}</span></div>`).join("")}</div>` : "";
+}
+function ecartHTML(item) {
+  if (item.local) return "";
+  const e = ecartsFiche(item).slice(0, 3);
+  return e.length ? `<p class="item-ecart">${ICO("alert")} Description à vérifier : ${e.map(x => `« ${esc(x)} »`).join(", ")} ${e.length > 1 ? "n'apparaissent" : "n'apparaît"} dans aucune ligne de la fiche.</p>` : "";
+}
+function usageHTML(item) {
+  return typeof item.usage === "string" && item.usage.trim()
+    ? `<p class="item-section-title">Mon installation<span class="sr-only"> : ${esc(item.name)}</span></p><p class="item-usage">${esc(item.usage)}</p>` : "";
 }
 
 // Variation depuis le dernier relevé précédent, pour les articles qui ont leur propre ligne dans
@@ -1633,6 +1698,7 @@ function cardHTML(item) {
   item = { icon: item.specs && item.role ? "🖥️" : "📦", ...item };   // les écrans n'ont pas d'icône dans les données
   const bought = item.status === "bought", owned = item.status === "owned_external";
   const f = factsOf(item);
+  const tuiles = tuilesHTML(item);        // trois chiffres clés tirés de la fiche : ils remplacent alors les pastilles du modèle
   const open = state.open.has(item.id) || state.editing === item.id || state.editingItem === item.id;
   return `
     <details class="item-card${bought || owned ? " is-done" : ""}" data-card="${esc(item.id)}"${open ? " open" : ""}>
@@ -1646,10 +1712,13 @@ function cardHTML(item) {
         <span class="chev" aria-hidden="true">${ICO("expand")}</span>
       </summary>
       <div class="item-body">
-        ${f.chips.length ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
+        ${f.chips.length && !tuiles ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
         ${f.note ? `<p class="item-note">${esc(f.note)}</p>` : ""}
         ${verifNoteHTML(item)}
-        ${specsHTML(item)}${ficheHTML(item)}${offersHTML(item)}${buyHTML(item)}
+        <div class="item-cols">
+          <div class="item-col-a">${tuiles}${offersHTML(item)}${buyHTML(item)}</div>
+          <div class="item-col-b">${specsHTML(item)}${ecartHTML(item)}${ficheHTML(item)}${usageHTML(item)}</div>
+        </div>
       </div>
     </details>`;
 }

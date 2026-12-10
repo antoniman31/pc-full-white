@@ -109,6 +109,8 @@ def main() -> int:
                     date_ok = False
                 if not date_ok or v.get("etat") not in VERIF_ETATS or ("raison" in v and not isinstance(v["raison"], str)):
                     err(f"{sec}/{ident} : verif invalide ({v!r})")
+            if "usage" in it and (not isinstance(it["usage"], str) or not it["usage"].strip() or len(it["usage"]) > 300):
+                err(f"{sec}/{ident} : usage doit être un texte de 300 caractères au plus ({it['usage']!r})")
             if "fiche" in it and not fiche_valide(it["fiche"]):
                 err(f"{sec}/{ident} : fiche technique invalide (source, adresse https, date ISO, groupes de lignes [libellé, valeur] attendus)")
             for o in it.get("offers", []):
