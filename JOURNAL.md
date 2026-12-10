@@ -151,3 +151,13 @@ Constat d'Antoni : le relevé ne vérifie pas tous les prix. Mesuré sur 23 arti
 - Sans clé SerpApi, un article qu'on ne trouve que par recherche est dit « recherches désactivées », pas « sans source », et son état n'est pas écrasé.
 - Corrigé en route : la mention de fraîcheur ne passait pas à la ligne et poussait le chevron hors de la carte à 360 px et texte à 200 % (test ajouté, vu échouer avant).
 - Reste (PR suivante, avec Antoni) : sources pour boîtier, ventilos SIDE, G Pro 27Qi, lampe, velcro, clips, OS, support MSI, et deux articles précis à la place de « outils de montage ».
+
+### Sources pour les prix non vérifiés — 10/12/2026
+
+Suite de « Chaque prix dit s'il est vérifié » : recherche de fiches directes pour les articles sans confirmation possible (mode `--discover`, 46 recherches chez LDLC, Grosbill, Cybertek, Alternate, Rue du Commerce, Pixmania, Boulanger, Infomax). Résultat mesuré : 2 fiches valides, toutes deux chez Pixmania. LDLC, Grosbill et Infomax interdisent leurs pages de recherche par `robots.txt` (non contourné), Rue du Commerce ne répond pas, Boulanger renvoie une erreur HTTP.
+
+- G Pro 27Qi : fiche Pixmania ajoutée (327,26 € lus, budget 296,53 €).
+- Lampe : la fiche Pixmania (226,15 € pour 57,12 €) n'est pas retenue : hors de la plage du relevé (0,5 à 2 fois le prix actuel), elle ne confirmerait rien.
+- OS (Windows 11 Pro, toutes offres, au moins cher — choix d'Antoni, même avec le risque de clés du marché gris) et support MSI : entrées de recherche SerpApi. Le budget compte l'OS à 10 € ; les offres de détail normales sont bien plus chères et seront écartées comme « hors plage ».
+- Un test vérifie que tout article suivi a une fiche directe ou une recherche (seul `outils_montage` n'en a pas encore : deux produits à choisir).
+- Non vérifiable ici : les recherches SerpApi (pas de clé dans ce conteneur) ; elles se jugent au prochain relevé.

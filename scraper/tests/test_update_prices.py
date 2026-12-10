@@ -156,6 +156,19 @@ class Passage(unittest.TestCase):
         self.assertEqual(gpu["verif"], {"date": "2026-10-15", "etat": "verifie"})   # rien n'a été vérifié : on ne l'écrase pas
         self.assertIn("SerpApi", render_report(res))
 
+    def test_les_vraies_sources_couvrent_tout_article_suivi_par_une_fiche_ou_une_recherche(self):
+        """Décision d'Antoni (10/12/2026) : vraiment tous les prix suivis. Un article suivi sans fiche ni recherche
+        reste « sans source » : seuls les outils de montage (deux produits à choisir) sont encore dans ce cas."""
+        import json as _json
+        from update_prices import SOURCES_FILE, PRICES_FILE, load_sources
+        data = _json.loads(PRICES_FILE.read_text(encoding="utf-8"))
+        cfg = load_sources(SOURCES_FILE, data)["items"]           # lève une erreur si un identifiant est inconnu
+        sans = [i for i, _ in tracked_items(data)
+                if not [x for x in cfg.get(i, {}).get("sources", []) if not x.get("link_only")] and not cfg.get(i, {}).get("query")]
+        self.assertEqual(sorted(sans), ["outils_montage"])
+        for i in ("os", "support_msi"):
+            self.assertTrue(cfg[i]["match"] and cfg[i]["query"], i)
+
     def test_un_releve_tout_verifie_n_a_pas_de_section_non_verifies(self):
         d = load_data()
         f, _, _ = make_fetcher({"https://a.fr/cpu": product_html("Ryzen 7 9800X3D", "459.9"), "https://b.fr/cpu": product_html("Ryzen 7 9800X3D", "460")})

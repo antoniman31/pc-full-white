@@ -363,6 +363,13 @@
           "retailer": "cdiscount",
           "url": "https://www.cdiscount.com/informatique/ecrans-informatiques/xiaomi-monitor-gaming-g-pro/f-10732-aaczm78275.html",
           "link_only": true
+        },
+        {
+          "retailer": "pixmania",
+          "url": "https://www.pixmania.com/fr/fr/moniteur-de-jeu-mini-led-xiaomi-g-pro-27qi-2026-ela6394eu-655676.html",
+          "name": "Moniteur de jeu mini LED Xiaomi G PRO 27QI 2026 ela6394eu",
+          "seen": "2026-12-10",
+          "price": 327.26
         }
       ]
     },
@@ -539,6 +546,35 @@
       ],
       "qty": 1,
       "reference": "Produit de référence validé par Antoni le 21/10/2026."
+    },
+    "os": {
+      "match": [
+        "windows 11",
+        "pro"
+      ],
+      "exclude": [
+        "famille|home",
+        "mise a jour|upgrade",
+        "serveur|server",
+        "education|enterprise|entreprise",
+        "licence 2|lot de|x2|2x"
+      ],
+      "qty": 1,
+      "min_sources": 2,
+      "discover": false,
+      "query": "Windows 11 Pro licence OEM 64 bits",
+      "sources": []
+    },
+    "support_msi": {
+      "match": [
+        "otuiaim"
+      ],
+      "exclude": [],
+      "qty": 1,
+      "min_sources": 1,
+      "discover": false,
+      "query": "otuiaim support rangement sous bureau acier 3 pièces",
+      "sources": []
     }
   }
 }
