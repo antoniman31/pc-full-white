@@ -75,6 +75,165 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00650664.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "AMD Ryzen 7 9800X3D (4.7 GHz / 5.2 GHz)"
+              ],
+              [
+                "Marque",
+                "AMD"
+              ],
+              [
+                "Modèle",
+                "100-100001084WOF"
+              ]
+            ]
+          },
+          {
+            "titre": "Principales caractéristiques",
+            "lignes": [
+              [
+                "Modèle de processeur",
+                "AMD Ryzen 7"
+              ],
+              [
+                "Support du processeur",
+                "AMD AM5"
+              ],
+              [
+                "Fréquence CPU",
+                "4.7 GHz"
+              ],
+              [
+                "Fréquence en mode Turbo",
+                "5.2 GHz"
+              ],
+              [
+                "Nombre de core",
+                "8"
+              ],
+              [
+                "Nombre de Threads",
+                "16"
+              ],
+              [
+                "Plateforme (Proc.)",
+                "AMD Zen 5"
+              ]
+            ]
+          },
+          {
+            "titre": "IA",
+            "lignes": [
+              [
+                "AI Ready",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Architecture",
+            "lignes": [
+              [
+                "Nom du core",
+                "Granite Ridge AM5"
+              ],
+              [
+                "Finesse de gravure",
+                "4 nm"
+              ],
+              [
+                "TDP",
+                "120 W"
+              ],
+              [
+                "Cache L1",
+                "512 ko"
+              ],
+              [
+                "Cache L2",
+                "8 Mo"
+              ],
+              [
+                "Cache L3",
+                "96 Mo"
+              ],
+              [
+                "Compatibilité chipset carte mère",
+                "AMD B650 · AMD B650E · AMD X670 · AMD X670E · AMD X870 · AMD X870E · AMD B840 · AMD B850 · AMD A620"
+              ]
+            ]
+          },
+          {
+            "titre": "Chipset graphique",
+            "lignes": [
+              [
+                "Contrôleur graphique intégré",
+                "Oui"
+              ],
+              [
+                "Chipset graphique",
+                "AMD Radeon Graphics"
+              ]
+            ]
+          },
+          {
+            "titre": "Contrôleur mémoire",
+            "lignes": [
+              [
+                "Contrôleur mémoire",
+                "DDR5"
+              ],
+              [
+                "Type de contrôleur mémoire",
+                "Dual Channel"
+              ],
+              [
+                "Fréquence(s) Mémoire",
+                "DDR5 5200 MHz · DDR5 3600 MHz · DDR5 5600 MHz"
+              ]
+            ]
+          },
+          {
+            "titre": "Technologies avancées",
+            "lignes": [
+              [
+                "Virtualisation",
+                "AMD Virtualization (AMD-V)"
+              ]
+            ]
+          },
+          {
+            "titre": "Conditionnement",
+            "lignes": [
+              [
+                "Utilisation type",
+                "Ordinateur de bureau"
+              ],
+              [
+                "Gamer",
+                "Oui"
+              ],
+              [
+                "Version Boîte",
+                "Oui"
+              ],
+              [
+                "Ventilateur fourni",
+                "Non"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -164,6 +323,125 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00512964.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Samsung SSD 990 PRO M.2 PCIe NVMe 2 To"
+              ],
+              [
+                "Marque",
+                "Samsung"
+              ],
+              [
+                "Modèle",
+                "MZ-V9P2T0BW"
+              ]
+            ]
+          },
+          {
+            "titre": "Principales caractéristiques",
+            "lignes": [
+              [
+                "Interface avec l'ordinateur",
+                "M.2 - PCI-E 4.0 4x"
+              ],
+              [
+                "Format de Disque",
+                "M.2"
+              ],
+              [
+                "Format M.2",
+                "M.2 2280"
+              ],
+              [
+                "Dissipateur thermique",
+                "Non"
+              ],
+              [
+                "Type de refroidissement",
+                "Aucun"
+              ],
+              [
+                "Capacité",
+                "2 To"
+              ],
+              [
+                "Taille du cache",
+                "2 Go"
+              ],
+              [
+                "Type de mémoire Flash",
+                "TLC (Triple-Level Cell)"
+              ],
+              [
+                "NVMe",
+                "Oui"
+              ],
+              [
+                "Compatible PS5",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Performances",
+            "lignes": [
+              [
+                "Vitesse en lecture",
+                "7450 Mo/s"
+              ],
+              [
+                "Vitesse en écriture",
+                "6900 Mo/s"
+              ],
+              [
+                "IOPS en lecture",
+                "1200000"
+              ],
+              [
+                "IOPS en écriture",
+                "1550000"
+              ],
+              [
+                "Endurance",
+                "1200 ToE"
+              ],
+              [
+                "Compatible TRIM",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Caractéristiques physiques",
+            "lignes": [
+              [
+                "Couleur",
+                "Noir"
+              ],
+              [
+                "Largeur",
+                "22 mm"
+              ],
+              [
+                "Hauteur",
+                "2.38 mm"
+              ],
+              [
+                "Profondeur",
+                "80 mm"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -208,6 +486,197 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00666549.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G"
+              ],
+              [
+                "Marque",
+                "Gigabyte"
+              ],
+              [
+                "Modèle",
+                "GV-N507TEAGLEOC ICE-16GD"
+              ]
+            ]
+          },
+          {
+            "titre": "Chipset graphique",
+            "lignes": [
+              [
+                "Chipset graphique",
+                "NVIDIA GeForce RTX 5070 Ti"
+              ],
+              [
+                "GPU series",
+                "NVIDIA GeForce RTX 50 series"
+              ],
+              [
+                "Marque du GPU",
+                "NVIDIA"
+              ],
+              [
+                "Fréquence boostée",
+                "2542 MHz"
+              ],
+              [
+                "Overclockée",
+                "Oui"
+              ],
+              [
+                "Bus",
+                "PCI Express 5.0 16x"
+              ]
+            ]
+          },
+          {
+            "titre": "Mémoire",
+            "lignes": [
+              [
+                "Taille mémoire vidéo",
+                "16 Go"
+              ],
+              [
+                "Interface mémoire",
+                "256 bit(s)"
+              ],
+              [
+                "Vitesse mémoire vidéo",
+                "28 Gbps"
+              ],
+              [
+                "Type de mémoire",
+                "GDDR7"
+              ]
+            ]
+          },
+          {
+            "titre": "Architecture",
+            "lignes": [
+              [
+                "Processeurs de flux",
+                "8960"
+              ],
+              [
+                "AI Ready",
+                "Oui"
+              ],
+              [
+                "Support Direct X (version)",
+                "12"
+              ]
+            ]
+          },
+          {
+            "titre": "Spécifications techniques",
+            "lignes": [
+              [
+                "Multi-GPU",
+                "Aucun"
+              ]
+            ]
+          },
+          {
+            "titre": "Affichage",
+            "lignes": [
+              [
+                "Résolution en jeu optimale",
+                "Jusqu'à 4K"
+              ],
+              [
+                "VR Ready (réalité virtuelle)",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Connectique",
+            "lignes": [
+              [
+                "Sorties vidéo",
+                "1 X HDMI Femelle · 3 X DisplayPort Femelle"
+              ],
+              [
+                "Nombre d'écran(s)",
+                "4"
+              ],
+              [
+                "Norme HDMI",
+                "HDMI 2.1b"
+              ],
+              [
+                "Norme DisplayPort",
+                "DisplayPort 2.1b"
+              ],
+              [
+                "Connecteur(s) alimentation",
+                "1 X PCI Express 16 Broches"
+              ]
+            ]
+          },
+          {
+            "titre": "Design",
+            "lignes": [
+              [
+                "Type de refroidissement",
+                "Actif (fansink)"
+              ],
+              [
+                "Consommation",
+                "300 W"
+              ],
+              [
+                "Low profile",
+                "Non"
+              ],
+              [
+                "Format",
+                "Dual Slot"
+              ],
+              [
+                "Nombre de slots PCI",
+                "2.5"
+              ],
+              [
+                "LED",
+                "Oui"
+              ],
+              [
+                "LED RGB",
+                "Oui"
+              ],
+              [
+                "Longueur",
+                "304 mm"
+              ],
+              [
+                "Largeur",
+                "126 mm"
+              ],
+              [
+                "Epaisseur",
+                "50 mm"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Utilisation",
+                "Gamer NVIDIA RTX"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -244,6 +713,237 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00661921.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Antec C8 Aluminium White (Aluminium/Blanc)"
+              ],
+              [
+                "Marque",
+                "Antec"
+              ],
+              [
+                "Modèle",
+                "0-761345-10093-9"
+              ]
+            ]
+          },
+          {
+            "titre": "Principales caractéristiques",
+            "lignes": [
+              [
+                "Longueur max. carte graphique",
+                "440 mm"
+              ],
+              [
+                "Hauteur max. ventilateur CPU",
+                "175 mm"
+              ],
+              [
+                "Longueur max. alimentation",
+                "210 mm"
+              ],
+              [
+                "Format Alimentation",
+                "ATX/EPS"
+              ],
+              [
+                "Format du boitier",
+                "Grand Tour"
+              ],
+              [
+                "Utilisation",
+                "Gamer"
+              ],
+              [
+                "Matériau",
+                "Acier · Verre Trempé · ABS (Plastique)"
+              ],
+              [
+                "Format de carte mère",
+                "E-ATX · Mini ITX · Micro ATX · ATX"
+              ],
+              [
+                "Alimentation Fournie",
+                "Non"
+              ]
+            ]
+          },
+          {
+            "titre": "Conception",
+            "lignes": [
+              [
+                "Système de fixation sans vis",
+                "Non"
+              ],
+              [
+                "Couleur du boîtier",
+                "Blanc"
+              ],
+              [
+                "Couleur de la facade",
+                "Aluminium"
+              ],
+              [
+                "Filtres à poussiere",
+                "1"
+              ],
+              [
+                "Ecran intégré",
+                "Non"
+              ],
+              [
+                "Façade Mesh",
+                "Non"
+              ],
+              [
+                "Fenêtre",
+                "Oui"
+              ],
+              [
+                "Verre trempé",
+                "Oui"
+              ],
+              [
+                "Aquarium (vue panoramique)",
+                "Oui"
+              ],
+              [
+                "LED RGB",
+                "Non"
+              ],
+              [
+                "LED ARGB",
+                "Non"
+              ],
+              [
+                "Compatible Watercooling",
+                "Oui"
+              ],
+              [
+                "Emplacement des connecteurs carte mère",
+                "Connecteurs standards (sur la carte mère)"
+              ]
+            ]
+          },
+          {
+            "titre": "Slots d'extension",
+            "lignes": [
+              [
+                "Nombre de slots PCI",
+                "8"
+              ],
+              [
+                "Low profile",
+                "Non"
+              ],
+              [
+                "Nombre d'emplacements 3,5 pouces invisibles",
+                "2"
+              ],
+              [
+                "Nombre d'emplacements 2,5\"",
+                "4"
+              ]
+            ]
+          },
+          {
+            "titre": "Connectique en façade",
+            "lignes": [
+              [
+                "Emplacement des ports d'extension",
+                "Dessus"
+              ],
+              [
+                "Connecteur(s) disponible(s)",
+                "2 X USB 3.0 · Jack 3,5mm Femelle Stéréo · 1 X USB 3.1 Type C"
+              ]
+            ]
+          },
+          {
+            "titre": "Refroidissement",
+            "lignes": [
+              [
+                "Ventilateur(s) inclus",
+                "Oui"
+              ],
+              [
+                "Nombre d'emplacements pour ventilateur(s) arrière",
+                "1 X 120 ou 140 mm"
+              ],
+              [
+                "Quantité de ventilateur(s) arrière fournie",
+                "0"
+              ],
+              [
+                "Quantité de ventilateur(s) façade fournie",
+                "0"
+              ],
+              [
+                "Nombre d'emplacements pour ventilateur(s) latéral",
+                "1 X 140 mm · 2 X 120 ou 140 mm"
+              ],
+              [
+                "Nombre d'emplacements pour ventilateur(s) dessus",
+                "2 X 160 mm · 3 X 120 ou 140 mm"
+              ],
+              [
+                "Nombre d'emplacements pour ventilateur(s) dessous",
+                "3 X 120 ou 140 mm · 2 X 160 mm"
+              ]
+            ]
+          },
+          {
+            "titre": "Watercooling",
+            "lignes": [
+              [
+                "Compatibilité radiateur AIO",
+                "Radiateur 120 mm · Radiateur 240 mm · Radiateur 360 mm · Radiateur 280 mm"
+              ],
+              [
+                "Emplacement(s) AIO dessus",
+                "Radiateur 240 mm · Radiateur 280 mm · Radiateur 360 mm"
+              ],
+              [
+                "Emplacement(s) AIO arrière",
+                "Radiateur 120 mm"
+              ]
+            ]
+          },
+          {
+            "titre": "Caractéristiques physiques",
+            "lignes": [
+              [
+                "Largeur",
+                "303 mm"
+              ],
+              [
+                "Hauteur",
+                "476 mm"
+              ],
+              [
+                "Profondeur",
+                "464 mm"
+              ],
+              [
+                "Poids",
+                "10.48 kg"
+              ],
+              [
+                "Volume",
+                "58.3 l"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -276,6 +976,148 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00677515.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Corsair RM850e (2025) - Blanc"
+              ],
+              [
+                "Marque",
+                "Corsair"
+              ],
+              [
+                "Modèle",
+                "CP-9020293-EU"
+              ]
+            ]
+          },
+          {
+            "titre": "Puissance et Rendement",
+            "lignes": [
+              [
+                "Puissance",
+                "850 W"
+              ],
+              [
+                "Certification 80 PLUS",
+                "Oui"
+              ],
+              [
+                "Certification Cybenetics",
+                "Oui"
+              ],
+              [
+                "Norme(s) 80 PLUS / Cybenetics",
+                "Cybenetics Gold"
+              ]
+            ]
+          },
+          {
+            "titre": "Connectique",
+            "lignes": [
+              [
+                "Modulaire",
+                "Oui"
+              ],
+              [
+                "Modularité",
+                "100% modulaire"
+              ],
+              [
+                "Connecteur(s) alimentation",
+                "2 X +12V (Alimentation P8 - 2 x P4) · 6 X Alimentation Serial ATA · 1 X ATX 24 Broches · 2 X Molex (4 broches) Femelle · 3 X PCI Express 6 + 2 Broches · 1 X PCI Express 16 Broches (12V-2x6)"
+              ]
+            ]
+          },
+          {
+            "titre": "Configurateur",
+            "lignes": [
+              [
+                "Compatibilité PSU-CM",
+                "+12V P4 · +12V P4 et +12V P4 · +12V P8 · +12V P8 et +12V P4 · +12V P8 et +12V P8"
+              ]
+            ]
+          },
+          {
+            "titre": "Refroidissement",
+            "lignes": [
+              [
+                "Taille de ventilateur",
+                "120 mm"
+              ],
+              [
+                "Silencieux(se)",
+                "Oui"
+              ],
+              [
+                "Type d'Alimentation (PC)",
+                "Active"
+              ]
+            ]
+          },
+          {
+            "titre": "Conception",
+            "lignes": [
+              [
+                "Format Alimentation",
+                "ATX/EPS"
+              ],
+              [
+                "Norme alimentation",
+                "ATX12V · EPS12V"
+              ],
+              [
+                "ATX 3.0",
+                "Oui"
+              ],
+              [
+                "ATX 3.1",
+                "Oui"
+              ],
+              [
+                "Multi-GPU",
+                "Aucun"
+              ],
+              [
+                "Utilisation type",
+                "Ordinateur de bureau"
+              ]
+            ]
+          },
+          {
+            "titre": "Caractéristiques physiques",
+            "lignes": [
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "LED RGB",
+                "Non"
+              ],
+              [
+                "Hauteur",
+                "86 mm"
+              ],
+              [
+                "Largeur",
+                "150 mm"
+              ],
+              [
+                "Longueur",
+                "140 mm"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -308,6 +1150,128 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00686389.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Arctic Liquid Freezer III Pro 360 A-RGB (Blanc)"
+              ],
+              [
+                "Marque",
+                "Arctic"
+              ],
+              [
+                "Modèle",
+                "ACFRE00188A"
+              ]
+            ]
+          },
+          {
+            "titre": "Spécifications techniques",
+            "lignes": [
+              [
+                "Utilisation",
+                "Processeur"
+              ],
+              [
+                "Support du processeur",
+                "AMD AM4 · Intel 1700 · AMD AM5 · Intel 1851"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Lumineux",
+                "Oui"
+              ],
+              [
+                "Couleur de LED",
+                "Multicolore"
+              ],
+              [
+                "Connecteur(s)",
+                "1 X 4 Pins Femelle · 1 X Connecteur(s) LED RGB adressable(s)"
+              ],
+              [
+                "Ecran intégré",
+                "Non"
+              ],
+              [
+                "PWM",
+                "Oui"
+              ],
+              [
+                "Type de refroidissement",
+                "Watercooling"
+              ],
+              [
+                "Diamètre ventilateur",
+                "120 mm"
+              ],
+              [
+                "Vitesse de rotation mini",
+                "600 RPM"
+              ],
+              [
+                "Vitesse de rotation maxi",
+                "3000 RPM"
+              ],
+              [
+                "Débit d'air maxi",
+                "77 CFM"
+              ],
+              [
+                "Pression",
+                "6.9 mm/H2O"
+              ],
+              [
+                "Matériau(x)",
+                "Cuivre/Aluminium"
+              ],
+              [
+                "Utilisation",
+                "Gamer"
+              ],
+              [
+                "Compatibilité radiateur AIO",
+                "Radiateur 360 mm"
+              ]
+            ]
+          },
+          {
+            "titre": "Dimensions",
+            "lignes": [
+              [
+                "Hauteur (ventilateur inclus)",
+                "63 mm"
+              ],
+              [
+                "Largeur (ventilateur inclus)",
+                "398 mm"
+              ],
+              [
+                "Profondeur (ventilateur inclus)",
+                "120 mm"
+              ],
+              [
+                "Hauteur",
+                "38 mm"
+              ],
+              [
+                "Poids",
+                "2005 g"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -375,6 +1339,99 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00716214.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Arctic P14 Pro Reverse A-RGB (Blanc)"
+              ],
+              [
+                "Marque",
+                "Arctic"
+              ],
+              [
+                "Modèle",
+                "ACFAN00324A"
+              ]
+            ]
+          },
+          {
+            "titre": "Spécifications techniques",
+            "lignes": [
+              [
+                "Utilisation",
+                "Boîtier"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Lumineux",
+                "Oui"
+              ],
+              [
+                "Connecteur(s)",
+                "4 Pins Femelle · 1 X Connecteur(s) LED RGB adressable(s)"
+              ],
+              [
+                "Reverse (pales inversées)",
+                "Oui"
+              ],
+              [
+                "PWM",
+                "Oui"
+              ],
+              [
+                "Heat Pipe (Caloduc)",
+                "Non"
+              ],
+              [
+                "Type de refroidissement",
+                "Actif (fansink)"
+              ],
+              [
+                "Diamètre ventilateur",
+                "140 mm"
+              ],
+              [
+                "Vitesse de rotation mini",
+                "400 RPM"
+              ],
+              [
+                "Vitesse de rotation maxi",
+                "2500 RPM"
+              ],
+              [
+                "Débit d'air maxi",
+                "110 CFM"
+              ],
+              [
+                "Pression",
+                "5.2 mm/H2O"
+              ],
+              [
+                "Poids",
+                "237 g"
+              ],
+              [
+                "Utilisation",
+                "Bureautique · Gamer · Multimédia"
+              ],
+              [
+                "Pack",
+                "Non"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -408,6 +1465,99 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "LDLC",
+        "url": "https://www.ldlc.com/fiche/PB00699283.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Arctic P14 Pro A-RGB (Blanc)"
+              ],
+              [
+                "Marque",
+                "Arctic"
+              ],
+              [
+                "Modèle",
+                "ACFAN00318A"
+              ]
+            ]
+          },
+          {
+            "titre": "Spécifications techniques",
+            "lignes": [
+              [
+                "Utilisation",
+                "Boîtier"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Lumineux",
+                "Oui"
+              ],
+              [
+                "Connecteur(s)",
+                "4 Pins Femelle · 1 X Connecteur(s) LED RGB adressable(s)"
+              ],
+              [
+                "Reverse (pales inversées)",
+                "Non"
+              ],
+              [
+                "PWM",
+                "Oui"
+              ],
+              [
+                "Heat Pipe (Caloduc)",
+                "Non"
+              ],
+              [
+                "Type de refroidissement",
+                "Actif (fansink)"
+              ],
+              [
+                "Diamètre ventilateur",
+                "140 mm"
+              ],
+              [
+                "Vitesse de rotation mini",
+                "400 RPM"
+              ],
+              [
+                "Vitesse de rotation maxi",
+                "2500 RPM"
+              ],
+              [
+                "Débit d'air maxi",
+                "110 CFM"
+              ],
+              [
+                "Pression",
+                "5.2 mm/H2O"
+              ],
+              [
+                "Poids",
+                "237 g"
+              ],
+              [
+                "Utilisation",
+                "Bureautique · Gamer · Multimédia"
+              ],
+              [
+                "Pack",
+                "Non"
+              ]
+            ]
+          }
+        ]
       }
     },
     {

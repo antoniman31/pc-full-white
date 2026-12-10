@@ -144,6 +144,21 @@ class Passage(unittest.TestCase):
             self.assertEqual(code, 1, mauvais)
             self.assertIn("verif invalide", texte)
 
+    def test_le_controle_de_coherence_refuse_une_fiche_technique_mal_formee(self):
+        d = load_data()
+        bonne = {"source": "LDLC", "url": "https://www.ldlc.com/fiche/PB1.html", "date": "2026-12-10",
+                 "groupes": [{"titre": "Performances", "lignes": [["Lecture", "7450 Mo/s"]]}]}
+        d["pc_components"][0]["fiche"] = bonne
+        self.assertEqual(check(d)[0], 0, check(d)[1])
+        for mauvaise in ({**bonne, "url": "http://x"}, {**bonne, "date": "hier"}, {**bonne, "groupes": []},
+                         {**bonne, "groupes": [{"titre": "T", "lignes": [["seul libellé"]]}]},
+                         {**bonne, "groupes": [{"titre": "T", "lignes": [["k", "x" * 401]]}]}, "texte"):
+            d2 = copy.deepcopy(d)
+            d2["pc_components"][0]["fiche"] = mauvaise
+            code, texte = check(d2)
+            self.assertEqual(code, 1, mauvaise)
+            self.assertIn("fiche technique invalide", texte)
+
     def test_sans_cle_serpapi_un_article_cherche_par_recherche_n_est_pas_declare_sans_source(self):
         d = load_data()
         gpu = next(i for i in d["pc_components"] if i["id"] == "gpu")

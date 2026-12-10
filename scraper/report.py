@@ -68,6 +68,14 @@ def render_report(run) -> str:
             L.append(f"| {_cell(run.names[i])} | {eur(x.old)} | {_cell(why)} |")
         L.append("")
 
+    # Fiches techniques : dire lesquelles manquent, comme les prix non vérifiés (une fiche non lue s'affiche « non lue » sur le site).
+    fiches = getattr(run, "fiches", None)
+    if fiches is not None:
+        non_lues = [i for i in run.tracked if not fiches.get(i)]
+        L += ["### Fiches techniques", "",
+              f"{len(run.tracked) - len(non_lues)} fiches lues sur {len(run.tracked)} articles suivis." + (
+                  " Non lues : " + ", ".join(_cell(run.names[i]) for i in non_lues) + "." if non_lues else ""), ""]
+
     # Prix cibles : ce qui fait économiser, c'est d'acheter au bon moment, pas de suivre une courbe.
     # Seul un prix vérifié aujourd'hui (mis à jour ou stable) compte comme « atteint » : un prix
     # « à confirmer » repose sur une seule source et déclencherait de fausses alertes.

@@ -79,6 +79,8 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Ajouter une source.** Dans `scraper/sources.json`, ajoute `{"retailer": "ldlc", "url": "https://…"}` à `sources` de l'article. Pour vérifier qu'une adresse est lisible, utilise d'abord `sonde`. En local : `pip install -r scraper/requirements.txt`, puis `python3 scraper/update_prices.py --dry-run` (ou `--probe URL`).
 
+**Fiches techniques.** À chaque relevé complet, le script lit aussi la fiche LDLC en français de chaque article (une requête de plus) et l'écrit sous `fiche` dans `prices.json` ; le site la montre dans un pli « Fiche technique complète ». Une fiche n'est gardée que si sa désignation correspond aux motifs `match` de l'article. Pour un produit que LDLC vend, ajoute `"fiche_url": "https://www.ldlc.com/fiche/PB….html"` à son entrée de `sources.json` si la déduction automatique (depuis sa source LDLC) ne suffit pas. `python3 scraper/update_prices.py --fiches` lit seulement les fiches, sans toucher aux prix. Un article sans fiche s'affiche « Fiche technique non lue ».
+
 ## Structure
 
 ```
@@ -92,12 +94,12 @@ pc-full-white/
 │   ├── app.js               # génère tout depuis prices.json
 │   └── fonts/               # polices auto-hébergées
 ├── scraper/                 # relevé : update_prices.py, sources.json, retailers.json,
-│   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes
+│   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes / specs
 ├── scripts/
 │   ├── check_prices.py      # recalcule les totaux, refuse un JSON incohérent
 │   ├── apply_changes.py     # applique changes.json à prices.json
 │   └── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité
-├── tests/                   # Playwright (13 fichiers) ; unit/ : logique pure, sans navigateur
+├── tests/                   # Playwright (14 fichiers) ; unit/ : logique pure, sans navigateur
 ├── docs/                    # archive : anciens PDFs (Sauvegarde, LITE, Workflow)
 ├── .github/workflows/
 │   ├── checks.yml           # données, tests du scraper, tests de logique, accessibilité
@@ -125,14 +127,14 @@ node --test tests/unit/logique.mjs                 # logique du budget, < 1 s (C
 python3 -m unittest discover -s scraper/tests      # scraper, sans réseau (CI)
 python3 scripts/stamp_assets.py                    # après toute modif de app.js, style.css ou du script du <head>
 npm ci && npx playwright install chromium          # la première fois
-npx playwright test                                # ~390 tests, environ 4 minutes
+npx playwright test                                # ~415 tests, environ 4 minutes
 ```
 
 | Tests | Nombre | Rôle |
 |---|---|---|
-| `scraper/tests` (Python) | 142 | extraction, concordance, recalcul des totaux, changements, Shopping |
-| `tests/unit` (Node) | 9 | nettoyage des changements locaux, calcul du budget |
-| `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~390 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
+| `scraper/tests` (Python) | 167 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
+| `tests/unit` (Node) | 13 | nettoyage des changements locaux, calcul du budget |
+| `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 
 **Conventions.**
 - `stamp_assets.py` écrit `?v=<empreinte>` sur `style.css` et `app.js`, et l'empreinte du script du `<head>` dans la politique de sécurité. La CI échoue si tu l'oublies.

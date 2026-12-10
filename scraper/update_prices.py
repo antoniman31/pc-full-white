@@ -36,6 +36,7 @@ from fetch import Fetcher, looks_blocked
 from changes import apply_changes, derive_cfg, load_changes
 from recompute import ITEM_SECTIONS, RETRY_LATER, apply_updates, find_item, record_history, record_offers, stamp
 from report import render_report
+from specs import fiche_url, read_fiche
 import shopping
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,6 +59,7 @@ class RunResult:
     marked_verified: bool = False
     searches: tuple[int, int] | None = None     # (recherches externes utilisées, budget du passage) ; None = désactivées
     targets: dict[str, float] = field(default_factory=dict)  # prix cible par article (`target_price` de prices.json)
+    fiches: dict[str, dict | None] | None = None  # fiche technique lue par article (None = non lue) ; None si le passage ne les lit pas
 
 
 def target_of(item: dict) -> float | None:
@@ -173,11 +175,15 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
         log(f"   {d.status}" + (f" : {d.old} → {d.new}" if d.new is not None else "")
             + (f" ({d.reason})" if d.reason else ""))
 
+    # Fiche technique complète : une requête de plus par article, sur la fiche LDLC en français. Un passage limité à
+    # quelques articles (`--only`) ne les relit pas : il ne touche qu'aux prix demandés.
+    fiches = None if only else lire_fiches(tracked, items, fetcher, today)
+
     covered = [i for i, _ in tracked if decisions[i].status != "uncovered"]
     verified = [i for i in covered if decisions[i].status in ("updated", "stable")]
     updates = {i: d.new for i, d in decisions.items() if d.status == "updated"}
     result = RunResult(today, dry_run, [i for i, _ in tracked], names, decisions, dict(hosts),
-                       targets={i: t for i, it in tracked if (t := target_of(it)) is not None})
+                       targets={i: t for i, it in tracked if (t := target_of(it)) is not None}, fiches=fiches)
     # Un prix écrit aujourd'hui est une vérification d'aujourd'hui : l'historique reçoit alors
     # une ligne datée du jour, et check_prices.py exige last_verified ≥ cette date.
     if shop or amazon:
@@ -189,6 +195,8 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
             d = decisions[item_id]
             if not (d.status == "uncovered" and d.reason):
                 item["verif"] = verif_of(d, today)
+            if fiches and fiches.get(item_id):       # une fiche illisible aujourd'hui ne remplace pas celle d'un passage précédent
+                item["fiche"] = fiches[item_id]
             links = [x for x in effective_cfg(item, items.get(item_id, {})).get("sources", []) if x.get("link_only")]
             if d.status in ("updated", "stable", "proposed") or links:
                 keep = d.status in ("updated", "stable", "proposed")
@@ -198,6 +206,12 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
             record_history(data, today)
         stamp(data, today, len(tracked), len(verified), len(updates), result.marked_verified, result.searches)
     return result
+
+
+def lire_fiches(tracked: list[tuple[str, dict]], items: dict, fetcher: Fetcher, today: date) -> dict[str, dict | None]:
+    """Fiche technique de chaque article suivi (None = adresse inconnue ou fiche illisible)."""
+    cfgs = {i: effective_cfg(it, items.get(i, {})) for i, it in tracked}
+    return {i: (read_fiche(fetcher, u, today, cfgs[i].get("match")) if (u := fiche_url(cfgs[i])) else None) for i, _ in tracked}
 
 
 # État de vérification écrit sur chaque article suivi (« verif » dans prices.json) : le site l'affiche sous le prix.
@@ -320,6 +334,8 @@ def main(argv=None) -> int:
                     help="cherche des fiches par nom chez les revendeurs et les ajoute à sources.json")
     ap.add_argument("--retailers", help="limite la découverte à ces revendeurs (ids séparés par des virgules)")
     ap.add_argument("--retailers-file", default=str(RETAILERS_FILE))
+    ap.add_argument("--fiches", action="store_true",
+                    help="lit seulement les fiches techniques et les écrit dans prices.json ; ne touche à aucun prix")
     ap.add_argument("--no-shopping", action="store_true",
                     help="n'interroge pas Google Shopping même si SERPAPI_KEY est définie")
     args = ap.parse_args(argv)
@@ -363,6 +379,18 @@ def main(argv=None) -> int:
         else:
             Path(args.sources).write_text(json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(f"✅ {added} fiche(s) ajoutée(s) à {args.sources}")
+        return 0
+
+    if args.fiches:
+        tracked = [(i, it) for i, it in tracked_items(data) if not only or i in only]
+        lues = lire_fiches(tracked, sources.get("items", {}), fetcher, date.today())
+        for i, it in tracked:
+            print(f"{'✅' if lues[i] else '—'} {it.get('name') or i}" + (f" : {sum(len(g['lignes']) for g in lues[i]['groupes'])} lignes" if lues[i] else " : fiche non lue"))
+            if lues[i] and not args.dry_run:
+                it["fiche"] = lues[i]
+        if not args.dry_run:
+            save(data_path, data, lead)
+            print(f"✅ {data_path} écrit (fiches seulement, aucun prix modifié).")
         return 0
 
     key = shopping.clean_key(os.environ.get("SERPAPI_KEY", ""))

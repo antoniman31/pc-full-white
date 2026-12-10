@@ -171,7 +171,8 @@
           "link_only": true
         }
       ],
-      "min_sources": 1
+      "min_sources": 1,
+      "fiche_url": "https://www.ldlc.com/fiche/PB00661921.html"
     },
     "alim": {
       "query": "Corsair RM850e blanc",

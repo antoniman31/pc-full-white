@@ -192,3 +192,14 @@ Audit des textes de `data/prices.json` face aux fiches des revendeurs (31 pages 
 - OS : « Windows 11 Pro OEM » sans vendeur, étape « Garder la facture d'achat ». Notes : veille GPU à 1 699,99 €, alternatives GPU sans prix, note de la RAM sans l'historique CL30, note des enceintes sans le texte coupé.
 - Velcro : le descriptif reste « One-Wrap blanc 10 mm × 5 m » (choix d'Antoni) ; la recherche du relevé, qui cherchait un scratch AIRUEEK 20 mm, cherche maintenant ce produit. Test Python vu échouer avant le changement.
 - Aucun total ne change (reste à acheter 5 169,47 €).
+
+### Fiches techniques complètes lues par le relevé — 10/12/2026
+
+Demande d'Antoni : « le plus de trucs possible » sur chaque produit (fréquences, latence…), en reprenant les fiches des revendeurs. Première étape, les données ; le nouveau design des cartes vient dans une PR séparée (maquette « mix B/C » validée).
+
+- `scraper/specs.py` lit le tableau de caractéristiques de la fiche LDLC **en français** (`https://www.ldlc.com/fiche/PB….html`, déduite de la source LDLC en anglais d'un article, ou fixée par `fiche_url` dans `sources.json`). Une requête de plus par article, avec la même politesse que le reste du relevé. La fiche n'est gardée que si sa désignation satisfait les motifs `match` de l'article : une variante ou une autre couleur donne « non lue », jamais une fiche fausse.
+- Le relevé écrit `fiche` ({source, url, date, groupes}) sur l'article ; une fiche illisible un jour ne remplace pas celle du passage précédent. Un passage limité (`--only`) ou un essai à blanc ne lit ni n'écrit rien. Le rapport dit combien de fiches sont lues et lesquelles ne le sont pas. Nouvelle option `--fiches` : lit seulement les fiches et les écrit, sans toucher aux prix (c'est elle qui a rempli les données de cette PR).
+- `check_prices.py` vérifie la forme de `fiche` (adresse https, date ISO, couples [libellé, valeur] de 400 caractères au plus).
+- Site : sous les caractéristiques, un pli « Fiche technique complète · N lignes », fermé par défaut, groupes lisibles, source et date ; texte échappé, lien repris seulement en https. Sans fiche : « Fiche technique non lue » et un lien vers la page d'une boutique.
+- Couverture mesurée aujourd'hui : **8 articles sur 29 ont leur fiche** (CPU, SSD, GPU, boîtier, alim, AIO, ventilos BOTTOM et REAR). Les autres sont « non lus » : LDLC interdit la recherche aux robots (`robots.txt`), et ne vend pas la RAM CMH32GX5M2D6000Z38W, la carte mère STRIX B850-A NEO ni l'écran A24i. Les fiches des autres revendeurs ont chacune une mise en page différente (PC&Co en a une lisible pour la carte mère, mais il faudrait un lecteur par site).
+- Pas encore fait : la ligne courte du modèle générée depuis la fiche, l'alerte « description à vérifier » (nombre + unité absent de la fiche) et les produits déjà achetés. Ils arrivent avec le nouveau design (PR suivante).

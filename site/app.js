@@ -1596,6 +1596,25 @@ function specsHTML(item) {
   return `<p class="item-section-title">Caractéristiques<span class="sr-only"> : ${esc(item.name)}</span></p><div class="spec-grid">${rows}</div>`;
 }
 
+// Fiche technique complète lue par le relevé (scraper/specs.py), repliée par défaut : elle compte souvent 20 à 50 lignes. Elle vient
+// du web, donc chaque texte est échappé et l'adresse n'est reprise que si elle est en https. Sans fiche, la carte le dit au lieu de se taire.
+function ficheHTML(item) {
+  if (item.local) return "";      // article modifié ou ajouté ici : la fiche lue par le relevé n'est plus celle de ce produit
+  const f = item.fiche;
+  const https = u => typeof u === "string" && u.startsWith("https://");
+  if (!f || !Array.isArray(f.groupes) || !f.groupes.length) {
+    const offre = (item.offers || []).find(o => https(o.url) && !o.url.includes("google."));
+    const lien = offre ? ` <a href="${esc(offre.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la page du produit chez ${esc(offre.retailer)}<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
+    return `<p class="item-hint fiche-absente">Fiche technique non lue.${lien}</p>`;
+  }
+  const total = f.groupes.reduce((n, g) => n + g.lignes.length, 0);
+  const groupes = f.groupes.map(g => `<p class="fiche-grp">${esc(g.titre)}</p><div class="spec-grid">${g.lignes.map(([k, v]) =>
+    `<div class="spec-row"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`).join("")}</div>`).join("");
+  const origine = https(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la fiche<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
+  return `<details class="fiche"><summary>Fiche technique complète · ${total} lignes</summary><div class="fiche-in">${groupes}`
+    + `<p class="item-hint">Fiche ${esc(f.source)} lue le ${esc(formatDateFR(f.date))}. ${origine}</p></div></details>`;
+}
+
 // Variation depuis le dernier relevé précédent, pour les articles qui ont leur propre ligne dans
 // l'historique (les lignes qui regroupent plusieurs articles, comme les ventilos, n'en ont pas).
 function variationHTML(item) {
@@ -1630,7 +1649,7 @@ function cardHTML(item) {
         ${f.chips.length ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
         ${f.note ? `<p class="item-note">${esc(f.note)}</p>` : ""}
         ${verifNoteHTML(item)}
-        ${specsHTML(item)}${offersHTML(item)}${buyHTML(item)}
+        ${specsHTML(item)}${ficheHTML(item)}${offersHTML(item)}${buyHTML(item)}
       </div>
     </details>`;
 }

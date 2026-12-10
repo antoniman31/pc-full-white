@@ -688,6 +688,14 @@ a { color: inherit; }
 .spec-k { color: var(--on-surface-faint); flex-shrink: 0; }
 .spec-v { text-align: right; min-width: 0; }
 
+.fiche { margin: 4px 0 8px; }
+.fiche summary { display: flex; align-items: center; min-height: var(--touch-min); font-weight: 600; font-size: var(--type-body-m); color: var(--primary); cursor: pointer; }
+.fiche summary:focus-visible { background-color: var(--layer-focus); border-radius: var(--shape-s); }
+.fiche-grp { margin: 12px 0 2px; font-size: var(--type-label-m); font-weight: 700; color: var(--on-surface-variant); }
+.fiche .spec-row { flex-wrap: wrap; }
+.fiche .spec-v { overflow-wrap: anywhere; }
+.fiche-in { padding-bottom: 4px; }
+.fiche-absente a { color: var(--primary); }
 .phase-callout { background: var(--primary-container); border-radius: var(--shape-s); padding: 11px 14px; margin: 0 0 12px; font-size: var(--type-body-s); }
 .phase-tips { background: var(--warn-amber-pale); border: 1px solid color-mix(in srgb, var(--warn-amber) 30%, transparent); border-radius: var(--shape-s); padding: 11px 14px; margin: 4px 0 12px; }
 .phase-tips-title { color: var(--warn-amber); font-weight: 700; font-size: var(--type-label-m); }
