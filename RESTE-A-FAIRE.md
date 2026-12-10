@@ -2,7 +2,7 @@
 
 > Anciennement `TODO.md` (renommé le 16/11/2026, règle commune des dépôts). L'histoire et les décisions sont dans `JOURNAL.md`.
 
-Liste de travail courte, pas un journal. Dernière mise à jour : 16/11/2026.
+Liste de travail courte, pas un journal. Dernière mise à jour : 10/12/2026.
 Le projet est un suivi de budget et de montage pour un achat en mai-juin 2027 :
 ne pas sur-construire.
 
@@ -13,8 +13,9 @@ ne pas sur-construire.
 - [ ] GPU Gigabyte Eagle OC ICE SFF : 1 319,99 € (Fnac/Darty, 21/10). Blanche confirmée (fiche PLE). Longueur en mm non trouvée : vérifier qu'elle passe dans le C8.
 - [ ] Veille GPU mensuelle : prix et dispo Eagle ICE ; alternatives ASUS TUF White standard 1 673 € (pas la version BTF, incompatible avec la CM) et Zotac Solid Core OC White (~1 099-1 367 €, en rupture). Plafond 1 479 €.
 - [ ] Enceintes Logitech Z207 : 54,98 € PCComponentes, stock non confirmé. Cordon secteur 1,75 m et jack fournis (test Clubic + avis LDLC, pas de fiche constructeur).
-- [ ] Bras ONKRON G160-W : confirmer le montage grommet Ø10 mm et l'épaisseur de plateau sur la fiche ONKRON AVANT de percer le KARLBY (charge max 6,5 kg par écran).
-- [ ] Stock KARLBY 186 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
+- [ ] Bras ONKRON G160-W : choisir la fixation sur l'UTESPELARE (plateau avec partie en grillage à l'arrière) d'après la fiche ONKRON et l'épaisseur du plateau, AVANT de percer ou de pincer (charge max 6,5 kg par écran). Scie-cloche et foret ont été retirés du budget : les racheter si un trou est nécessaire.
+- [ ] Stock UTESPELARE 160 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
+- [ ] Multiprise parafoudre : choisir son emplacement sous le plateau (elle était prévue au dos du caisson ALEX).
 - [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, support otuiaim, type de licence Windows 11 Pro.
 - [x] Relevé automatique le 1er et le 15 (dernier : 15/11, 21 prix vérifiés sur 26 articles couverts, 29 à suivre).
 
