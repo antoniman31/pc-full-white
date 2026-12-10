@@ -187,6 +187,21 @@ class Passage(unittest.TestCase):
                        "Corsair Vengeance RGB 64 Go (2x32 Go) DDR5 6000 CMH64GX5M2D6000Z38W"):
             self.assertEqual(shopping.to_results([offre(refuse)], cfg, set()), [], refuse)
 
+    def test_le_filtre_du_velcro_suit_le_produit_decrit_one_wrap_blanc_10_mm_5_m(self):
+        """Le descriptif de la carte dit « Velcro One-Wrap blanc 10 mm × 5 m » (confirmé par Antoni le 10/12/2026) : le relevé
+        doit chercher ce produit, pas un scratch AIRUEEK 20 mm qui n'a rien à voir avec ce qu'il achètera."""
+        import json as _json
+        import shopping
+        from update_prices import SOURCES_FILE
+        cfg = _json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["items"]["velcro"]
+        offre = lambda t: shopping.ShopOffer(t, "Marchand", 9.0, "https://g/x")
+        for accepte in ("VELCRO Brand ONE-WRAP Bande Blanche 10 mm x 5 m",
+                        "Velcro One Wrap bande auto-agrippante réutilisable 5 m x 10 mm blanc"):
+            self.assertEqual(len(shopping.to_results([offre(accepte)], cfg, set())), 1, accepte)
+        for refuse in ("AIRUEEK scratch serre-câble 10 m x 20 mm",
+                       "VELCRO Brand ONE-WRAP Bande Noire 10 mm x 5 m"):
+            self.assertEqual(shopping.to_results([offre(refuse)], cfg, set()), [], refuse)
+
     def test_un_releve_tout_verifie_n_a_pas_de_section_non_verifies(self):
         d = load_data()
         f, _, _ = make_fetcher({"https://a.fr/cpu": product_html("Ryzen 7 9800X3D", "459.9"), "https://b.fr/cpu": product_html("Ryzen 7 9800X3D", "460")})

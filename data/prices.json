@@ -9,7 +9,7 @@
     "pc_limit": 3775,
     "tagline": "Gaming 1440p 180Hz · Full White · Silencieux · Évolutif 5-7 ans · Dev Android · IA locale 16Go VRAM",
     "_scraper_note": "Les sources de prix de chaque article (plusieurs sites) sont dans scraper/sources.json, pas ici. Le scraper ne touche pas aux articles déjà achetés ni à ceux sans source configurée : ils sont listés dans le rapport.",
-    "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 320 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
+    "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 699,99 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
     "workflow_subtitle": "6 phases · Gaming · Dev Android · IA locale · Mai-Juin 2027",
     "last_run": {
       "date": "2026-12-10",
@@ -82,7 +82,7 @@
       "category": "PC",
       "icon": "🧩",
       "name": "Carte mère",
-      "model": "ASUS ROG B850-A GAMING WIFI7 NEO · ATX AM5 blanc · 5Gb LAN · BIOS 64Mo",
+      "model": "ASUS ROG STRIX B850-A GAMING WIFI7 NEO · ATX AM5 blanc · 5Gb LAN · BIOS 64Mo",
       "price": 257.99,
       "status": "to_buy",
       "note": "Vendeur tiers (Amazon, Azerty NL) : prix à reconfirmer",
@@ -118,7 +118,7 @@
       "model": "Corsair Vengeance RGB 32Go DDR5-6000 CL38 · CMH32GX5M2D6000Z38W",
       "price": 720,
       "status": "to_buy",
-      "note": "1 seule source (Amazon.fr) : prix à confirmer · remplace la CL30 CMH32GX5M2B6000C30W (802,74 € chez Rue du Commerce)",
+      "note": "1 seule source (Amazon.fr) : prix à confirmer",
       "offers": [
         {
           "retailer": "Amazon.fr",
@@ -185,7 +185,7 @@
       "price": 1699.99,
       "target_price": 1479,
       "status": "to_buy",
-      "note": "Blanche confirmée · alt. : ASUS TUF White 1 673 €, Zotac ~1 367 € (rupture)",
+      "note": "Blanche confirmée · alt. : ASUS TUF White standard, Zotac Solid Core OC White (rupture temporaire)",
       "offers": [
         {
           "retailer": "TopAchat",
@@ -251,10 +251,9 @@
       "category": "PC",
       "icon": "🔌",
       "name": "Alimentation",
-      "model": "Corsair RM850e 850W Cybenetics Gold blanc · câble 12V-2x6 natif",
+      "model": "Corsair RM850e 850W 80+ Gold · Cybenetics Gold blanc · câble 12V-2x6 natif",
       "price": 129.99,
       "status": "to_buy",
-      "note": "+ 4,99 € de port",
       "offers": [
         {
           "retailer": "TopAchat",
@@ -416,7 +415,7 @@
       "category": "PC",
       "icon": "🪟",
       "name": "OS",
-      "model": "Windows 11 Pro OEM · destock-informatique.com",
+      "model": "Windows 11 Pro OEM",
       "price": 9.99,
       "status": "to_buy",
       "note": "Garder la facture · prix à reconfirmer",
@@ -580,7 +579,7 @@
   ],
   "rgb_ecosystem": [
     {
-      "composant": "CM ASUS ROG B850-A",
+      "composant": "CM ASUS ROG STRIX B850-A",
       "integration": "Natif",
       "note": "Centre de contrôle principal"
     },
@@ -665,7 +664,7 @@
       "price": 74.99,
       "status": "to_buy",
       "specs": {
-        "Dalle": "23,8\" FHD 1920×1080 · IPS · 144 Hz · 1 ms",
+        "Dalle": "23,8\" FHD 1920×1080 · IPS · 100 Hz · 6 ms",
         "Connectique": "HDMI 2.0 + DP 1.4 · câble HDMI 2.0 fourni",
         "VESA": "75×75 · Position vertical gauche sur bras"
       },
@@ -736,9 +735,9 @@
       "name": "Bras VESA ONKRON G160-W blanc",
       "price": 58.99,
       "status": "to_buy",
-      "note": "Dual · Gas spring · 6,5 kg/écran · mode grommet Ø10mm (à confirmer sur fiche ONKRON)",
+      "note": "Dual · Gas spring · 10 kg max par écran · mode grommet Ø10mm (à confirmer sur fiche ONKRON)",
       "specs": {
-        "Type": "Dual · Gas spring · 6,5 kg/écran · blanc",
+        "Type": "Dual · Gas spring · 10 kg max par écran · blanc",
         "VESA": "75×75 · Fixation sur l'UTESPELARE à confirmer (fiche ONKRON et épaisseur du plateau) avant de percer ou de pincer",
         "Câblage": "2 câbles DP + HDMI passent dans les gaines internes"
       },
@@ -802,7 +801,7 @@
       "name": "Enceintes Logitech Z207 blanche",
       "price": 53.32,
       "status": "to_buy",
-      "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires · PCComponentes 54,98 € le 2",
+      "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires",
       "offers": [
         {
           "retailer": "Rue du Commerce",
@@ -1121,9 +1120,9 @@
         {
           "title": "À acheter — IKEA Toulouse Sud (Roques)",
           "items": [
-            "UTESPELARE bureau gamer décor frêne/gris 160×80cm — réf. 105.715.32 — ~219 €",
-            "Fauteuil IKEA MATCHSPEL Bomstad gris clair — réf. 905.715.28 — ~179 €",
-            "Lampe Xiaomi Mi LED Desk Lamp 1S blanc — ~54 €"
+            "UTESPELARE bureau gamer décor frêne/gris 160×80cm — réf. 105.715.32",
+            "Fauteuil IKEA MATCHSPEL Bomstad gris clair — réf. 905.715.28",
+            "Lampe Xiaomi Mi LED Desk Lamp 1S blanc"
           ]
         },
         {
@@ -1164,16 +1163,16 @@
         {
           "title": "Composants à réceptionner",
           "items": [
-            "CPU AMD Ryzen 7 9800X3D (~444 €) · CM ASUS ROG B850-A GAMING WIFI7 NEO blanc (~280 €, à reconfirmer)",
-            "RAM Corsair Vengeance RGB 32Go DDR5-6000 CL30 blanc (CMH32GX5M2B6000C30W) — ~620 €",
-            "SSD Samsung 990 PRO 2To NVMe PCIe 4.0 · 7 450 Mo/s — ~400 €",
-            "GPU Gigabyte RTX 5070 Ti EAGLE OC ICE SFF 16Go GDDR7 (blanc) — ~1 320 €",
-            "Boîtier Antec C8 Full Tower E-ATX blanc (~126 €) · Alim Corsair RM850e 850W blanc (~116 €)",
-            "AIO ARCTIC LF III Pro 360 A-RGB Blanc (ACFRE00188A) — pâte thermique incluse — ~100 €",
-            "Écran principal Xiaomi G Pro 27Qi 2026 27\" QHD 180Hz Mini LED — ~325 €",
+            "CPU AMD Ryzen 7 9800X3D · CM ASUS ROG STRIX B850-A GAMING WIFI7 NEO blanc (à reconfirmer)",
+            "RAM Corsair Vengeance RGB 32Go DDR5-6000 CL38 (CMH32GX5M2D6000Z38W)",
+            "SSD Samsung 990 PRO 2To NVMe PCIe 4.0 · 7 450 Mo/s",
+            "GPU Gigabyte RTX 5070 Ti EAGLE OC ICE SFF 16Go GDDR7 (blanc)",
+            "Boîtier Antec C8 Full Tower E-ATX blanc · Alim Corsair RM850e 850W blanc",
+            "AIO ARCTIC LF III Pro 360 A-RGB Blanc (ACFRE00188A) — pâte thermique incluse",
+            "Écran principal Xiaomi G Pro 27Qi 2026 27\" QHD 180Hz Mini LED",
             "Bras ONKRON G160-W dual blanc · Adaptateur 2,5\"→3,5\" 15mm · Clé USB Windows 11 Pro OEM",
-            "Support otuiaim rangement sous bureau (~18 €) — lot 3 pièces = 1 emplacement pour MSI Pulse 17",
-            "Outils montage : tournevis magnétique + serre-câbles blancs (~30 €)"
+            "Support otuiaim rangement sous bureau — lot 3 pièces = 1 emplacement pour MSI Pulse 17",
+            "Outils montage : tournevis magnétique + serre-câbles blancs"
           ]
         },
         {
@@ -1189,7 +1188,7 @@
           "title": "Sous-phase 1B — Montage interne C8",
           "items": [
             "Alim RM850e : installer en bas du C8 · ventilo vers le bas",
-            "CM B850-A WIFI7 NEO (E-ATX) dans le C8 · CPU 9800X3D + pâte thermique (fournie AIO)",
+            "CM STRIX B850-A WIFI7 NEO (E-ATX) dans le C8 · CPU 9800X3D + pâte thermique (fournie AIO)",
             "RAM Vengeance RGB dans slots A2+B2 (dual channel — pas A1+B1)",
             "SSD 990 PRO dans slot M.2_1 (direct CPU, PCIe 4.0)",
             "HDD shucké 5To dans baie SATA · câble SATA fourni avec la B850-A · port SATA 2",
@@ -1218,10 +1217,10 @@
             "Allumer · Vérifier que tous les ventilos tournent + RGB s'allume",
             "BIOS : appuyer sur Suppr au démarrage",
             "Vérifier : CPU 9800X3D détecté · 32Go RAM · SSD 990 PRO · HDD 5To",
-            "Activer XMP/EXPO → DDR5-6000 CL30 (sinon RAM à 4800 MT/s par défaut)",
+            "Activer XMP/EXPO → DDR5-6000 CL38 (sinon RAM à 4800 MT/s par défaut)",
             "Vérifier températures au repos (CPU < 50°C) · Sauvegarder + redémarrer",
             "Installer Windows 11 Pro OEM depuis clé USB · Activer avec la clé",
-            "Garder la facture destock-informatique.com",
+            "Garder la facture d'achat",
             "Installer pilotes CM (chipset) + GPU (NVIDIA App)",
             "Paramètres affichage → G Pro 27Qi 2026 à 180Hz"
           ]
@@ -1254,7 +1253,7 @@
           "items": [
             "Fixer Xiaomi A24i 2026 sur bras ONKRON G160-W dual (côté gauche) · VESA 75×75 · orienter vertical portrait",
             "Brancher câble HDMI 2.0 fourni avec l'A24i : A24i → GPU",
-            "Paramètres Windows → Affichage : A24i à gauche · orientation Portrait · 1920×1080 à 144Hz",
+            "Paramètres Windows → Affichage : A24i à gauche · orientation Portrait · 1920×1080 à 100Hz",
             "Vérifier déplacement souris fluide entre les 2 écrans"
           ]
         }
@@ -1298,7 +1297,7 @@
           "items": [
             "SteelSeries GG → Config souris Aerox 3 (DPI, polling) + casque Nova 1P (EQ, Sonar)",
             "SignalRGB Pro → Sync TOTALE : CM + GPU + RAM + AIO + 7 ventilos + clavier + souris · Thème Full White",
-            "ASUS Aura Sync → Bridge pour CM B850-A (alimenté par SignalRGB)",
+            "ASUS Aura Sync → Bridge pour CM STRIX B850-A (alimenté par SignalRGB)",
             "Corsair iCUE → Bridge pour RAM Vengeance RGB (alimenté par SignalRGB)",
             "Gigabyte Control Center / RGB Fusion → Bridge pour GPU 5070 Ti (via SignalRGB, compat à confirmer)",
             "Xiaomi Display Manager → Config G Pro 27Qi 2026 + A24i 2026",
@@ -1365,7 +1364,7 @@
           "items": [
             "SignalRGB Pro actif · thème Full White",
             "XMP/EXPO actif → DDR5-6000 MT/s",
-            "G Pro 27Qi 2026 à 180Hz · A24i 2026 à 144Hz portrait",
+            "G Pro 27Qi 2026 à 180Hz · A24i 2026 à 100Hz portrait",
             "Hagibis Mini affiche stats AIDA64",
             "Nova 1P branché · Sonar actif",
             "OCCT CPU+GPU 30min → 0 erreur",
