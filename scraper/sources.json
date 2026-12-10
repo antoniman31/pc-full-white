@@ -482,42 +482,16 @@
         }
       ]
     },
-    "karlby": {
+    "bureau": {
       "match": [
-        "karlby"
+        "utespelare"
       ],
       "min_sources": 1,
       "discover": false,
       "sources": [
         {
           "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-70335189/"
-        }
-      ]
-    },
-    "alex1": {
-      "match": [
-        "alex"
-      ],
-      "min_sources": 1,
-      "discover": false,
-      "sources": [
-        {
-          "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-50563752/"
-        }
-      ]
-    },
-    "alex2": {
-      "match": [
-        "alex"
-      ],
-      "min_sources": 1,
-      "discover": false,
-      "sources": [
-        {
-          "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-79628017/"
+          "url": "https://www.ikea.com/fr/fr/p/-10571532/"
         }
       ]
     },
@@ -533,53 +507,6 @@
           "url": "https://www.ikea.com/fr/fr/p/-90571528/"
         }
       ]
-    },
-    "foret": {
-      "match": [
-        "dexter",
-        "10|10mm"
-      ],
-      "min_sources": 2,
-      "discover": false,
-      "qty": 1,
-      "sources": [
-        {
-          "retailer": "leroymerlin",
-          "url": "https://www.leroymerlin.fr/v3/p/produits/foret-bois-diam-10-mm-dexter-e1401645288"
-        }
-      ],
-      "query": "Dexter foret hélicoïdal bois 10 mm 85 mm",
-      "exclude": [
-        "250|160|155|pro|set|kit|coffret"
-      ],
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
-    "scie_cloche": {
-      "sources": [],
-      "query": "Wolfcraft 5484000 scie cloche bimétal 60 mm",
-      "match": [
-        "wolfcraft",
-        "60|60mm"
-      ],
-      "exclude": [
-        "kit|coffret|set|jeu|lot",
-        "50|65|68|diamant"
-      ],
-      "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
-    "passe_cable": {
-      "sources": [],
-      "query": "LouMaxx passe-câbles bureau blanc lot de 2 60 mm",
-      "match": [
-        "loumaxx",
-        "blanc|white"
-      ],
-      "exclude": [
-        "8|huit|noir|black"
-      ],
-      "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
     },
     "velcro": {
       "sources": [],
@@ -601,19 +528,6 @@
       ],
       "exclude": [
         "100|60|48|32|noir|black"
-      ],
-      "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
-    "visserie": {
-      "sources": [],
-      "query": "Essdrive vis bois tête fraisée 4x30 200 pièces",
-      "match": [
-        "essdrive",
-        "4x30|4 0x30|4 x 30"
-      ],
-      "exclude": [
-        "inox"
       ],
       "qty": 1,
       "reference": "Produit de référence validé par Antoni le 21/10/2026."

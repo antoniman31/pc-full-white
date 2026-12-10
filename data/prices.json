@@ -24,12 +24,12 @@
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5236.02,
-    "total_complete": 5657.2,
-    "margin_vs_prime": -36.02,
+    "remaining_to_buy": 5112.71,
+    "total_complete": 5533.89,
+    "margin_vs_prime": 87.29,
     "pc_total": 4158.49,
     "pc_margin": -383.49,
-    "mobilier_2026_total": 600.31,
+    "mobilier_2026_total": 477.0,
     "periph_2027_remaining": 4635.71
   },
   "pc_components": [
@@ -403,7 +403,7 @@
       "category": "PC",
       "icon": "🔧",
       "name": "Support rangement MSI Pulse 17",
-      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · fixé sous KARLBY",
+      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · fixé sous le plateau",
       "price": 18,
       "status": "to_buy",
       "note": ""
@@ -621,7 +621,7 @@
       "note": "Dual · Gas spring · 6,5 kg/écran · mode grommet Ø10mm (à confirmer sur fiche ONKRON)",
       "specs": {
         "Type": "Dual · Gas spring · 6,5 kg/écran · blanc",
-        "VESA": "75×75 · Mode grommet Ø10mm (trou percé dans le KARLBY) — grommet et épaisseur de plateau à confirmer sur la fiche ONKRON",
+        "VESA": "75×75 · Fixation sur l'UTESPELARE à confirmer (fiche ONKRON et épaisseur du plateau) avant de percer ou de pincer",
         "Câblage": "2 câbles DP + HDMI passent dans les gaines internes"
       },
       "offers": [
@@ -722,7 +722,7 @@
       "name": "Multiprise parafoudre 8 prises",
       "price": 20,
       "status": "bought",
-      "note": "Fixée dos ALEX tiroirs (D)"
+      "note": "À fixer sous le plateau (emplacement à choisir)"
     },
     {
       "id": "joygeek",
@@ -735,74 +735,18 @@
   ],
   "mobilier": [
     {
-      "id": "karlby",
+      "id": "bureau",
       "icon": "🪵",
-      "name": "Plateau KARLBY",
-      "model": "Chêne plaqué 186×3,8cm · réf. 703.351.89",
-      "price": 169,
+      "name": "Bureau UTESPELARE",
+      "model": "Gamer décor frêne/gris 160×80cm · réf. 105.715.32 · hauteur réglable 68-78 cm · cadre métal",
+      "price": 219,
       "status": "to_buy",
       "offers": [
         {
           "retailer": "IKEA",
-          "url": "https://www.ikea.com/fr/fr/p/-70335189/",
-          "price": 169,
-          "seen": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "id": "alex1",
-      "icon": "📦",
-      "name": "Caisson 1 ALEX",
-      "model": "Rangement blanc 36×70cm · réf. 505.637.52",
-      "price": 50,
-      "status": "to_buy",
-      "offers": [
-        {
-          "retailer": "IKEA",
-          "url": "https://www.ikea.com/fr/fr/p/-50563752/",
-          "price": 50,
-          "seen": "2026-12-08"
-        }
-      ]
-    },
-    {
-      "id": "alex2",
-      "icon": "📦",
-      "name": "Caisson 2 ALEX",
-      "model": "Caisson à tiroirs avec accessoire blanc 36×70cm · réf. 796.280.17",
-      "price": 89.98,
-      "status": "to_buy",
-      "offers": [
-        {
-          "retailer": "IKEA",
-          "url": "https://www.ikea.com/fr/fr/p/-79628017/",
-          "price": 89.98,
-          "seen": "2026-12-08"
-        }
-      ]
-    },
-    {
-      "id": "cornieres",
-      "icon": "🔩",
-      "name": "Cornières inox",
-      "model": "Récupération gratuite au taf",
-      "price": 0,
-      "status": "to_buy"
-    },
-    {
-      "id": "visserie",
-      "icon": "🔩",
-      "name": "Visserie",
-      "model": "Vis 4×30mm",
-      "price": 4.39,
-      "status": "to_buy",
-      "offers": [
-        {
-          "retailer": "Amazon.fr",
-          "url": "https://www.amazon.fr/-/en/Wovar-WV008310/dp/B08JZBYYXB/",
-          "price": 4.39,
-          "seen": "2026-10-21"
+          "url": "https://www.ikea.com/fr/fr/p/-10571532/",
+          "price": 219,
+          "seen": "2026-12-10"
         }
       ]
     },
@@ -863,60 +807,6 @@
   ],
   "outils_bureau": [
     {
-      "icon": "🪚",
-      "name": "Scie-cloche Ø60mm",
-      "ref": "Wolfcraft 5484000 BiM",
-      "price": 11.96,
-      "note": "prix à reconfirmer",
-      "id": "scie_cloche",
-      "offers": [
-        {
-          "retailer": "Amazon.fr (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Wolfcraft%205484000%20scie%20cloche%20bim%C3%A9tal%2060%20mm&prds=catalogid:6340569581971964871,productid:14937121183688249022,headlineOfferDocid:18394600570645620838,imageDocid:369146221338481387,rds:PC_14461896535323895856%7CPROD_PC_14461896535323895856,gpcid:14461896535323895856,mid:576462915978924690,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 9.46,
-          "seen": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "icon": "🔩",
-      "name": "Foret Ø10mm bois",
-      "ref": "Standard HSS",
-      "price": 9.99,
-      "note": "prix à reconfirmer",
-      "id": "foret",
-      "offers": [
-        {
-          "retailer": "Leroy Merlin France (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Dexter%20foret%20h%C3%A9lico%C3%AFdal%20bois%2010%20mm%2085%20mm&prds=catalogid:16058610638765831976,productid:6089059093563540130,headlineOfferDocid:4814446026545639185,imageDocid:8367010424460295670,rds:PC_13841164628367496435%7CPROD_PC_13841164628367496435,gpcid:13841164628367496435,mid:576462726321007312,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 9.99,
-          "seen": "2026-11-15"
-        },
-        {
-          "retailer": "Brico Lessay (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Dexter%20foret%20h%C3%A9lico%C3%AFdal%20bois%2010%20mm%2085%20mm&prds=catalogid:1380378616396727175,productid:17103088806930573496,headlineOfferDocid:8557890282741288487,imageDocid:6957672998179901410,rds:PC_17678755806407370381%7CPROD_PC_17678755806407370381,gpcid:17083976396142256643,mid:576462757044052681,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 18.1,
-          "seen": "2026-11-15"
-        }
-      ]
-    },
-    {
-      "icon": "📦",
-      "name": "Passe-câble Ø60mm blanc",
-      "ref": "LouMaxx lot 2",
-      "price": 6.99,
-      "note": "prix à reconfirmer",
-      "id": "passe_cable",
-      "offers": [
-        {
-          "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=LouMaxx%20passe-c%C3%A2bles%20bureau%20blanc%20lot%20de%202%2060%20mm&prds=catalogid:2993711023207006529,productid:77080912522866695,headlineOfferDocid:13021232242840557709,imageDocid:12854918931908664324,gpcid:17066534172847087461,mid:576462913303037391,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 6.99,
-          "seen": "2026-10-24"
-        }
-      ]
-    },
-    {
       "icon": "🪢",
       "name": "Velcro câbles",
       "ref": "Velcro One-Wrap blanc 10mm×5m officiel",
@@ -969,7 +859,7 @@
   ],
   "risks": [
     {
-      "risk": "Stock KARLBY 186cm rupture",
+      "risk": "Stock UTESPELARE 160cm rupture",
       "impact": "high",
       "mitigation": "Vérifier IKEA Toulouse Sud avant déplacement"
     },
@@ -1050,10 +940,7 @@
         {
           "title": "À acheter — IKEA Toulouse Sud (Roques)",
           "items": [
-            "KARLBY plan de travail chêne 186×3,8cm — réf. 703.351.89 — ~169 €",
-            "ALEX Rangement blanc 36×70cm — réf. 505.637.52 — ~70 € — côté gauche",
-            "ALEX Caisson à tiroirs avec accessoire blanc 36×70cm — réf. 796.280.17 — ~90 € — côté droit",
-            "Visserie KARLBY (vis 4×30 mm)",
+            "UTESPELARE bureau gamer décor frêne/gris 160×80cm — réf. 105.715.32 — ~219 €",
             "Fauteuil IKEA MATCHSPEL Bomstad gris clair — réf. 905.715.28 — ~179 €",
             "Lampe Xiaomi Mi LED Desk Lamp 1S blanc — ~54 €"
           ]
@@ -1061,26 +948,21 @@
         {
           "title": "À acheter — Amazon",
           "items": [
-            "Scie-cloche Ø60mm BiM (Wolfcraft 5484000) · Foret Ø10mm bois",
-            "Passe-câble blanc Ø60mm (LouMaxx lot 2)",
             "Velcro One-Wrap blanc 10mm×5m · Supports adhésifs 3M (50 pcs)"
           ]
         },
         {
           "title": "Montage bureau",
           "items": [
-            "Monter ALEX porte (gauche) + ALEX 5 tiroirs (droite) selon notice IKEA",
-            "Positionner les 2 caissons (~110 cm d'espacement) · Poser le KARLBY à blanc pour valider",
-            "Retirer le plateau · Marquer + percer : trou Ø60mm (passe-câble) + trou Ø10mm (mât bras ONKRON)",
-            "Fixer les 2 cornières inox sous l'arête arrière (anti-fléchissement)",
-            "Reposer le plateau + visser aux ALEX par l'intérieur · Installer passe-câble blanc Ø60mm",
+            "Monter l'UTESPELARE selon la notice IKEA · Régler la hauteur (68-78 cm)",
+            "Poser le bureau à sa place et vérifier sa stabilité",
             "Monter le fauteuil MATCHSPEL · Installer la lampe Mi LED 1S + appairer HomeKit"
           ]
         },
         {
           "title": "Installer les déjà achetés sur le bureau",
           "items": [
-            "Fixer la multiprise parafoudre 8 prises au dos de l'ALEX 5 tiroirs (droite)",
+            "Fixer la multiprise parafoudre 8 prises sous le plateau (emplacement à choisir)",
             "Poser la station charge JoyGeek 4-en-1 · Brancher sur multiprise",
             "Poser le clavier Aula F108 Pro + souris Aerox 3 Ghost + manette Xbox",
             "Dérouler le tapis Playmat Héros (Millenium Battles, 60×35cm) sur le bureau",
@@ -1088,7 +970,7 @@
           ]
         }
       ],
-      "result": "Bureau monté · percé · cornières installées · fauteuil + lampe en place · périphériques posés · Playmat en place · MSI Pulse 17 opérationnel sur le bureau"
+      "result": "Bureau monté · hauteur réglée · fauteuil + lampe en place · périphériques posés · Playmat en place · MSI Pulse 17 opérationnel sur le bureau"
     },
     {
       "num": 1,
@@ -1141,14 +1023,14 @@
         {
           "title": "Support de rangement MSI Pulse 17",
           "items": [
-            "Fixer les 3 pièces du support otuiaim sous le KARLBY : une à gauche, une à droite, une à l'arrière",
+            "Fixer les 3 pièces du support otuiaim sous le plateau : une à gauche, une à droite, une à l'arrière",
             "Glisser le MSI Pulse 17 (toujours éteint) dans l'emplacement — usage rangement uniquement"
           ]
         },
         {
           "title": "1er Boot + BIOS + Windows",
           "items": [
-            "Fixer bras ONKRON G160-W dual en mode grommet Ø10mm (trou percé dans le KARLBY ; grommet à confirmer sur la fiche ONKRON avant de percer)",
+            "Fixer bras ONKRON G160-W dual sur l'UTESPELARE (fixation à confirmer sur la fiche ONKRON et le plateau avant de percer)",
             "Passer câble DP 1.4 + HDMI 2.0 dans les gaines internes du bras",
             "Fixer G Pro 27Qi 2026 horizontal au centre · VESA 75×75 · câble DP 1.4 → GPU",
             "Brancher clavier + souris (déjà sur bureau depuis 2026)",
@@ -1294,7 +1176,7 @@
             "GPU en position horizontale",
             "Aucun câble visible depuis l'avant",
             "Vue par-dessous : faisceaux rangés + sanglés",
-            "MSI Pulse 17 rangé dans le support otuiaim sous KARLBY"
+            "MSI Pulse 17 rangé dans le support otuiaim sous le bureau"
           ]
         },
         {
@@ -1317,7 +1199,7 @@
     "Câble 12V-2x6 natif RM850e → GPU (pas l'adaptateur fourni avec la 5070 Ti)",
     "Activer XMP/EXPO en BIOS — sinon RAM à 4800 MT/s au lieu de 6000 MT/s",
     "Shuck du 5To EN PREMIER — irréversible",
-    "Vérifier stock KARLBY 186cm avant IKEA Sud",
+    "Vérifier stock UTESPELARE 160cm avant IKEA Sud",
     "Clavier+souris filaire/2.4GHz pour SignalRGB (pas Bluetooth)",
     "Pâte thermique fournie avec l'AIO — ne pas en racheter",
     "RAM slots A2+B2 (pas A1+B1) — dual channel obligatoire",
@@ -1419,7 +1301,7 @@
       "date": "2026-12-08",
       "label": "08/12",
       "pc_total": 4158,
-      "budget_total": 5657
+      "budget_total": 5534
     }
   ],
   "price_history_components": [
@@ -1690,15 +1572,11 @@
   ],
   "purchase_recap": [
     {
-      "label": "Bureau KARLBY + 2×ALEX + visserie + cornières",
+      "label": "Bureau UTESPELARE",
       "when": "Phase 0 · 2026",
-      "price": 313.37,
+      "price": 219,
       "refs": [
-        "karlby",
-        "alex1",
-        "alex2",
-        "visserie",
-        "cornieres"
+        "bureau"
       ]
     },
     {
@@ -1718,9 +1596,9 @@
       ]
     },
     {
-      "label": "Outils perçage + câble mgmt (Amazon)",
+      "label": "Câble management (Amazon)",
       "when": "Phase 0 · 2026",
-      "price": 50.82,
+      "price": 21.88,
       "refs": [
         "outils_bureau"
       ]
@@ -1811,8 +1689,7 @@
     "note": "Un prix qui bouge (RAM, GPU) creuse l'écart"
   },
   "purchase_order": [
-    "Cornières inox (récup taf)",
-    "Bureau IKEA (KARLBY + 2×ALEX)",
+    "Bureau IKEA (UTESPELARE)",
     "PC + G Pro 27Qi ensemble",
     "A24i + bras ONKRON",
     "Périphériques restants"
@@ -1835,7 +1712,7 @@
   ],
   "verification": {
     "sources": "LDLC, TopAchat, Grosbill, Cybertek, IKEA… Le prix affiché est l'offre valide la moins chère.",
-    "priority": "GPU, RAM (en hausse), stock KARLBY 186, cornières inox.",
+    "priority": "GPU, RAM (en hausse), stock UTESPELARE 160.",
     "main_risk": "Le GPU, poste le plus cher et le plus volatil (pénurie mémoire). Plafond : 1 479 €.",
     "notes": [
       "Attendre le CES 2027 pour une 5070 Ti Super 24 Go ?"
@@ -1849,7 +1726,7 @@
   "airflow_note": "Pression positive 6E/4S · P12/P14 Pro Reverse : pales et RGB visibles depuis l'extérieur",
   "workflow_finale": {
     "msi_title": "MSI Pulse 17 — Rangement backup voyage",
-    "msi_text": "Le setup Full White est terminé. Le MSI Pulse 17 est définitivement rangé dans le support otuiaim sous le KARLBY comme backup : voyages, déplacements, solution de secours. Toujours éteint dans son emplacement. S'assurer qu'il est chargé, à jour, et que toutes les données importantes sont synchronisées dessus.",
+    "msi_text": "Le setup Full White est terminé. Le MSI Pulse 17 est définitivement rangé dans le support otuiaim sous le bureau comme backup : voyages, déplacements, solution de secours. Toujours éteint dans son emplacement. S'assurer qu'il est chargé, à jour, et que toutes les données importantes sont synchronisées dessus.",
     "done_title": "Setup terminé !",
     "done_items": [
       "Setup PC Full White complet et opérationnel",

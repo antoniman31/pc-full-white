@@ -131,3 +131,12 @@ Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd
 ### Règles communes mises à jour — 03/12/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Bureau UTESPELARE à la place du KARLBY et des deux ALEX — 10/12/2026
+
+Décision d'Antoni : un seul bureau IKEA UTESPELARE (160×80 cm, décor frêne/gris, hauteur réglable 68-78 cm, cadre métal, passe-câbles intégré, réf. 105.715.32, 219 € lus par la sonde du relevé le 10/12) remplace le plateau KARLBY, les caissons ALEX 1 et 2, la visserie et les cornières. Passe-câble Ø60, scie-cloche et foret sortent aussi du budget (le bureau a son passe-câbles ; à racheter si le bras ONKRON exige un trou). Effet : mobilier 2026 de 600,31 € à 477,00 €, reste à acheter de 5 236,02 € à 5 112,71 € (−123,31 €), marge sur la limite de 5 200 € de −36,02 € à +87,29 €.
+
+- `data/prices.json` : article `bureau` ; récapitulatif, ordre d'achat, risques, points critiques et textes qui parlaient du KARLBY ou des ALEX (multiprise, support otuiaim, bras ONKRON) mis à jour ; dernier point de l'historique (08/12) recalculé comme le fait `scraper/changes.py`.
+- `scraper/sources.json` : entrée `bureau` (IKEA, 1 source suffit) ; entrées KARLBY, ALEX 1 et 2, visserie, scie-cloche, foret et passe-câble retirées.
+- Workflow phase 0 : étapes génériques (notice IKEA, hauteur, stabilité) ; les cases cochées de cette phase sont repérées par leur position, donc à revérifier.
+- Perdus avec ce bureau : le rangement des caissons et 26 cm de plan de travail.
