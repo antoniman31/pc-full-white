@@ -1823,7 +1823,100 @@
         "date": "2026-12-10",
         "etat": "verifie"
       },
-      "usage": "CHA_FAN 3 · ARGB n°3"
+      "usage": "CHA_FAN 3 · ARGB n°3",
+      "fiche": {
+        "source": "LDLC (variante noire du même ventilateur : à confirmer pour le blanc)",
+        "url": "https://www.ldlc.com/fiche/PB00711582.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Arctic P12 Pro Reverse A-RGB (Noir)"
+              ],
+              [
+                "Marque",
+                "Arctic"
+              ],
+              [
+                "Modèle",
+                "ACFAN00322A"
+              ]
+            ]
+          },
+          {
+            "titre": "Spécifications techniques",
+            "lignes": [
+              [
+                "Utilisation",
+                "Boîtier"
+              ],
+              [
+                "Couleur",
+                "Noir"
+              ],
+              [
+                "Lumineux",
+                "Oui"
+              ],
+              [
+                "Connecteur(s)",
+                "4 Pins Femelle · 1 X Connecteur(s) LED RGB adressable(s)"
+              ],
+              [
+                "Reverse (pales inversées)",
+                "Oui"
+              ],
+              [
+                "PWM",
+                "Oui"
+              ],
+              [
+                "Heat Pipe (Caloduc)",
+                "Non"
+              ],
+              [
+                "Type de refroidissement",
+                "Actif (fansink)"
+              ],
+              [
+                "Diamètre ventilateur",
+                "120 mm"
+              ],
+              [
+                "Vitesse de rotation mini",
+                "500 RPM"
+              ],
+              [
+                "Vitesse de rotation maxi",
+                "3000 RPM"
+              ],
+              [
+                "Débit d'air maxi",
+                "73 CFM"
+              ],
+              [
+                "Pression",
+                "4.5 mm/H2O"
+              ],
+              [
+                "Poids",
+                "185 g"
+              ],
+              [
+                "Utilisation",
+                "Bureautique · Gamer · Multimédia"
+              ],
+              [
+                "Pack",
+                "Non"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ventilos_bottom",
@@ -2141,7 +2234,39 @@
           "price": 17.58,
           "seen": "2026-12-10"
         }
-      ]
+      ],
+      "fiche": {
+        "source": "l'intitulé de l'article",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Éditeur",
+                "Microsoft"
+              ],
+              [
+                "Produit",
+                "Windows 11 Pro"
+              ],
+              [
+                "Licence",
+                "OEM"
+              ],
+              [
+                "Architecture",
+                "64 bits"
+              ],
+              [
+                "Facture",
+                "À garder"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "outils_montage",
@@ -2155,6 +2280,30 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "sans_source"
+      },
+      "fiche": {
+        "source": "l'intitulé de l'article (références à choisir)",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Contenu",
+            "lignes": [
+              [
+                "Tournevis",
+                "Magnétique"
+              ],
+              [
+                "Serre-câbles",
+                "Blancs"
+              ],
+              [
+                "Références",
+                "À choisir"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -2609,9 +2758,9 @@
       "name": "Bras VESA ONKRON G160-W blanc",
       "price": 58.99,
       "status": "to_buy",
-      "note": "Dual · Gas spring · 10 kg max par écran · mode grommet Ø10mm (à confirmer sur fiche ONKRON)",
+      "note": "Dual · Gas spring · charge max à confirmer · mode grommet Ø10mm (à confirmer sur fiche ONKRON)",
       "specs": {
-        "Type": "Dual · Gas spring · 10 kg max par écran · blanc",
+        "Type": "Dual · Gas spring · charge max à confirmer · blanc",
         "VESA": "75×75 · Fixation sur l'UTESPELARE à confirmer (fiche ONKRON et épaisseur du plateau) avant de percer ou de pincer",
         "Câblage": "2 câbles DP + HDMI passent dans les gaines internes"
       },
@@ -2642,6 +2791,46 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "fiches de revendeurs (Newegg, Marsietis, Aio.lv : pages fermées aux robots)",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Marque",
+                "ONKRON"
+              ],
+              [
+                "Modèle",
+                "G160-W"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Écrans",
+                "2, de 13 à 32 pouces"
+              ],
+              [
+                "VESA",
+                "75×75 et 100×100"
+              ],
+              [
+                "Fixation",
+                "Pince ou passe-câble (grommet)"
+              ],
+              [
+                "Charge maximale",
+                "À confirmer : 8 kg au total, 8 kg par écran ou 16 kg au total selon les vendeurs"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -2784,7 +2973,144 @@
       "name": "Clavier Aula F108 Pro",
       "price": 75,
       "status": "bought",
-      "note": "Full size · blanc · mécanique · keycaps AZERTY"
+      "note": "Full size · blanc · mécanique · keycaps AZERTY",
+      "fiche": {
+        "source": "Epomaker, revendeur du F108 Pro (modèle ANSI QWERTY : le tien est AZERTY)",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Boîtier",
+            "lignes": [
+              [
+                "Marque",
+                "EPOMAKER X AULA"
+              ],
+              [
+                "Modèle",
+                "F108 PRO"
+              ],
+              [
+                "Format",
+                "Full size 100 %, 104 touches (ANSI US)"
+              ],
+              [
+                "Poids",
+                "1,2 kg"
+              ],
+              [
+                "Dimensions",
+                "44,5 × 14,15 × 4,3 cm"
+              ],
+              [
+                "Boîtier",
+                "ABS"
+              ],
+              [
+                "Plaque",
+                "PC flex-cut partielle"
+              ],
+              [
+                "Montage",
+                "Gasket"
+              ]
+            ]
+          },
+          {
+            "titre": "Touches et switches",
+            "lignes": [
+              [
+                "Stabilisateurs",
+                "Sur plaque"
+              ],
+              [
+                "Profil des touches",
+                "Cherry"
+              ],
+              [
+                "Matière des touches",
+                "PBT double injection"
+              ],
+              [
+                "Switch",
+                "5 broches pré-lubrifié"
+              ],
+              [
+                "Hot-swap",
+                "Oui, switches 3 ou 5 broches"
+              ]
+            ]
+          },
+          {
+            "titre": "Connexion et batterie",
+            "lignes": [
+              [
+                "Batterie",
+                "8000 mAh"
+              ],
+              [
+                "Connexion",
+                "Filaire USB-C, 2,4 GHz, Bluetooth 5.0"
+              ],
+              [
+                "Compatibilité",
+                "Mac, Windows, Android"
+              ],
+              [
+                "Fréquence d'interrogation",
+                "1000 Hz (USB, 2,4 GHz) · 125 Hz (Bluetooth)"
+              ],
+              [
+                "Latence",
+                "3 ms (filaire, 2,4 GHz) · 15 ms (Bluetooth)"
+              ]
+            ]
+          },
+          {
+            "titre": "Éclairage et fonctions",
+            "lignes": [
+              [
+                "Écran",
+                "LCD 1,14 pouce"
+              ],
+              [
+                "Rétroéclairage",
+                "RGB par touche, orienté sud"
+              ],
+              [
+                "Anti-ghosting",
+                "N-Key Rollover"
+              ]
+            ]
+          },
+          {
+            "titre": "Switch LEOBOG Reaper (l'un des trois switches proposés)",
+            "lignes": [
+              [
+                "Type",
+                "Linéaire"
+              ],
+              [
+                "Force d'actionnement",
+                "45 ± 3 gf"
+              ],
+              [
+                "Force de fond",
+                "55 ± 3 gf"
+              ],
+              [
+                "Pré-course",
+                "1,8 ± 0,3 mm"
+              ],
+              [
+                "Course totale",
+                "3,6 ± 0,3 mm"
+              ]
+            ]
+          }
+        ],
+        "url": "https://epomaker.com/products/epomaker-x-aula-f108-pro"
+      }
     },
     {
       "id": "souris",
@@ -2956,7 +3282,39 @@
         "etat": "sans_reponse",
         "raison": "aucune source exploitable"
       },
-      "price_manual": true
+      "price_manual": true,
+      "fiche": {
+        "source": "l'intitulé du produit validé le 10/12/2026",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Marque",
+                "Velcro"
+              ],
+              [
+                "Modèle",
+                "One-Wrap"
+              ],
+              [
+                "Couleur",
+                "Blanc"
+              ],
+              [
+                "Largeur",
+                "10 mm"
+              ],
+              [
+                "Longueur",
+                "5 m"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "icon": "📌",
@@ -2977,6 +3335,30 @@
         "date": "2026-12-10",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
+      },
+      "fiche": {
+        "source": "l'intitulé du produit validé le 21/10/2026",
+        "manuelle": true,
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Marque",
+                "3M"
+              ],
+              [
+                "Type",
+                "Clips câbles adhésifs"
+              ],
+              [
+                "Quantité",
+                "50 pièces"
+              ]
+            ]
+          }
+        ]
       }
     }
   ],

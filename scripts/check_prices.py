@@ -33,7 +33,13 @@ def fiche_valide(f) -> bool:
     """Forme de la fiche technique lue par le relevé (scraper/specs.py). Elle vient du web : le site l'affiche telle quelle
     (échappée), mais une donnée mal formée doit faire échouer le contrôle plutôt que casser une carte."""
     try:
-        if not isinstance(f, dict) or not f.get("source") or not str(f.get("url", "")).startswith("https://"):
+        if not isinstance(f, dict) or not f.get("source"):
+            return False
+        # une fiche saisie à la main n'a pas toujours de page à citer ; si elle en donne une, elle est en https
+        if f.get("manuelle") is True:
+            if "url" in f and not str(f["url"]).startswith("https://"):
+                return False
+        elif not str(f.get("url", "")).startswith("https://"):
             return False
         date.fromisoformat(f.get("date", ""))
         groupes = f.get("groupes")

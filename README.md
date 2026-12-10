@@ -79,7 +79,7 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Ajouter une source.** Dans `scraper/sources.json`, ajoute `{"retailer": "ldlc", "url": "https://…"}` à `sources` de l'article. Pour vérifier qu'une adresse est lisible, utilise d'abord `sonde`. En local : `pip install -r scraper/requirements.txt`, puis `python3 scraper/update_prices.py --dry-run` (ou `--probe URL`).
 
-**Fiches techniques.** À chaque relevé complet, le script lit aussi la fiche technique de chaque article (une requête de plus) et l'écrit sous `fiche` dans `prices.json`. Quatre sites ont un lecteur : LDLC (en français), Rue du Commerce, PC&Co et mi.com (Xiaomi, en anglais) ; un autre site reste « fiche non lue » ; le site la montre dans un pli « Fiche technique complète ». Une fiche n'est gardée que si sa désignation correspond aux motifs `match` de l'article. Pour un produit vendu par l'un de ces sites, ajoute `"fiche_url"` à son entrée de `sources.json` (pour LDLC, l'adresse est déduite de sa source si elle manque). Une fiche saisie à la main (disque dur, d'après la fiche Seagate) n'est jamais écrasée. `python3 scraper/update_prices.py --fiches` lit seulement les fiches, sans toucher aux prix. Un article sans fiche s'affiche « Fiche technique non lue ».
+**Fiches techniques.** À chaque relevé complet, le script lit aussi la fiche technique de chaque article (une requête de plus) et l'écrit sous `fiche` dans `prices.json`. Quatre sites ont un lecteur : LDLC (en français), Rue du Commerce, PC&Co et mi.com (Xiaomi, en anglais) ; un autre site reste « fiche non lue » ; le site la montre dans un pli « Fiche technique complète ». Une fiche n'est gardée que si sa désignation correspond aux motifs `match` de l'article. Pour un produit vendu par l'un de ces sites, ajoute `"fiche_url"` à son entrée de `sources.json` (pour LDLC, l'adresse est déduite de sa source si elle manque). Une fiche saisie à la main n'est jamais écrasée : celle du disque dur vient de la fiche Seagate, celle du clavier d'Epomaker (revendeur, modèle ANSI), celle des ventilos SIDE de LDLC (variante noire). Les fiches marquées `"manuelle": true` (OS, outils, velcro, clips, bras) ne viennent d'aucune page lue : elles reprennent l'intitulé du produit ou plusieurs fiches de revendeurs, et le site écrit « saisie à la main ». Leur adresse est facultative, mais toujours en https si elle existe. `python3 scraper/update_prices.py --fiches` lit seulement les fiches, sans toucher aux prix. Un article sans fiche s'affiche « Fiche technique non lue ».
 
 Carte ouverte : trois chiffres clés tirés de la fiche, le moins cher en bloc « Meilleur prix » puis les autres magasins comparés (barre et écart en euros), « Mon installation » (champ `usage`, jamais écrasé par le relevé) et une alerte « description à vérifier » quand un chiffre écrit à la main n'est dans aucune ligne de la fiche. Deux colonnes à partir de 840 px.
 
@@ -134,7 +134,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 
 | Tests | Nombre | Rôle |
 |---|---|---|
-| `scraper/tests` (Python) | 175 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
+| `scraper/tests` (Python) | 176 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
 | `tests/unit` (Node) | 21 | nettoyage des changements locaux, calcul du budget |
 | `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 

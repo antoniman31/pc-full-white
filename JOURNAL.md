@@ -236,3 +236,12 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 - Alerte « description à vérifier » : « 15,0 mm » vaut « 15 mm » et « 512 Mbit » vaut « 64 Mo », ce qui évite deux fausses alertes sur le disque dur et le BIOS de la carte mère. Trois chiffres clés ajoutés pour la carte mère, le disque dur et les deux écrans.
 - Pas lues : RAM CL38 (Corsair répond 403), ventilos SIDE (page LDLC d'un produit voisin), bras ONKRON, support MSI, OS, outils de montage.
 
+### Fiches de 7 articles de plus, dont 5 saisies à la main — 10/12/2026
+
+- Ventilos SIDE : fiche LDLC du P12 Pro Reverse A-RGB (19 lignes). LDLC ne montre que la variante noire dans son titre : la source le dit, à confirmer pour le blanc. Pas de `fiche_url` dans `sources.json` : la garde « blanc » du relevé refuserait cette fiche et la remplacerait par rien.
+- Clavier Aula F108 Pro : fiche saisie d'après la page Epomaker, qui est un revendeur partenaire et vend le modèle ANSI QWERTY (le tien est AZERTY). Poids, batterie 8000 mAh, latences, fréquence d'interrogation et switch Reaper (45 gf) y sont. Le switch du tien n'est pas connu : la fiche le présente comme l'un des trois proposés.
+- Nouveau champ `"manuelle": true` sur une fiche : le site écrit « Fiche saisie à la main le … » au lieu de « lue le … », et `check_prices.py` n'exige plus d'adresse (si elle existe, elle reste en https). Ce champ sert aux articles qui n'ont aucune page à lire : OS, outils de montage, velcro, clips (intitulé du produit seulement), bras ONKRON (consensus des revendeurs, dont les pages sont fermées aux robots).
+- Bras ONKRON : j'avais écrit « 10 kg max par écran » le 10/12 (#111) sans source. Les vendeurs donnent 8 kg au total, 8 kg par écran ou 16 kg au total : la charge est maintenant « à confirmer » dans la note, le type et la fiche.
+- Casque, souris, RAM : pas de fiche. SteelSeries n'a pas de tableau sur ses pages, Corsair répond 403, Currys et Newegg bloquent les robots, TechPowerUp demande un test anti-robot (non contourné). Les chiffres des extraits de recherche se contredisent (garantie 1 ou 2 ans, batterie 80 ou 200 h selon la génération) : rien n'est écrit tant qu'Antoni n'a pas collé la fiche.
+- Tests : `test_check_prices_fiche_saisie_a_la_main_avec_ou_sans_adresse` (Python, vu échouer avant) et « une fiche saisie à la main le dit » (navigateur, vu échouer avant).
+
