@@ -2,7 +2,7 @@
   "meta": {
     "project": "PC Full White",
     "owner": "AntoniMan31",
-    "last_verified": "2026-12-08",
+    "last_verified": "2026-12-10",
     "next_verification": "2026-12-15",
     "currency": "EUR",
     "prime_limit": 5200,
@@ -12,25 +12,25 @@
     "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 320 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
     "workflow_subtitle": "6 phases · Gaming · Dev Android · IA locale · Mai-Juin 2027",
     "last_run": {
-      "date": "2026-12-08",
-      "tracked": 29,
-      "verified": 16,
-      "updated": 9,
+      "date": "2026-12-10",
+      "tracked": 23,
+      "verified": 18,
+      "updated": 2,
       "searches": {
-        "used": 21,
+        "used": 9,
         "budget": 40
       }
     }
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5112.71,
-    "total_complete": 5533.89,
-    "margin_vs_prime": 87.29,
-    "pc_total": 4158.49,
-    "pc_margin": -383.49,
+    "remaining_to_buy": 5119.31,
+    "total_complete": 5540.49,
+    "margin_vs_prime": 80.69,
+    "pc_total": 4158.48,
+    "pc_margin": -383.48,
     "mobilier_2026_total": 477.0,
-    "periph_2027_remaining": 4635.71
+    "periph_2027_remaining": 4642.31
   },
   "pc_components": [
     {
@@ -46,33 +46,36 @@
           "retailer": "Grosbill",
           "url": "https://www.grosbill.com/processeur/amd-ryzen-7-9800x3d-148505.aspx",
           "price": 434.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Cybertek",
           "url": "https://www.cybertek.fr/processeur/amd-ryzen-7-9800x3d-148505.aspx",
           "price": 444.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wpr_puis_ref_est_in20025379.html",
           "price": 489.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00650664.html",
           "price": 499.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202410210084.html",
-          "price": 499.95,
-          "seen": "2026-12-08"
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "cm",
@@ -94,14 +97,18 @@
           "retailer": "PC&Co",
           "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
           "price": 263.9,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/ASUS-dalimentation-Emplacement-emplacements-Realtek/dp/B0GKGT264T",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "ram",
@@ -117,14 +124,24 @@
           "retailer": "Rue du Commerce",
           "url": "https://www.rueducommerce.fr/p/r24074098366.html",
           "price": 802.74,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Materiel.net",
+          "url": "https://www.materiel.net/produit/202308070053.html",
+          "price": null
         },
         {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/CORSAIR-Vengeance-6000MHz-Informatique-Compatible/dp/B0CD7WZRHF",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "a_confirmer",
+        "raison": "1 source valide sur 2 requises"
+      }
     },
     {
       "id": "ssd",
@@ -140,21 +157,24 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ssd_puis_ref_est_in20014575.html",
           "price": 579.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00512964.html",
           "price": 599.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202208170009.html",
-          "price": 599.95,
-          "seen": "2026-12-08"
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "hdd",
@@ -181,21 +201,24 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wgfx_pcie_puis_ref_est_in20027237.html",
           "price": 1699.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00666549.html",
           "price": 1739.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202502100015.html",
-          "price": 1739.95,
-          "seen": "2026-12-08"
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "boitier",
@@ -227,7 +250,11 @@
           "url": "https://www.materiel.net/produit/202501140058.html",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "alim",
@@ -243,21 +270,24 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20028130.html",
           "price": 129.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00677515.html",
           "price": 134.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202504100019.html",
-          "price": 134.95,
-          "seen": "2026-12-08"
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "aio",
@@ -272,21 +302,24 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_reliq_puis_ref_est_in20028061.html",
           "price": 104.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00686389.html",
           "price": 109.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Materiel.net",
           "url": "https://www.materiel.net/produit/202504020033.html",
-          "price": 109.95,
-          "seen": "2026-12-08"
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "ventilos_side",
@@ -316,7 +349,11 @@
           "price": 39.49,
           "seen": "2026-12-08"
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "ventilos_bottom",
@@ -332,21 +369,24 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20030417.html",
           "price": 44.97,
-          "seen": "2026-12-08"
-        },
-        {
-          "retailer": "Materiel.net",
-          "url": "https://www.materiel.net/produit/202511060037.html",
-          "price": 47.85,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00716214.html",
           "price": 47.85,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Materiel.net",
+          "url": "https://www.materiel.net/produit/202511060037.html",
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "ventilo_rear",
@@ -359,24 +399,27 @@
       "note": "Pas de version Reverse du BioniX pour l'instant — veille en cours",
       "offers": [
         {
-          "retailer": "Materiel.net",
-          "url": "https://www.materiel.net/produit/202507240019.html",
-          "price": 15.95,
-          "seen": "2026-12-08"
-        },
-        {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00699283.html",
           "price": 15.95,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20029261.html",
           "price": 15.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Materiel.net",
+          "url": "https://www.materiel.net/produit/202507240019.html",
+          "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "os",
@@ -384,9 +427,63 @@
       "icon": "🪟",
       "name": "OS",
       "model": "Windows 11 Pro OEM · destock-informatique.com",
-      "price": 10,
+      "price": 9.99,
       "status": "to_buy",
-      "note": "Garder la facture · prix à reconfirmer"
+      "note": "Garder la facture · prix à reconfirmer",
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      },
+      "offers": [
+        {
+          "retailer": "Destock Informatique (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:7210650900666929692,headlineOfferDocid:7210650900666929692,imageDocid:1845889960319296780,rds:PC_8784266793398814927%7CPROD_PC_8784266793398814927,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.99,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Eu Informatique (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:14489989375183600803,headlineOfferDocid:14489989375183600803,imageDocid:7396720834471728651,rds:PC_11023735655028891464%7CPROD_PC_11023735655028891464,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.99,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Premiumcdkeys.com (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:9950015432678726174,productid:6875011110733303701,headlineOfferDocid:14658094996024767657,imageDocid:17918725095985327473,rds:PC_15838717919977853440%7CPROD_PC_15838717919977853440,gpcid:15838717919977853440,mid:576462897674115102,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 10.99,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "myOEM.de (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7609242860081056802,productid:8795279070938092803,headlineOfferDocid:13533891290853710137,imageDocid:4255021948387764887,rds:PC_10708000364463169744%7CPROD_PC_10708000364463169744,gpcid:10708000364463169744,mid:576462563295235792,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 11.99,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "eKeys.it (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:1890947212360956412,headlineOfferDocid:1890947212360956412,imageDocid:15793266614599252098,rds:PC_13709616785873932%7CPROD_PC_13709616785873932,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 14.99,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Darty (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7790386968744523379,productid:16066589586725637439,headlineOfferDocid:16543930245935351524,imageDocid:18143906554897879061,rds:PC_12279900301459397288%7CPROD_PC_12279900301459397288,gpcid:12279900301459397288,mid:576462892664446879,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 15.81,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Keytive (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7609242860081056802,productid:8795279070938092803,headlineOfferDocid:3461146086477725149,imageDocid:4255021948387764887,rds:PC_10708000364463169744%7CPROD_PC_10708000364463169744,gpcid:10708000364463169744,mid:576462563295235792,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 17,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Kaufland.fr - Digital-Sell (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:10872852048265395260,headlineOfferDocid:10872852048265395260,imageDocid:12167160300560623935,rds:CID_7633448380439075631%7CPROD_CID_7633448380439075631,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 17.58,
+          "seen": "2026-12-10"
+        }
+      ]
     },
     {
       "id": "outils_montage",
@@ -396,7 +493,11 @@
       "model": "Tournevis magnétique + serre-câbles blancs",
       "price": 30,
       "status": "to_buy",
-      "note": "prix à reconfirmer"
+      "note": "prix à reconfirmer",
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "sans_source"
+      }
     },
     {
       "id": "support_msi",
@@ -406,7 +507,20 @@
       "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · fixé sous le plateau",
       "price": 18,
       "status": "to_buy",
-      "note": ""
+      "note": "",
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "a_confirmer",
+        "raison": "variation de +89%, à confirmer à la main"
+      },
+      "offers": [
+        {
+          "retailer": "Amazon.fr - Seller (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=otuiaim%20support%20rangement%20sous%20bureau%20acier%203%20pi%C3%A8ces&prds=productid:5944435588285305958,headlineOfferDocid:5944435588285305958,imageDocid:16465298625250380248,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 33.99,
+          "seen": "2026-12-10"
+        }
+      ]
     }
   ],
   "airflow": [
@@ -532,6 +646,12 @@
           "seen": "2026-12-08"
         },
         {
+          "retailer": "Pixmania",
+          "url": "https://www.pixmania.com/fr/fr/moniteur-de-jeu-mini-led-xiaomi-g-pro-27qi-2026-ela6394eu-655676.html",
+          "price": 327.26,
+          "seen": "2026-12-10"
+        },
+        {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Xiaomi-Gaming-Monitor-FreeSync-DCI-P3/dp/B0GT69SMGQ/",
           "price": 349,
@@ -542,7 +662,11 @@
           "url": "https://www.cdiscount.com/informatique/ecrans-informatiques/xiaomi-monitor-gaming-g-pro/f-10732-aaczm78275.html",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "a24i",
@@ -595,7 +719,11 @@
           "url": "https://www.cdiscount.com/informatique/ecrans-informatiques/ecran-pc-xiaomi-a24i-23-8-dalle-ips-100/f-10732-aaahp38589.html",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     }
   ],
   "peripherals": [
@@ -635,7 +763,7 @@
           "retailer": "ONKRON",
           "url": "https://onkron.fr/products/g160-blanc-support-de-bureau-pour-2-ecrans-pc-de-13-a-32-et-10-kg-max-chacun",
           "price": 60.99,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         },
         {
           "retailer": "Darty",
@@ -647,7 +775,11 @@
           "url": "https://www.cdiscount.com/informatique/ecran-pc/onkron-g160wht-support-pour-2-moniteurs-de-13-a-27/f-1071004-onk4603728442105.html",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "casque",
@@ -678,10 +810,42 @@
       "id": "enceintes",
       "icon": "🔊",
       "name": "Enceintes Logitech Z207 blanche",
-      "price": 46.71,
+      "price": 53.32,
       "status": "to_buy",
       "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires · PCComponentes 54,98 € le 2",
-      "offers": []
+      "offers": [
+        {
+          "retailer": "Rue du Commerce",
+          "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
+          "price": 53.32,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Pixmania",
+          "url": "https://www.pixmania.com/fr/fr/enceintes-z207-blanc-140677.html",
+          "price": 58.53,
+          "seen": "2026-12-10"
+        },
+        {
+          "retailer": "Cdiscount",
+          "url": "https://www.cdiscount.com/informatique/clavier-souris-webcam/enceinte-logitech-z207-blanc/f-1070218-log5099206075009.html",
+          "price": null
+        },
+        {
+          "retailer": "Fnac",
+          "url": "https://www.fnac.com/Logitech-Z207-Haut-parleurs-pour-PC-canal-2-0-sans-fil-Bluetooth-5-Watt-Totale-blanc/a11034435/w-4",
+          "price": null
+        },
+        {
+          "retailer": "Darty",
+          "url": "https://www.darty.com/nav/achat/ref/MC111034435.html",
+          "price": null
+        }
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "clavier",
@@ -747,7 +911,11 @@
           "price": 219,
           "seen": "2026-12-10"
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "fauteuil",
@@ -756,7 +924,18 @@
       "model": "IKEA MATCHSPEL Bomstad gris clair · réf. 905.715.28",
       "price": 179,
       "status": "to_buy",
-      "offers": []
+      "offers": [
+        {
+          "retailer": "IKEA",
+          "url": "https://www.ikea.com/fr/fr/p/-90571528/",
+          "price": 179,
+          "seen": "2026-12-10"
+        }
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     },
     {
       "id": "lampe",
@@ -800,7 +979,11 @@
           "url": "https://www.fnac.com/Lampe-de-bureau-intelligente-Xiaomi-1S-Blanc/a15695156/w-4",
           "price": null
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "verifie"
+      }
     }
   ],
   "outils_bureau": [
@@ -836,7 +1019,12 @@
           "price": 16.99,
           "seen": "2026-10-21"
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "sans_reponse",
+        "raison": "aucune source exploitable"
+      }
     },
     {
       "icon": "📌",
@@ -850,9 +1038,14 @@
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=productid:114417531864378830,headlineOfferDocid:114417531864378830,imageDocid:3151219232061491351,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 8.79,
-          "seen": "2026-12-08"
+          "seen": "2026-12-10"
         }
-      ]
+      ],
+      "verif": {
+        "date": "2026-12-10",
+        "etat": "a_confirmer",
+        "raison": "1 source valide sur 2 requises"
+      }
     }
   ],
   "risks": [
@@ -1300,6 +1493,12 @@
       "label": "08/12",
       "pc_total": 4158,
       "budget_total": 5534
+    },
+    {
+      "date": "2026-12-10",
+      "label": "10/12",
+      "pc_total": 4158,
+      "budget_total": 5540
     }
   ],
   "price_history_components": [
@@ -1312,11 +1511,11 @@
       "series": [
         367,
         489.99,
-        489.99,
         544.99,
         404.99,
         404.99,
         404.99,
+        434.99,
         434.99
       ],
       "refs": [
@@ -1332,11 +1531,11 @@
       "series": [
         270,
         283.9,
-        283.9,
         252.9,
         252.9,
         256.9,
         256.9,
+        257.99,
         257.99
       ],
       "refs": [
@@ -1351,7 +1550,7 @@
       "trend": "up",
       "series": [
         549,
-        652.52,
+        669.84,
         669.84,
         669.84,
         669.84,
@@ -1372,11 +1571,11 @@
       "series": [
         570,
         469.99,
-        469.99,
         529.99,
         529.99,
         529.99,
         539.39,
+        579.99,
         579.99
       ],
       "refs": [
@@ -1393,7 +1592,7 @@
         1079,
         1469.99,
         1469.99,
-        1469.99,
+        1699.99,
         1699.99,
         1699.99,
         1699.99,
@@ -1435,8 +1634,8 @@
         129.99,
         129.99,
         129.99,
-        129.99,
         119.99,
+        129.99,
         129.99
       ],
       "refs": [
@@ -1455,8 +1654,8 @@
         99.99,
         99.99,
         99.99,
-        99.99,
         97.64,
+        104.99,
         104.99
       ],
       "refs": [
@@ -1473,10 +1672,10 @@
         76,
         92.7,
         92.7,
-        92.7,
         92.52,
         92.52,
         88.29,
+        92.7,
         92.7
       ],
       "refs": [
@@ -1550,22 +1749,22 @@
   ],
   "price_history_dates": [
     "Réf.",
-    "21/10",
     "24/10",
     "01/11",
     "13/11",
     "15/11",
     "28/11",
-    "08/12"
+    "08/12",
+    "10/12"
   ],
   "price_history_total_series": [
     3249,
-    3877,
     3894,
     3978,
     4068,
     4072,
     4065,
+    4158,
     4158
   ],
   "purchase_recap": [
@@ -1604,7 +1803,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4158.49,
+      "price": 4158.48,
       "refs": [
         "pc_total"
       ]
@@ -1636,7 +1835,7 @@
     {
       "label": "Enceintes Logitech Z207 blanc",
       "when": "Phase 3 · 2027",
-      "price": 46.71,
+      "price": 53.32,
       "refs": [
         "enceintes"
       ]
