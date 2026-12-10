@@ -51,6 +51,23 @@ def render_report(run) -> str:
               "script : voir la table des sites plus bas."]
     L.append("")
 
+    # Ce qui n'est pas vérifié passe avant tout le reste : c'est le seul endroit où on le voit en clair.
+    non_verifies = [i for i in run.tracked if d[i].status in ("proposed", "unknown", "uncovered")]
+    if non_verifies:
+        L += ["### Articles non vérifiés", "",
+              f"{len(non_verifies)} sur {len(run.tracked)} : leur prix reste celui d'avant.", "",
+              "| Article | Prix gardé | Pourquoi |", "|---|---:|---|"]
+        for i in non_verifies:
+            x = d[i]
+            if x.status == "uncovered":
+                why = x.reason or "sans source : estimation non suivie"
+            else:
+                why = x.reason or "aucune offre exploitable"
+            if x.status == "proposed" and x.new is not None:
+                why += f" (proposé : {eur(x.new)})"
+            L.append(f"| {_cell(run.names[i])} | {eur(x.old)} | {_cell(why)} |")
+        L.append("")
+
     # Prix cibles : ce qui fait économiser, c'est d'acheter au bon moment, pas de suivre une courbe.
     # Seul un prix vérifié aujourd'hui (mis à jour ou stable) compte comme « atteint » : un prix
     # « à confirmer » repose sur une seule source et déclencherait de fausses alertes.

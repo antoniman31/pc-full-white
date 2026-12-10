@@ -23,6 +23,8 @@ TOL = 0.011  # centime près
 SECTIONS = ["pc_components", "screens", "peripherals", "mobilier", "outils_bureau"]
 # Lignes à 0 € volontaires (matériel déjà possédé, pièces fournies).
 ZERO_OK = {"hdd", "cornieres"}
+# États de vérification écrits par le relevé sur chaque article suivi (voir scraper/update_prices.py, VERIF_ETAT).
+VERIF_ETATS = {"verifie", "a_confirmer", "sans_reponse", "sans_source"}
 
 erreurs: list[str] = []
 
@@ -76,6 +78,15 @@ def main() -> int:
                 t = it["target_price"]
                 if not isinstance(t, (int, float)) or isinstance(t, bool) or t <= 0:
                     err(f"{sec}/{ident} : target_price doit être un nombre positif ({t!r})")
+            if "verif" in it:
+                v = it["verif"]
+                try:
+                    date.fromisoformat(v.get("date", "")) if isinstance(v, dict) else None
+                    date_ok = isinstance(v, dict)
+                except (ValueError, TypeError):
+                    date_ok = False
+                if not date_ok or v.get("etat") not in VERIF_ETATS or ("raison" in v and not isinstance(v["raison"], str)):
+                    err(f"{sec}/{ident} : verif invalide ({v!r})")
             for o in it.get("offers", []):
                 prix = o.get("price") if isinstance(o, dict) else None
                 sans_prix = isinstance(o, dict) and "price" in o and prix is None   # lien d'achat seul

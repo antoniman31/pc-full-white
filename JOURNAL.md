@@ -140,3 +140,14 @@ Décision d'Antoni : un seul bureau IKEA UTESPELARE (160×80 cm, décor frêne/g
 - `scraper/sources.json` : entrée `bureau` (IKEA, 1 source suffit) ; entrées KARLBY, ALEX 1 et 2, visserie, scie-cloche, foret et passe-câble retirées.
 - Workflow phase 0 : étapes génériques (notice IKEA, hauteur, stabilité) ; les cases cochées de cette phase sont repérées par leur position, donc à revérifier.
 - Perdus avec ce bureau : le rangement des caissons et 26 cm de plan de travail.
+
+### Chaque prix dit s'il est vérifié — 10/12/2026
+
+Constat d'Antoni : le relevé ne vérifie pas tous les prix. Mesuré sur 23 articles suivis (relevé à blanc du 10/12, sans SerpApi) : 11 confirmés par fiches directes, 1 à confirmer (RAM, 1 source sur 2), 6 sans fiche directe (recherches SerpApi seulement), 2 « produit modifié » jamais écrits (enceintes, chaise), 3 sans source (OS, outils de montage, support MSI). Le forfait SerpApi n'était pas le frein (21 recherches sur 40 le 08/12).
+
+- Le relevé écrit `verif` (`date`, `etat`, `raison`) sur chaque article suivi ; `check_prices.py` en contrôle la forme ; le site l'affiche sous le prix et la raison dans la carte dépliée ; le résumé du relevé commence par « Articles non vérifiés ».
+- Cause des deux articles jamais confirmés : le renommage de la chaise restait dans `data/changes.json` et remettait `product_changed` à chaque relevé. Retiré de `changes.json` ; le drapeau est retiré sur la chaise et les enceintes (le relevé à blanc lit alors les enceintes à 56,10 € au lieu de 46,71 €).
+- Materiel.net passe en lien d'achat seulement (8 sources) : illisible depuis GitHub.
+- Sans clé SerpApi, un article qu'on ne trouve que par recherche est dit « recherches désactivées », pas « sans source », et son état n'est pas écrasé.
+- Corrigé en route : la mention de fraîcheur ne passait pas à la ligne et poussait le chevron hors de la carte à 360 px et texte à 200 % (test ajouté, vu échouer avant).
+- Reste (PR suivante, avec Antoni) : sources pour boîtier, ventilos SIDE, G Pro 27Qi, lampe, velcro, clips, OS, support MSI, et deux articles précis à la place de « outils de montage ».

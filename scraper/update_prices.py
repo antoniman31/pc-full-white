@@ -155,7 +155,10 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
         cfg = effective_cfg(item, items.get(item_id, {}))
         srcs = [x for x in cfg.get("sources", []) if not x.get("link_only")]
         if not srcs and not ((shop or amazon) and cfg.get("query")):
-            decisions[item_id] = Decision("uncovered", item.get("price"))
+            # Un article qu'on ne trouve que par recherche n'est pas « sans source » quand les recherches sont éteintes (pas de clé
+            # SerpApi, ou essai local) : le dire, et ne pas écraser l'état d'un relevé précédent fait avec la clé.
+            decisions[item_id] = Decision("uncovered", item.get("price"),
+                                          reason="aucune fiche directe et recherches SerpApi désactivées" if cfg.get("query") else "")
             continue
         log(f"→ {names[item_id]} ({len(srcs)} source(s))")
         results = []
@@ -184,6 +187,8 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
     if not dry_run and not only:
         for item_id, item in tracked:
             d = decisions[item_id]
+            if not (d.status == "uncovered" and d.reason):
+                item["verif"] = verif_of(d, today)
             links = [x for x in effective_cfg(item, items.get(item_id, {})).get("sources", []) if x.get("link_only")]
             if d.status in ("updated", "stable", "proposed") or links:
                 keep = d.status in ("updated", "stable", "proposed")
@@ -193,6 +198,19 @@ def run(data: dict, sources: dict, fetcher: Fetcher, today: date, only: set[str]
             record_history(data, today)
         stamp(data, today, len(tracked), len(verified), len(updates), result.marked_verified, result.searches)
     return result
+
+
+# État de vérification écrit sur chaque article suivi (« verif » dans prices.json) : le site l'affiche sous le prix.
+# Seuls « updated » et « stable » sont une vérification : un prix confirmé par assez de sites.
+VERIF_ETAT = {"updated": "verifie", "stable": "verifie", "proposed": "a_confirmer",
+              "unknown": "sans_reponse", "uncovered": "sans_source"}
+
+
+def verif_of(d: Decision, today: date) -> dict:
+    v = {"date": today.isoformat(), "etat": VERIF_ETAT[d.status]}
+    if d.status in ("proposed", "unknown") and d.reason:
+        v["raison"] = d.reason[:140]        # une page de blocage peut rapporter un long message : on le tronque
+    return v
 
 
 def _with_shopping(item, cfg, results, params, shop, amazon, budget, labels, log, today):

@@ -34,7 +34,7 @@ navigateur ──► « Envoyer » ──► PR site-changes/… ─────
 
 **Thèmes.** Réglages ou icône en haut de page. En Auto, le thème suit le système. L'impression repasse toujours en clair.
 
-**Fraîcheur d'un prix.** Une alerte ambre « à vérifier » apparaît si le prix a plus de 7 jours ou repose sur une seule boutique (IKEA, seul vendeur de ses produits, est exclu de cette règle).
+**Vérification d'un prix.** Sous chaque prix, le site dit ce que le dernier relevé a pu faire : « vérifié le 08/12 », ou une alerte ambre « non confirmé » / « sans réponse » (la raison est dans la carte dépliée), ou « estimation, non suivie » pour un article sans source. Tant qu'un article n'a pas d'état (avant le premier relevé qui l'écrit), la mention se déduit des offres : alerte si le prix a plus de 7 jours ou repose sur une seule boutique (IKEA, seul vendeur de ses produits, est exclu de cette règle).
 
 **Envoyer ses changements.** Achats, prix saisis, produits modifiés, articles ajoutés ou supprimés :
 1. Dans Réglages, colle un **token GitHub fine-grained** limité à ce dépôt : *Contents*, *Pull requests* et *Actions* en écriture, 90 jours maximum. Il reste dans ce navigateur ; « Oublier le token » l'efface.
@@ -61,7 +61,9 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Respect des sites.** Données structurées uniquement (JSON-LD, microdata, Open Graph, via [extruct](https://github.com/scrapinghub/extruct)), jamais « le premier montant de la page ». Identifiant `pc-full-white-price-check`, `robots.txt` respecté, une requête toutes les 3 s par site. Un site qui bloque est signalé, pas contourné.
 
-**Liens d'achat.** Chaque article garde dans `prices.json` (`offers`) les fiches qui ont servi : revendeur, adresse, prix, date. Une fiche momentanément injoignable garde son lien 60 jours.
+**Liens d'achat.** Chaque article garde dans `prices.json` (`offers`) les fiches qui ont servi : revendeur, adresse, prix, date. Une fiche momentanément injoignable garde son lien 60 jours. Materiel.net, illisible depuis GitHub, reste en lien d'achat seulement (`link_only`).
+
+**État de vérification.** À chaque relevé (hors essai et sélection partielle), chaque article suivi reçoit `verif` dans `prices.json` : `{date, etat, raison}`, avec `etat` = `verifie` (prix confirmé par assez de sites), `a_confirmer` (1 source sur 2 requises, variation trop forte…), `sans_reponse` ou `sans_source`. Seul `verifie` compte comme une vérification. Le résumé du relevé commence par la liste des articles non vérifiés et leur raison. Un renommage fait depuis le site (`data/changes.json`) marque l'article « produit modifié » : ses sources ne sont plus lues tant que ce renommage reste dans `changes.json`.
 
 **Google Shopping et Amazon (SerpApi).** Pour les articles que les fiches directes ne confirment pas (Cdiscount, Darty et Fnac interdisent les robots, Materiel.net refuse GitHub, Amazon n'a pas d'API ouverte). Forfait gratuit de 250 recherches par mois ; au plus 40 par passage (25 Shopping, 15 Amazon, Amazon en dernier recours). Une offre vue il y a moins de 14 jours reste valable si le vendeur ne ressort pas aujourd'hui (« mémorisée » dans le rapport). Les produits de référence génériques (`auto: false`) ne sont jamais écrits sans ton accord. Activation : secret de dépôt `SERPAPI_KEY` (*Settings → Secrets and variables → Actions*). Sans lui, le complément est désactivé sans rien casser.
 
