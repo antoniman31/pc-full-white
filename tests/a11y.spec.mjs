@@ -332,10 +332,11 @@ test("le haut de page montre la barre segmentée, les tuiles, les cartes 2026/20
   await expect(page.locator("#stat-pcmargin")).toContainText("224");
 });
 
-test("l'ordre d'achat liste cinq étapes dans l'onglet Budget", async ({ page }) => {
+test("l'ordre d'achat liste quatre étapes dans l'onglet Budget", async ({ page }) => {
   await attendreRendu(page);
-  await expect(page.locator("#purchase-order li")).toHaveCount(5);
-  await expect(page.locator("#purchase-order li").first()).toContainText("Cornières");
+  // Les cornières (récupérées au travail) ne servent plus depuis le bureau UTESPELARE à cadre métal : le bureau ouvre la liste.
+  await expect(page.locator("#purchase-order li")).toHaveCount(4);
+  await expect(page.locator("#purchase-order li").first()).toContainText("Bureau IKEA");
 });
 
 test("le récap des achats totalise le reste à acheter", async ({ page }) => {
