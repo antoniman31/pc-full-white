@@ -65,17 +65,19 @@
       ]
     },
     "ram": {
-      "query": "Corsair Vengeance RGB 32 Go DDR5 6000 CL30 blanc",
+      "query": "Corsair Vengeance RGB 32 Go DDR5 6000 CL30 blanc CMH32GX5M2B6000C30W",
       "match": [
-        "vengeance",
-        "rgb",
+        "vengeance|c30w",
+        "rgb|c30w",
         "6000",
-        "32",
-        "c30|cl30|cl 30",
-        "blanc|white"
+        "32 go|32go|32gb|32 gb|c30w",
+        "c30|cl30|cl 30|c30w",
+        "blanc|white|c30w"
       ],
       "exclude": [
         "64|96|48",
+        "64gb|64 gb|64 go|64go|96gb|96 go|96go|48gb|48 go|48go",
+        "2x32|2 x 32|4x16|4 x 16",
         "noir|black",
         "kit|bundle",
         "sodimm|so dimm|portable|laptop",
