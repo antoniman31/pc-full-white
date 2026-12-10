@@ -24,12 +24,12 @@
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5169.47,
-    "total_complete": 5590.65,
-    "margin_vs_prime": 30.53,
+    "remaining_to_buy": 5162.35,
+    "total_complete": 5583.53,
+    "margin_vs_prime": 37.65,
     "pc_total": 4208.64,
     "pc_margin": -433.64,
-    "mobilier_2026_total": 477.0,
+    "mobilier_2026_total": 469.88,
     "periph_2027_remaining": 4692.47
   },
   "pc_components": [
@@ -1649,10 +1649,10 @@
       "category": "PC",
       "icon": "🔧",
       "name": "Support rangement MSI Pulse 17",
-      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière)",
+      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · Amazon.fr B0CXY4NBK6",
       "price": 18,
       "status": "to_buy",
-      "note": "",
+      "note": "Prix 18 € non confirmé : la seule offre lue est à 33,99 € (Amazon vendeur tiers via Google Shopping). Vérifier la fiche B0CXY4NBK6 avant achat.",
       "verif": {
         "date": "2026-12-10",
         "etat": "a_confirmer",
@@ -2136,9 +2136,9 @@
     {
       "icon": "🪢",
       "name": "Velcro câbles",
-      "ref": "Velcro One-Wrap blanc 10mm×5m officiel",
-      "price": 14.89,
-      "note": "prix à reconfirmer",
+      "ref": "Velcro One-Wrap blanc 10 mm × 5 m",
+      "price": 7.77,
+      "note": "Prix saisi : Kabelbinders.com (1 seule source) — à reconfirmer avant achat",
       "id": "velcro",
       "offers": [
         {
@@ -2170,7 +2170,8 @@
         "date": "2026-12-10",
         "etat": "sans_reponse",
         "raison": "aucune source exploitable"
-      }
+      },
+      "price_manual": true
     },
     {
       "icon": "📌",
@@ -2644,7 +2645,7 @@
       "date": "2026-12-10",
       "label": "10/12",
       "pc_total": 4209,
-      "budget_total": 5591
+      "budget_total": 5584
     }
   ],
   "price_history_components": [
@@ -2941,7 +2942,7 @@
     {
       "label": "Câble management (Amazon)",
       "when": "Phase 0 · 2026",
-      "price": 21.88,
+      "price": 14.76,
       "refs": [
         "outils_bureau"
       ]

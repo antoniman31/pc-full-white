@@ -16,7 +16,7 @@ ne pas sur-construire.
 - [ ] Bras ONKRON G160-W : choisir la fixation sur l'UTESPELARE (plateau avec partie en grillage à l'arrière) d'après la fiche ONKRON et l'épaisseur du plateau, AVANT de percer ou de pincer (charge max 10 kg par écran, d'après ONKRON). Scie-cloche et foret ont été retirés du budget : les racheter si un trou est nécessaire.
 - [ ] Stock UTESPELARE 160 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
 - [ ] Multiprise parafoudre : choisir son emplacement sous le plateau (elle était prévue au dos du caisson ALEX).
-- [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, support otuiaim, type de licence Windows 11 Pro.
+- [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, type de licence Windows 11 Pro, velcro (7,77 € saisi, une seule source) et support otuiaim (18 € non confirmé, Amazon B0CXY4NBK6 : lire le prix sur la page).
 - [ ] Prix non vérifiés (décision du 10/12/2026 : vraiment tous) : fait pour le G Pro 27Qi (fiche Pixmania), l'OS et le support MSI (recherche SerpApi). **À faire** : choisir deux produits précis (tournevis magnétique, serre-câbles blancs) à la place de « outils de montage ». **À vérifier au prochain relevé** (lance un « Essai » dans Réglages) : boîtier, ventilos SIDE, lampe, velcro, clips, OS et support MSI ne passent que par les recherches SerpApi, aucune fiche directe lisible n'ayant été trouvée.
 - [x] Relevé automatique le 1er et le 15 (dernier : 15/11, 21 prix vérifiés sur 26 articles couverts, 29 à suivre).
 

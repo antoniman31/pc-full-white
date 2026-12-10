@@ -214,3 +214,10 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 - Alerte « description à vérifier » : chaque nombre suivi d'une unité (Hz, W, mm, Mo/s…) écrit dans le modèle ou les caractéristiques doit se retrouver dans une ligne de la fiche. Sur les données d'aujourd'hui : aucun faux positif sur les 8 fiches lues. Elle ne peut pas juger les articles sans fiche (21 sur 29), dont l'A24i.
 - Sur grand écran (840 px et plus), la carte ouverte passe en deux colonnes : prix et achat à gauche, fiche et installation à droite.
 - **Pas fait, volontairement** : la ligne courte du modèle n'est pas générée depuis la fiche. Elle demande un gabarit par type de produit et n'aurait servi que pour 8 articles ; les tuiles couvrent déjà l'essentiel du besoin. À reprendre si Antoni y tient.
+
+### Velcro saisi, support MSI référencé, RAM CL38 toujours à une source — 10/12/2026
+
+- Velcro One-Wrap blanc 10 mm × 5 m : prix saisi à la main à 7,77 € (Kabelbinders.com, une seule source, donc « à reconfirmer »). Le reste à acheter passe de 5 169,47 € à 5 162,35 € (marge 37,65 €).
+- Support MSI : Antoni a donné la fiche Amazon B0CXY4NBK6, notée dans le modèle. Le prix reste à 18 € : la fiche n'est pas lisible par le relevé (Amazon interdit la lecture directe) et la seule offre lue est à 33,99 €. À corriger dès qu'Antoni lit le prix sur la page.
+- RAM CL38 : essai ciblé sur la référence exacte, 4 recherches SerpApi. Google Shopping ne renvoie aucune offre portant la référence (titres tronqués), Amazon seul répond (720 €). Pas de second vendeur trouvé.
+- Outils de montage : aucun produit validé, l'article reste à 30 € estimés.
