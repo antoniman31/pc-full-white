@@ -221,3 +221,8 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 - Support MSI : Antoni a donné la fiche Amazon B0CXY4NBK6, notée dans le modèle. Le prix reste à 18 € : la fiche n'est pas lisible par le relevé (Amazon interdit la lecture directe) et la seule offre lue est à 33,99 €. À corriger dès qu'Antoni lit le prix sur la page.
 - RAM CL38 : essai ciblé sur la référence exacte, 4 recherches SerpApi. Google Shopping ne renvoie aucune offre portant la référence (titres tronqués), Amazon seul répond (720 €). Pas de second vendeur trouvé.
 - Outils de montage : aucun produit validé, l'article reste à 30 € estimés.
+
+### Support MSI saisi à 22,14 € — 10/12/2026
+
+- Antoni a envoyé une capture de la fiche Amazon B0CXY4NBK6, version blanche : 22,14 €, en stock, Prime. Prix saisi à la main (le relevé ne lit pas Amazon et ne l'écrasera pas). Reste à acheter : 5 162,35 € → 5 166,49 € (+4,14 €), marge 33,51 € sous 5 200 €.
+- L'offre à 33,99 € (vendeur tiers vu par Google Shopping) est retirée de la fiche : elle ne correspond pas au produit de la capture et faussait « Meilleur prix ». Le relevé peut la reproposer, sans jamais l'appliquer.

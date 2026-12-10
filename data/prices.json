@@ -24,13 +24,13 @@
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5162.35,
-    "total_complete": 5583.53,
-    "margin_vs_prime": 37.65,
-    "pc_total": 4208.64,
-    "pc_margin": -433.64,
+    "remaining_to_buy": 5166.49,
+    "total_complete": 5587.67,
+    "margin_vs_prime": 33.51,
+    "pc_total": 4212.78,
+    "pc_margin": -437.78,
     "mobilier_2026_total": 469.88,
-    "periph_2027_remaining": 4692.47
+    "periph_2027_remaining": 4696.61
   },
   "pc_components": [
     {
@@ -1649,24 +1649,18 @@
       "category": "PC",
       "icon": "🔧",
       "name": "Support rangement MSI Pulse 17",
-      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · Amazon.fr B0CXY4NBK6",
-      "price": 18,
+      "model": "otuiaim blanc acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · Amazon.fr B0CXY4NBK6",
+      "price": 22.14,
       "status": "to_buy",
-      "note": "Prix 18 € non confirmé : la seule offre lue est à 33,99 € (Amazon vendeur tiers via Google Shopping). Vérifier la fiche B0CXY4NBK6 avant achat.",
+      "note": "Prix lu sur la fiche Amazon le 10/12/2026 (22,14 €, Prime, en stock). Amazon n'est pas lisible par le relevé : relire le prix avant l'achat.",
       "verif": {
         "date": "2026-12-10",
         "etat": "a_confirmer",
-        "raison": "variation de +89%, à confirmer à la main"
+        "raison": "prix saisi à la main : à confirmer"
       },
-      "offers": [
-        {
-          "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=otuiaim%20support%20rangement%20sous%20bureau%20acier%203%20pi%C3%A8ces&prds=productid:5944435588285305958,headlineOfferDocid:5944435588285305958,imageDocid:16465298625250380248,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 33.99,
-          "seen": "2026-12-10"
-        }
-      ],
-      "usage": "Fixé sous le plateau"
+      "offers": [],
+      "usage": "Fixé sous le plateau",
+      "price_manual": true
     }
   ],
   "airflow": [
@@ -2644,8 +2638,8 @@
     {
       "date": "2026-12-10",
       "label": "10/12",
-      "pc_total": 4209,
-      "budget_total": 5584
+      "pc_total": 4213,
+      "budget_total": 5588
     }
   ],
   "price_history_components": [
@@ -2912,7 +2906,7 @@
     4072,
     4065,
     4158,
-    4209
+    4213
   ],
   "purchase_recap": [
     {
@@ -2950,7 +2944,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4208.64,
+      "price": 4212.78,
       "refs": [
         "pc_total"
       ]
