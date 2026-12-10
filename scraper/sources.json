@@ -489,14 +489,19 @@
     },
     "velcro": {
       "sources": [],
-      "query": "AIRUEEK scratch serre-câble 10 m x 20 mm",
+      "query": "Velcro One-Wrap bande blanche 10 mm 5 m",
       "match": [
-        "airueek",
-        "10 m|10m|10 metres"
+        "one.?wrap",
+        "10 ?mm",
+        "5 ?m"
       ],
-      "exclude": [],
+      "exclude": [
+        "noir|black",
+        "20 ?mm",
+        "25 ?m|10 ?m\\b"
+      ],
       "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
+      "reference": "Velcro One-Wrap blanc 10 mm × 5 m, confirmé par Antoni le 10/12/2026 (remplace l'AIRUEEK du 21/10/2026)."
     },
     "clips_3m": {
       "sources": [],

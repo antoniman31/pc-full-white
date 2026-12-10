@@ -181,3 +181,14 @@ Décision d'Antoni (10/12/2026), après la recherche ci-dessus : la Vengeance RG
 - `scraper/sources.json` : la RAM ne se confirme que si le titre contient la référence (les titres de Google Shopping et d'Amazon ne disent pas la latence) ; les anciennes sources directes (CL30) sont retirées ; requête = la référence.
 - Test Python (vu échouer avant) : accepte les titres avec la référence, refuse la CL30, la CL36, une autre marque et un kit de 64 Go. Il remplace le test du filtre CL30 élargi, devenu sans objet (le filtre CL30 élargi de cette PR est retiré).
 - Hypothèse à vérifier sur la fiche : « W » à la fin de la référence = blanc, selon la nomenclature Corsair ; la fiche Amazon ne le dit pas dans son titre.
+
+### Descriptifs des produits remis à jour — 10/12/2026
+
+Audit des textes de `data/prices.json` face aux fiches des revendeurs (31 pages lues) : plusieurs textes écrits en octobre ne disaient plus la même chose que les cartes.
+
+- Checklist des phases 0 et 1 : tous les prix retirés des textes (ils vieillissaient et les cartes affichent déjà le prix à jour). La RAM y est la CL38 `CMH32GX5M2D6000Z38W`, l'étape du BIOS dit CL38.
+- Carte mère : le nom complet est « ASUS ROG **STRIX** B850-A GAMING WIFI7 NEO » (carte, liste RGB, 3 étapes). Alim : « 80+ Gold · Cybenetics Gold » (décision d'Antoni, je n'ai pas pu départager les deux mentions) ; la note « + 4,99 € de port » est retirée.
+- Bras ONKRON : « 10 kg max par écran » (la fiche ONKRON), au lieu de 6,5 kg. Écran A24i : « 100 Hz · 6 ms » comme chez les revendeurs, au lieu de 144 Hz · 1 ms, dans les caractéristiques et les 3 étapes qui le répétaient. Si la fiche Xiaomi dit autre chose, c'est à corriger.
+- OS : « Windows 11 Pro OEM » sans vendeur, étape « Garder la facture d'achat ». Notes : veille GPU à 1 699,99 €, alternatives GPU sans prix, note de la RAM sans l'historique CL30, note des enceintes sans le texte coupé.
+- Velcro : le descriptif reste « One-Wrap blanc 10 mm × 5 m » (choix d'Antoni) ; la recherche du relevé, qui cherchait un scratch AIRUEEK 20 mm, cherche maintenant ce produit. Test Python vu échouer avant le changement.
+- Aucun total ne change (reste à acheter 5 169,47 €).
