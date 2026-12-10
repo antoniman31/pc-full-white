@@ -65,14 +65,9 @@
       ]
     },
     "ram": {
-      "query": "Corsair Vengeance RGB 32 Go DDR5 6000 CL30 blanc",
+      "query": "CMH32GX5M2D6000Z38W",
       "match": [
-        "vengeance",
-        "rgb",
-        "6000",
-        "32",
-        "c30|cl30|cl 30",
-        "blanc|white"
+        "cmh32gx5m2d6000z38w|z38w"
       ],
       "exclude": [
         "64|96|48",
@@ -82,38 +77,7 @@
         "occasion|coin des affaires"
       ],
       "qty": 1,
-      "sources": [
-        {
-          "retailer": "ldlc",
-          "url": "https://www.ldlc.com/en/product/PB00564684.html"
-        },
-        {
-          "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202308070053.html",
-          "link_only": true
-        },
-        {
-          "retailer": "pccomponents",
-          "url": "https://www.pccomponentes.fr/memoire-ram-corsair-vengeance-rgb-cmh32gx5m2b6000c30w-module-de-memoire-32-go-2-x-16-go-ddr5-6000-mhz"
-        },
-        {
-          "retailer": "pccomponents",
-          "url": "https://www.pccomponentes.fr/memoire-ram-corsair-vengeance-rgb-ddr5-blanc-6000-mhz-32-go-2-x-16-go-cl30-double-intel-xmp-3-0-et-amd-expo"
-        },
-        {
-          "retailer": "rueducommerce",
-          "url": "https://www.rueducommerce.fr/p/r24074098366.html"
-        },
-        {
-          "retailer": "alternate",
-          "url": "https://www.alternate.fr/Corsair/32-Go-DDR5-6000-Kit-M%C3%A9moire-vive/html/product/100008811"
-        },
-        {
-          "retailer": "amazon",
-          "url": "https://www.amazon.fr/CORSAIR-Vengeance-6000MHz-Informatique-Compatible/dp/B0CD7WZRHF",
-          "link_only": true
-        }
-      ]
+      "sources": []
     },
     "ssd": {
       "query": "Samsung 990 PRO 2 To NVMe",

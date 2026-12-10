@@ -169,6 +169,24 @@ class Passage(unittest.TestCase):
         for i in ("os", "support_msi"):
             self.assertTrue(cfg[i]["match"] and cfg[i]["query"], i)
 
+    def test_le_filtre_de_la_ram_ne_retient_que_la_reference_cl38_choisie(self):
+        """Antoni a remplacé la CL30 par la Vengeance RGB 32 Go DDR5-6000 CL38 (CMH32GX5M2D6000Z38W, décision du 10/12/2026).
+        Les titres de Google Shopping et d'Amazon ne disent ni la latence ni la couleur : seule la référence dans le titre
+        prouve que c'est ce produit ; une CL30, une CL36 ou une autre marque ne doivent jamais confirmer son prix."""
+        import json as _json
+        import shopping
+        from update_prices import SOURCES_FILE
+        cfg = _json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["items"]["ram"]
+        offre = lambda t: shopping.ShopOffer(t, "Marchand", 720.0, "https://g/x")
+        for accepte in ("Corsair Vengeance DDR5 6000MT/s CMH32GX5M2D6000Z38W (Amazon)",
+                        "CORSAIR Vengeance RGB 32GB (2x16GB) DDR5 6000MHz cmh32gx5m2d6000z38w Blanc"):
+            self.assertEqual(len(shopping.to_results([offre(accepte)], cfg, set())), 1, accepte)
+        for refuse in ("Corsair Vengeance RGB 32 Go (2 x 16 Go) DDR5 6000 MHz CL30 Blanc CMH32GX5M2B6000C30W",   # l'ancienne CL30
+                       "Corsair Vengeance RGB 32 Go DDR5 6000 MHz CL36 CMH32GX5M2B6000C36W",
+                       "Kingston FURY Beast RGB 32 Go DDR5 6000 MHz CL38",
+                       "Corsair Vengeance RGB 64 Go (2x32 Go) DDR5 6000 CMH64GX5M2D6000Z38W"):
+            self.assertEqual(shopping.to_results([offre(refuse)], cfg, set()), [], refuse)
+
     def test_un_releve_tout_verifie_n_a_pas_de_section_non_verifies(self):
         d = load_data()
         f, _, _ = make_fetcher({"https://a.fr/cpu": product_html("Ryzen 7 9800X3D", "459.9"), "https://b.fr/cpu": product_html("Ryzen 7 9800X3D", "460")})
