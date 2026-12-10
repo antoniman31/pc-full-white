@@ -65,6 +65,8 @@ Dernière mise à jour de cette section : 21/10/2026.
 ## Optionnel
 
 - [ ] `LICENSE` : à décider. Un repo public sans licence est « tous droits réservés » par défaut. Reprendre la même que les autres repos publics (ex. gta6-backend, game-library) si on veut en mettre une.
+- [ ] Fiches techniques : 21 articles sur 29 sans fiche (RAM CL38, carte mère, écrans, bras, enceintes, ventilos SIDE…). Donner l'adresse d'une fiche LDLC (`fiche_url` dans `scraper/sources.json`) quand le produit y existe, ou demander un lecteur pour un autre site (PC&Co a un tableau lisible pour la carte mère).
+- [ ] Nouveau design des cartes (mix B/C validé) : tuiles de chiffres clés par type de produit, bloc « Meilleur prix », magasins comparés, deux colonnes sur PC, ligne courte du modèle générée depuis la fiche, alerte « description à vérifier ».
 
 ## Décisions prises
 
