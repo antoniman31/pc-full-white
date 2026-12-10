@@ -1670,8 +1670,12 @@ function ficheHTML(item) {
   const groupes = f.groupes.map(g => `<p class="fiche-grp">${esc(g.titre)}</p><div class="spec-grid">${g.lignes.map(([k, v]) =>
     `<div class="spec-row"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`).join("")}</div>`).join("");
   const origine = https(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la fiche<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
+  // fiche saisie à la main (pas de page lisible par le relevé) : on le dit, pour ne pas la faire passer pour une lecture
+  const mention = f.manuelle === true
+    ? `Fiche saisie à la main le ${esc(formatDateFR(f.date))}, d'après ${esc(f.source)}.`
+    : `Fiche ${esc(f.source)} lue le ${esc(formatDateFR(f.date))}.`;
   return `<details class="fiche"><summary>Fiche technique complète · ${total} lignes</summary><div class="fiche-in">${groupes}`
-    + `<p class="item-hint">Fiche ${esc(f.source)} lue le ${esc(formatDateFR(f.date))}. ${origine}</p></div></details>`;
+    + `<p class="item-hint">${mention} ${origine}</p></div></details>`;
 }
 
 function tuilesHTML(item) {

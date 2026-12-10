@@ -53,6 +53,16 @@ test("sans fiche, la carte le dit et propose la page d'une boutique", async ({ p
   await expect(page.locator('[data-card="cpu"] details.fiche')).toHaveCount(0);
 });
 
+test("une fiche saisie à la main le dit, et n'offre un lien que si elle cite une adresse https", async ({ page }) => {
+  await ouvrir(page, (p) => { p.cpu.fiche = { source: "l'intitulé du produit", manuelle: true, date: "2026-12-10",
+    groupes: [{ titre: "Produit", lignes: [["Marque", "AMD"]] }] }; });
+  const f = page.locator('[data-card="cpu"] details.fiche');
+  await f.locator("summary").click();
+  await expect(f).toContainText("Fiche saisie à la main le 10 décembre 2026, d'après l'intitulé du produit.");
+  await expect(f).not.toContainText("lue le");
+  await expect(f.locator("a")).toHaveCount(0);
+});
+
 test("le résumé de la fiche est une vraie zone tactile de 48 px et les valeurs longues ne débordent pas", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await ouvrir(page, (p) => { p.cpu.fiche = fiche([{ titre: "Compatibilité", lignes: [["Compatibilité chipset carte mère", "AMD B650 · AMD B650E · AMD X670 · AMD X670E · AMD X870 · AMD X870E · AMD B840 · AMD B850 · AMD A620"]] }]); });

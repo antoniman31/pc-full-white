@@ -13,7 +13,7 @@ ne pas sur-construire.
 - [ ] GPU Gigabyte Eagle OC ICE SFF : 1 319,99 € (Fnac/Darty, 21/10). Blanche confirmée (fiche PLE). Longueur en mm non trouvée : vérifier qu'elle passe dans le C8.
 - [ ] Veille GPU mensuelle : prix et dispo Eagle ICE ; alternatives ASUS TUF White standard 1 673 € (pas la version BTF, incompatible avec la CM) et Zotac Solid Core OC White (~1 099-1 367 €, en rupture). Plafond 1 479 €.
 - [ ] Enceintes Logitech Z207 : 54,98 € PCComponentes, stock non confirmé. Cordon secteur 1,75 m et jack fournis (test Clubic + avis LDLC, pas de fiche constructeur).
-- [ ] Bras ONKRON G160-W : choisir la fixation sur l'UTESPELARE (plateau avec partie en grillage à l'arrière) d'après la fiche ONKRON et l'épaisseur du plateau, AVANT de percer ou de pincer (charge max 10 kg par écran, d'après ONKRON). Scie-cloche et foret ont été retirés du budget : les racheter si un trou est nécessaire.
+- [ ] Bras ONKRON G160-W : choisir la fixation sur l'UTESPELARE (plateau avec partie en grillage à l'arrière) d'après la fiche ONKRON et l'épaisseur du plateau, AVANT de percer ou de pincer (charge max à confirmer : 8 kg ou 16 kg selon les vendeurs). Scie-cloche et foret ont été retirés du budget : les racheter si un trou est nécessaire.
 - [ ] Stock UTESPELARE 160 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
 - [ ] Multiprise parafoudre : choisir son emplacement sous le plateau (elle était prévue au dos du caisson ALEX).
 - [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, type de licence Windows 11 Pro, velcro (7,77 € saisi, une seule source) et support otuiaim (22,14 € lu sur la fiche Amazon B0CXY4NBK6 le 10/12/2026, à relire avant l'achat : le relevé ne lit pas Amazon).
@@ -65,7 +65,7 @@ Dernière mise à jour de cette section : 21/10/2026.
 ## Optionnel
 
 - [ ] `LICENSE` : à décider. Un repo public sans licence est « tous droits réservés » par défaut. Reprendre la même que les autres repos publics (ex. gta6-backend, game-library) si on veut en mettre une.
-- [ ] Fiches techniques : 13 articles sur 29 en ont une. Manquent : RAM CL38 (Corsair bloque les robots, aucune fiche lisible), ventilos SIDE (LDLC n'a que le P12 Pro A-RGB non « Reverse »), bras ONKRON (seules les dimensions d'emballage), support MSI, OS, outils de montage, et le mobilier et les produits déjà achetés (non cherchés). Les remplir en collant la fiche à la main, ou demander un lecteur pour un autre site.
+- [ ] Fiches techniques : 20 articles sur 33 en ont une (13 lues par le relevé ou recopiées d'une fiche officielle, 7 saisies à la main ou d'un produit voisin). Manquent : RAM CL38 (Corsair répond 403), casque, souris, manette, Hagibis, rallonge jack, multiprise, tapis, station JoyGeek, support MSI, bureau, chaise et lampe. À remplir en collant la fiche (casque : les pages SteelSeries n'ont pas de tableau ; souris : confirmer d'abord la version, 2022 Edition à 18 000 DPI), ou en demandant un lecteur pour un autre site. Les ventilos SIDE montrent la fiche de la variante noire : à confirmer pour le blanc.
 - [ ] A24i : le modèle suivi est l'« A24i 2026 » (144 Hz, 6 ms, 300 nits d'après mi.com), mais les sources de prix de `sources.json` (Grosbill, Cybertek, Cdiscount, Darty, Fnac) décrivent l'ancien A24i à 100 Hz. À vérifier : le prix suivi est peut-être celui du mauvais produit.
 - [ ] Cartes : la ligne courte du modèle n'est pas générée depuis la fiche (gabarit par type de produit, utile seulement pour les articles qui ont une fiche). À reprendre si besoin.
 
