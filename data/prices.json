@@ -681,8 +681,7 @@
       "price": 46.71,
       "status": "to_buy",
       "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires · PCComponentes 54,98 € le 2",
-      "offers": [],
-      "product_changed": true
+      "offers": []
     },
     {
       "id": "clavier",
@@ -757,8 +756,7 @@
       "model": "IKEA MATCHSPEL Bomstad gris clair · réf. 905.715.28",
       "price": 179,
       "status": "to_buy",
-      "offers": [],
-      "product_changed": true
+      "offers": []
     },
     {
       "id": "lampe",

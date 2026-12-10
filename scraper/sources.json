@@ -1,5 +1,5 @@
 {
-  "_doc": "Sources de prix du relevé. Un article = une requête de recherche (`query`), des mots que le nom de la fiche DOIT contenir (`match`), des mots qui l'écartent (`exclude`) et une quantité (`qty`, pour les lots vendus à l'unité). Dans `match` / `exclude`, « a|b » = a OU b ; les accents et la ponctuation sont ignorés. `sources` se remplit à la main ou par `update_prices.py --discover`. `min_sources` : nombre de sites concordants requis pour écrire un prix (2 par défaut ; 1 pour IKEA, seul vendeur de ses produits). Les articles absents de ce fichier (acheté, estimation générique, Amazon) sont listés « sans source » dans le rapport. `link_only: true` sur une source : le site est fermé aux robots (Cdiscount, Darty, Fnac…), l'adresse n'est pas lue, elle sert seulement de lien d'achat, sans prix. `query` sert aussi à Google Shopping (SerpApi) quand les fiches directes ne suffisent pas ; `auto: false` = produit de référence à valider, le prix est seulement proposé ; `reference` = produit validé par Antoni. Carte mère : la référence d'Antoni est la ROG STRIX B850-A GAMING WIFI7 NEO (90MB1P10-M0EAY0), distincte de la B850-A GAMING WIFI (90MB1J50) : `neo` est obligatoire dans le nom.",
+  "_doc": "Sources de prix du relevé. Un article = une requête de recherche (`query`), des mots que le nom de la fiche DOIT contenir (`match`), des mots qui l'écartent (`exclude`) et une quantité (`qty`, pour les lots vendus à l'unité). Dans `match` / `exclude`, « a|b » = a OU b ; les accents et la ponctuation sont ignorés. `sources` se remplit à la main ou par `update_prices.py --discover`. `min_sources` : nombre de sites concordants requis pour écrire un prix (2 par défaut ; 1 pour IKEA, seul vendeur de ses produits). Les articles absents de ce fichier (acheté, estimation générique, Amazon) sont listés « sans source » dans le rapport. `link_only: true` sur une source : le site est fermé aux robots (Cdiscount, Darty, Fnac…) ou illisible depuis GitHub (Materiel.net), l'adresse n'est pas lue, elle sert seulement de lien d'achat, sans prix. `query` sert aussi à Google Shopping (SerpApi) quand les fiches directes ne suffisent pas ; `auto: false` = produit de référence à valider, le prix est seulement proposé ; `reference` = produit validé par Antoni. Carte mère : la référence d'Antoni est la ROG STRIX B850-A GAMING WIFI7 NEO (90MB1P10-M0EAY0), distincte de la B850-A GAMING WIFI (90MB1J50) : `neo` est obligatoire dans le nom.",
   "defaults": {
     "min_sources": 2,
     "agree": 0.15,
@@ -29,7 +29,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202410210084.html"
+          "url": "https://www.materiel.net/produit/202410210084.html",
+          "link_only": true
         },
         {
           "retailer": "grosbill",
@@ -88,7 +89,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202308070053.html"
+          "url": "https://www.materiel.net/produit/202308070053.html",
+          "link_only": true
         },
         {
           "retailer": "pccomponents",
@@ -131,7 +133,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202208170009.html"
+          "url": "https://www.materiel.net/produit/202208170009.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -157,7 +160,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202502100015.html"
+          "url": "https://www.materiel.net/produit/202502100015.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -227,7 +231,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202504100019.html"
+          "url": "https://www.materiel.net/produit/202504100019.html",
+          "link_only": true
         },
         {
           "retailer": "cybertek",
@@ -258,7 +263,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202504020033.html"
+          "url": "https://www.materiel.net/produit/202504020033.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -304,7 +310,8 @@
       "sources": [
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202511060037.html"
+          "url": "https://www.materiel.net/produit/202511060037.html",
+          "link_only": true
         },
         {
           "retailer": "ldlc",
@@ -331,7 +338,8 @@
       "sources": [
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202507240019.html"
+          "url": "https://www.materiel.net/produit/202507240019.html",
+          "link_only": true
         },
         {
           "retailer": "ldlc",

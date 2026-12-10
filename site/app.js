@@ -1552,11 +1552,35 @@ function freshnessOf(item) {
   const vieux = days > FRESH_DAYS, seul = shops.size === 1 && !shops.has("ikea");
   return { date: formatISOFR(best.seen).slice(0, 5), days, vieux, seul, fragile: vieux || seul };
 }
+// État de vérification écrit par le relevé sur chaque article suivi (item.verif) : il prime sur la déduction par les offres.
+// La donnée vient d'un fichier : un état inconnu ou une date mal formée est ignoré (on retombe sur les offres).
+const VERIF_ETATS = new Set(["verifie", "a_confirmer", "sans_reponse", "sans_source"]);
+function verifOf(item) {
+  const v = item.verif;
+  if (item.local || item.status === "bought" || item.status === "owned_external" || !(item.price > 0) || !v || typeof v !== "object") return null;
+  if (!VERIF_ETATS.has(v.etat) || !/^\d{4}-\d{2}-\d{2}$/.test(String(v.date))) return null;
+  return { etat: v.etat, date: formatISOFR(v.date).slice(0, 5), raison: typeof v.raison === "string" ? v.raison.slice(0, 140) : "" };
+}
 function freshnessHTML(item) {
+  const v = verifOf(item);
+  if (v) {
+    const texte = { verifie: `vérifié le ${v.date}`, a_confirmer: `non confirmé le ${v.date}`, sans_reponse: `sans réponse le ${v.date}`, sans_source: "estimation, non suivie" }[v.etat];
+    const alerte = v.etat === "a_confirmer" || v.etat === "sans_reponse";
+    return `<span class="item-fresh${alerte ? " warn" : ""}">${alerte ? ICO("alert") + " " : ""}${texte}${alerte ? '<span class="sr-only"> : prix à vérifier</span>' : ""}</span>`;
+  }
   const f = freshnessOf(item);
   if (!f) return "";
   const quand = f.vieux ? `il y a ${f.days} j` : `relevé le ${f.date}`;
   return `<span class="item-fresh${f.fragile ? " warn" : ""}">${f.fragile ? ICO("alert") + " " : ""}${quand}${f.seul ? " · 1 source" : ""}${f.fragile ? '<span class="sr-only"> : prix à vérifier</span>' : ""}</span>`;
+}
+
+// Dans la carte dépliée : ce que le dernier relevé a dit de ce prix, avec la raison quand il n'a pas pu le confirmer.
+function verifNoteHTML(item) {
+  const v = verifOf(item);
+  if (!v || v.etat === "verifie") return "";
+  const texte = v.etat === "sans_source" ? "Aucune source configurée : prix estimé, non suivi par le relevé."
+    : `Dernier relevé (${v.date}) : ${v.etat === "a_confirmer" ? "prix non confirmé" : "aucune réponse exploitable"}${v.raison ? ` — ${v.raison}` : ""}.`;
+  return `<p class="item-note item-verif">${esc(texte)}</p>`;
 }
 
 function priceText(item) {
@@ -1605,6 +1629,7 @@ function cardHTML(item) {
       <div class="item-body">
         ${f.chips.length ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
         ${f.note ? `<p class="item-note">${esc(f.note)}</p>` : ""}
+        ${verifNoteHTML(item)}
         ${specsHTML(item)}${offersHTML(item)}${buyHTML(item)}
       </div>
     </details>`;

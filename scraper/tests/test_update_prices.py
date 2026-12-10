@@ -87,6 +87,81 @@ class Passage(unittest.TestCase):
         self.assertTrue(all(x.status == "uncovered" for x in res.decisions.values()))
         self.assertIn("sans source", render_report(res))
 
+    def _passage_mixte(self, **kw):
+        """cpu confirmé par 2 sites, cm par 1 seul, gpu introuvable ; os et les autres sans source."""
+        d = load_data()
+        sources = {"items": {
+            "cpu": cfg_cpu(),
+            "cm": {"match": ["b850"], "exclude": [], "qty": 1, **SRC(("A", "https://a.fr/cm"), ("B", "https://b.fr/cm"))},
+            "gpu": {"match": ["5070"], "exclude": [], "qty": 1, **SRC(("A", "https://a.fr/gpu"))},
+        }}
+        f, _, _ = make_fetcher({"https://a.fr/cpu": product_html("AMD Ryzen 7 9800X3D", "459.90"),
+                                "https://b.fr/cpu": product_html("Ryzen 7 9800X3D", "460.10"),
+                                "https://a.fr/cm": product_html("ASUS ROG B850-A", "283"),
+                                "https://a.fr/gpu": product_html("Clavier gamer", "50")})
+        res = run(d, sources, f, TODAY, log=lambda *_: None, **kw)
+        return d, res
+
+    def test_chaque_article_suivi_recoit_son_etat_de_verification(self):
+        d, res = self._passage_mixte()
+        par_id = {i["id"]: i for sec in ("pc_components", "screens", "peripherals", "mobilier", "outils_bureau") for i in d[sec]}
+        for item_id in res.tracked:
+            v = par_id[item_id].get("verif")
+            self.assertIsNotNone(v, f"{item_id} sans état de vérification")
+            self.assertEqual(v["date"], "2026-11-01")
+        self.assertEqual(par_id["cpu"]["verif"]["etat"], "verifie")
+        self.assertEqual(par_id["cm"]["verif"]["etat"], "a_confirmer")
+        self.assertIn("1 source valide sur 2", par_id["cm"]["verif"]["raison"])
+        self.assertEqual(par_id["gpu"]["verif"]["etat"], "sans_reponse")
+        self.assertTrue(par_id["gpu"]["verif"]["raison"])
+        self.assertEqual(par_id["os"]["verif"]["etat"], "sans_source")
+
+    def test_essai_a_blanc_et_selection_partielle_n_ecrivent_aucun_etat(self):
+        for kw in ({"dry_run": True}, {"only": {"cpu"}}):
+            d, _ = self._passage_mixte(**kw)
+            avec = [i["id"] for sec in ("pc_components", "screens", "peripherals", "mobilier", "outils_bureau") for i in d[sec] if "verif" in i]
+            self.assertEqual(avec, [], kw)
+
+    def test_le_rapport_commence_par_les_articles_non_verifies_et_leur_raison(self):
+        d, res = self._passage_mixte()
+        md = render_report(res)
+        self.assertIn("### Articles non vérifiés", md)
+        debut = md.index("### Articles non vérifiés")
+        self.assertLess(debut, md.index("<details>"))
+        bloc = md[debut:md.index("###", debut + 5)]
+        self.assertIn("1 source valide sur 2", bloc)       # la carte mère, avec sa raison
+        self.assertIn("sans source", bloc)                 # les articles sans fiche
+        self.assertNotIn("Ryzen", bloc)                    # le CPU est vérifié : absent de la liste
+
+    def test_le_controle_de_coherence_refuse_un_etat_de_verification_invalide(self):
+        d, _ = self._passage_mixte()
+        self.assertEqual(check(d)[0], 0, check(d)[1])           # ce que le relevé écrit est accepté
+        for mauvais in ({"date": "2026-11-01", "etat": "ok"}, {"date": "hier", "etat": "verifie"}, "verifie",
+                        {"date": "2026-11-01", "etat": "a_confirmer", "raison": 3}):
+            d2 = copy.deepcopy(d)
+            d2["pc_components"][0]["verif"] = mauvais
+            code, texte = check(d2)
+            self.assertEqual(code, 1, mauvais)
+            self.assertIn("verif invalide", texte)
+
+    def test_sans_cle_serpapi_un_article_cherche_par_recherche_n_est_pas_declare_sans_source(self):
+        d = load_data()
+        gpu = next(i for i in d["pc_components"] if i["id"] == "gpu")
+        gpu["verif"] = {"date": "2026-10-15", "etat": "verifie"}            # état d'un relevé précédent, fait avec la clé
+        sources = {"items": {"gpu": {"match": ["5070"], "exclude": [], "qty": 1, "query": "RTX 5070 Ti", "sources": []}}}
+        f, _, _ = make_fetcher({})
+        res = run(d, sources, f, TODAY, log=lambda *_: None)                 # ni shop ni amazon : recherches désactivées
+        self.assertEqual(res.decisions["gpu"].status, "uncovered")
+        self.assertIn("SerpApi", res.decisions["gpu"].reason)
+        self.assertEqual(gpu["verif"], {"date": "2026-10-15", "etat": "verifie"})   # rien n'a été vérifié : on ne l'écrase pas
+        self.assertIn("SerpApi", render_report(res))
+
+    def test_un_releve_tout_verifie_n_a_pas_de_section_non_verifies(self):
+        d = load_data()
+        f, _, _ = make_fetcher({"https://a.fr/cpu": product_html("Ryzen 7 9800X3D", "459.9"), "https://b.fr/cpu": product_html("Ryzen 7 9800X3D", "460")})
+        res = run(d, {"items": {"cpu": cfg_cpu()}}, f, TODAY, only={"cpu"}, dry_run=True, log=lambda *_: None)
+        self.assertNotIn("### Articles non vérifiés", render_report(res))
+
     def test_prix_cible_atteint_seulement_sur_un_prix_verifie(self):
         d = load_data()
         cpu = next(it for it in d["pc_components"] if it["id"] == "cpu")

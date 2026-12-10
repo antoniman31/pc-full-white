@@ -17,6 +17,7 @@ ne pas sur-construire.
 - [ ] Stock UTESPELARE 160 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
 - [ ] Multiprise parafoudre : choisir son emplacement sous le plateau (elle était prévue au dos du caisson ALEX).
 - [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, support otuiaim, type de licence Windows 11 Pro.
+- [ ] Prix non vérifiés (décision du 10/12/2026 : vraiment tous) : trouver une source pour boîtier, ventilos SIDE, G Pro 27Qi, lampe, velcro, clips, OS (toutes offres, au moins cher), support MSI ; séparer « outils de montage » en deux articles précis. À faire avec Antoni, article par article.
 - [x] Relevé automatique le 1er et le 15 (dernier : 15/11, 21 prix vérifiés sur 26 articles couverts, 29 à suivre).
 
 ## Améliorations du site
