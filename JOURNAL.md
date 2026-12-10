@@ -226,3 +226,13 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 
 - Antoni a envoyé une capture de la fiche Amazon B0CXY4NBK6, version blanche : 22,14 €, en stock, Prime. Prix saisi à la main (le relevé ne lit pas Amazon et ne l'écrasera pas). Reste à acheter : 5 162,35 € → 5 166,49 € (+4,14 €), marge 33,51 € sous 5 200 €.
 - L'offre à 33,99 € (vendeur tiers vu par Google Shopping) est retirée de la fiche : elle ne correspond pas au produit de la capture et faussait « Meilleur prix ». Le relevé peut la reproposer, sans jamais l'appliquer.
+
+### Fiches techniques de 5 articles de plus, A24i corrigé — 10/12/2026
+
+- Lecteurs ajoutés dans `scraper/specs.py` : Rue du Commerce (même gabarit que LDLC), mi.com (constructeur Xiaomi, deux gabarits de page) et PC&Co (liste de définitions). Chacun est testé sur un extrait réel de page enregistré.
+- Fiches lues : carte mère (PC&Co, 91 lignes), G Pro 27Qi (26 lignes) et A24i (18 lignes) sur mi.com, enceintes Z207 (9 lignes) sur Rue du Commerce. Le disque dur a sa fiche saisie à la main d'après la fiche technique Seagate (PDF officiel) : le relevé ne la touche pas. En tout, 13 articles sur 29 ont une fiche.
+- Le nom du produit, pour vérifier qu'une fiche est la bonne, ne vient plus que des libellés « Désignation » et « Modèle » exacts : PC&Co a une ligne « Modèle de contrôleur WLAN » qui faisait refuser la fiche de la carte mère.
+- A24i : Xiaomi publie 144 Hz et 6 ms pour l'A24i 2026. Mon « 100 Hz » du même jour venait de revendeurs qui vendent l'ancien modèle ; corrigé dans la carte et les deux étapes du workflow. Les sources de prix de cet article décrivent l'ancien modèle : décision à prendre par Antoni.
+- Alerte « description à vérifier » : « 15,0 mm » vaut « 15 mm » et « 512 Mbit » vaut « 64 Mo », ce qui évite deux fausses alertes sur le disque dur et le BIOS de la carte mère. Trois chiffres clés ajoutés pour la carte mère, le disque dur et les deux écrans.
+- Pas lues : RAM CL38 (Corsair répond 403), ventilos SIDE (page LDLC d'un produit voisin), bras ONKRON, support MSI, OS, outils de montage.
+

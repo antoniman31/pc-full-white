@@ -62,7 +62,8 @@
           "url": "https://www.amazon.fr/ASUS-dalimentation-Emplacement-emplacements-Realtek/dp/B0GKGT264T",
           "link_only": true
         }
-      ]
+      ],
+      "fiche_url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html"
     },
     "ram": {
       "query": "CMH32GX5M2D6000Z38W",
@@ -336,7 +337,8 @@
           "seen": "2026-12-10",
           "price": 327.26
         }
-      ]
+      ],
+      "fiche_url": "https://www.mi.com/global/product/xiaomi-mini-led-gaming-monitor-g-pro-27qi/specs/"
     },
     "a24i": {
       "query": "Xiaomi Monitor A24i 23,8",
@@ -369,7 +371,8 @@
           "retailer": "cybertek",
           "url": "https://www.cybertek.fr/ecran-pc/xiaomi-monitor-a24i-23-8-fhd-100hz-ips-6ms-150893.aspx"
         }
-      ]
+      ],
+      "fiche_url": "https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/"
     },
     "bras_onkron": {
       "query": "ONKRON G160 support double écran blanc",
@@ -434,7 +437,8 @@
           "link_only": true
         }
       ],
-      "min_sources": 1
+      "min_sources": 1,
+      "fiche_url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995"
     },
     "lampe": {
       "query": "Xiaomi Mi LED Desk Lamp 1S",
