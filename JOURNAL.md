@@ -172,3 +172,12 @@ Antoni doit prendre la Vengeance RGB 32 Go DDR5-6000 **CL30 blanche** (CMH32GX5M
 - Seule voie de confirmation automatique : les fiches directes qui donnent le nom complet (LDLC, Alternate) quand elles seront de nouveau en stock.
 - Essai en **CL38** (demande d'Antoni, run 48514233306, branche d'essai, 2 recherches) : 0 offre retenue sur 39 (Shopping) et 51 (Amazon) ; aucun titre ne mentionne CL38. La ligne « Vengeance RGB RS » (549,99 € sur Amazon) est une autre gamme, non retenue. Seule alternative de latence réellement vue : CL36 blanche (CMH32GX5M2B6000C36W), 705 € sur Google Shopping.
 - Recherche de la référence exacte **CMH32GX5M2D6000Z38W** (demande d'Antoni, run 48516675952, branche d'essai, 2 recherches) : 1 offre sur Amazon.fr à **720,00 €** (fiche B0H9YNXFG6, titre contenant la référence) ; Google Shopping n'en retient aucune sur 40 (aucun titre ne contient la référence ; Kingston FURY et Vengeance CL30 sans référence écartés) ; Rue du Commerce vend une CL30 (produit différent). Une seule source : « à confirmer », rien d'écrit.
+
+### RAM remplacée par la CL38 CMH32GX5M2D6000Z38W — 10/12/2026
+
+Décision d'Antoni (10/12/2026), après la recherche ci-dessus : la Vengeance RGB CL30 (802,74 € chez Rue du Commerce, seule offre vue) est remplacée par la **CMH32GX5M2D6000Z38W** (CL38), 720,00 € chez Amazon.fr, seule offre vue elle aussi. Antoni cherche d'autres sources de son côté.
+
+- `data/prices.json` : modèle, prix (720 €) et offre Amazon.fr ; les anciennes offres (fiches CL30) sont retirées. Reste à acheter de 5 119,31 € à 5 169,47 € ; marge sur la limite de 5 200 € de 80,69 € à 30,53 €. État de vérification : « à confirmer » (1 source sur 2).
+- `scraper/sources.json` : la RAM ne se confirme que si le titre contient la référence (les titres de Google Shopping et d'Amazon ne disent pas la latence) ; les anciennes sources directes (CL30) sont retirées ; requête = la référence.
+- Test Python (vu échouer avant) : accepte les titres avec la référence, refuse la CL30, la CL36, une autre marque et un kit de 64 Go. Il remplace le test du filtre CL30 élargi, devenu sans objet (le filtre CL30 élargi de cette PR est retiré).
+- Hypothèse à vérifier sur la fiche : « W » à la fin de la référence = blanc, selon la nomenclature Corsair ; la fiche Amazon ne le dit pas dans son titre.

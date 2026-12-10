@@ -24,13 +24,13 @@
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5119.31,
-    "total_complete": 5540.49,
-    "margin_vs_prime": 80.69,
-    "pc_total": 4158.48,
-    "pc_margin": -383.48,
+    "remaining_to_buy": 5169.47,
+    "total_complete": 5590.65,
+    "margin_vs_prime": 30.53,
+    "pc_total": 4208.64,
+    "pc_margin": -433.64,
     "mobilier_2026_total": 477.0,
-    "periph_2027_remaining": 4642.31
+    "periph_2027_remaining": 4692.47
   },
   "pc_components": [
     {
@@ -115,26 +115,16 @@
       "category": "PC",
       "icon": "💾",
       "name": "RAM",
-      "model": "Corsair Vengeance RGB 32Go DDR5-6000 CL30 blanc · CMH32GX5M2B6000C30W · AMD EXPO",
-      "price": 669.84,
+      "model": "Corsair Vengeance RGB 32Go DDR5-6000 CL38 · CMH32GX5M2D6000Z38W",
+      "price": 720,
       "status": "to_buy",
-      "note": "En hausse (3 mois : 537-620 €) · pénurie RAM/NAND",
+      "note": "1 seule source (Amazon.fr) : prix à confirmer · remplace la CL30 CMH32GX5M2B6000C30W (802,74 € chez Rue du Commerce)",
       "offers": [
         {
-          "retailer": "Rue du Commerce",
-          "url": "https://www.rueducommerce.fr/p/r24074098366.html",
-          "price": 802.74,
-          "seen": "2026-12-10"
-        },
-        {
-          "retailer": "Materiel.net",
-          "url": "https://www.materiel.net/produit/202308070053.html",
-          "price": null
-        },
-        {
           "retailer": "Amazon.fr",
-          "url": "https://www.amazon.fr/CORSAIR-Vengeance-6000MHz-Informatique-Compatible/dp/B0CD7WZRHF",
-          "price": null
+          "url": "https://www.amazon.fr/-/en/Corsair-Vengeance-Ddr5-6000mt-cmh32gx5m2d6000z38w/dp/B0H9YNXFG6/",
+          "price": 720,
+          "seen": "2026-12-10"
         }
       ],
       "verif": {
@@ -1497,8 +1487,8 @@
     {
       "date": "2026-12-10",
       "label": "10/12",
-      "pc_total": 4158,
-      "budget_total": 5540
+      "pc_total": 4209,
+      "budget_total": 5591
     }
   ],
   "price_history_components": [
@@ -1545,8 +1535,8 @@
     {
       "component": "RAM Vengeance C30W",
       "ref": 549,
-      "current": 669.84,
-      "evolution": 120.84,
+      "current": 720,
+      "evolution": 171,
       "trend": "up",
       "series": [
         549,
@@ -1556,7 +1546,7 @@
         669.84,
         669.84,
         669.84,
-        669.84
+        720
       ],
       "refs": [
         "ram"
@@ -1765,7 +1755,7 @@
     4072,
     4065,
     4158,
-    4158
+    4209
   ],
   "purchase_recap": [
     {
@@ -1803,7 +1793,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4158.48,
+      "price": 4208.64,
       "refs": [
         "pc_total"
       ]

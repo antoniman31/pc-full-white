@@ -9,7 +9,7 @@ ne pas sur-construire.
 ## Points ouverts sur la config
 
 - [ ] Carte mère ASUS ROG B850-A GAMING WIFI7 NEO : ~280 € vu sur Amazon (Azerty NL, vendeur tiers, 6 restants) le 21/10. À reconfirmer avant l'achat.
-- [ ] RAM Corsair Vengeance RGB White CL30 (obligatoire, version blanche) : seule offre confirmable le 10/12 = Rue du Commerce, 802,74 € ; le budget garde 669,84 € (non confirmé). Aucune autre source automatique possible : les moteurs de recherche n'indiquent ni CL30 ni la couleur dans leurs titres. Décider : saisir le prix à la main, ou accepter 1 source pour la RAM. Reprise automatique quand LDLC / Alternate seront de nouveau en stock.
+- [ ] RAM : remplacée le 10/12/2026 par la CL38 CMH32GX5M2D6000Z38W, 720 € sur Amazon.fr (seule offre vue, « à confirmer » : le relevé veut 2 sources). Antoni cherche d'autres vendeurs ; en ajouter dans `scraper/sources.json` (la fiche doit contenir la référence dans son nom). Vérifier sur la fiche que la référence est bien la version blanche (« W » = blanc d'après Corsair).
 - [ ] GPU Gigabyte Eagle OC ICE SFF : 1 319,99 € (Fnac/Darty, 21/10). Blanche confirmée (fiche PLE). Longueur en mm non trouvée : vérifier qu'elle passe dans le C8.
 - [ ] Veille GPU mensuelle : prix et dispo Eagle ICE ; alternatives ASUS TUF White standard 1 673 € (pas la version BTF, incompatible avec la CM) et Zotac Solid Core OC White (~1 099-1 367 €, en rupture). Plafond 1 479 €.
 - [ ] Enceintes Logitech Z207 : 54,98 € PCComponentes, stock non confirmé. Cordon secteur 1,75 m et jack fournis (test Clubic + avis LDLC, pas de fiche constructeur).

@@ -169,28 +169,22 @@ class Passage(unittest.TestCase):
         for i in ("os", "support_msi"):
             self.assertTrue(cfg[i]["match"] and cfg[i]["query"], i)
 
-    def test_le_filtre_de_la_ram_accepte_les_titres_reels_et_garde_la_version_blanche_cl30(self):
-        """Antoni doit prendre la Vengeance RGB 32 Go DDR5-6000 CL30 BLANCHE (CMH32GX5M2B6000C30W). Les titres de
-        Google Shopping et d'Amazon écrivent « 32GB » (collé), tronquent la couleur ou la donnent par la seule référence :
-        le filtre doit les reconnaître sans jamais laisser passer la version noire, une autre latence ou un kit de 64 Go."""
+    def test_le_filtre_de_la_ram_ne_retient_que_la_reference_cl38_choisie(self):
+        """Antoni a remplacé la CL30 par la Vengeance RGB 32 Go DDR5-6000 CL38 (CMH32GX5M2D6000Z38W, décision du 10/12/2026).
+        Les titres de Google Shopping et d'Amazon ne disent ni la latence ni la couleur : seule la référence dans le titre
+        prouve que c'est ce produit ; une CL30, une CL36 ou une autre marque ne doivent jamais confirmer son prix."""
         import json as _json
         import shopping
         from update_prices import SOURCES_FILE
         cfg = _json.loads(SOURCES_FILE.read_text(encoding="utf-8"))["items"]["ram"]
-        offre = lambda t: shopping.ShopOffer(t, "Marchand", 650.0, "https://g/x")
-        for accepte in (
-            "CORSAIR VENGEANCE RGB DDR5 RAM 32GB (2x16GB) 6000MHz CL30-36-36-76 1.4V White",
-            "Corsair Vengeance RGB 32 Go (2x16 Go) DDR5 6000 MHz CL30 Blanc",
-            "Corsair CMH32GX5M2B6000C30W Vengeance RGB 32GB DDR5-6000",                   # couleur et latence par la référence
-        ):
+        offre = lambda t: shopping.ShopOffer(t, "Marchand", 720.0, "https://g/x")
+        for accepte in ("Corsair Vengeance DDR5 6000MT/s CMH32GX5M2D6000Z38W (Amazon)",
+                        "CORSAIR Vengeance RGB 32GB (2x16GB) DDR5 6000MHz cmh32gx5m2d6000z38w Blanc"):
             self.assertEqual(len(shopping.to_results([offre(accepte)], cfg, set())), 1, accepte)
-        for refuse in (
-            "CORSAIR VENGEANCE RGB DDR5 RAM 32GB (2x16GB) 6000MHz CL30 Noir",             # mauvaise couleur
-            "CORSAIR VENGEANCE RGB DDR5 RAM 32GB (2x16GB) 6000MHz CL30",                  # couleur absente : peut être la noire
-            "Corsair Vengeance RGB 32 Go DDR5 6000 MHz CL36 Blanc",                       # autre latence
-            "Corsair Vengeance RGB 64GB (2x32GB) DDR5 6000 MHz CL30 White",               # kit de 64 Go (2×32)
-            "Corsair CMH32GX5M2B6000C30 Vengeance RGB 32GB DDR5-6000 Black",              # référence de la noire
-        ):
+        for refuse in ("Corsair Vengeance RGB 32 Go (2 x 16 Go) DDR5 6000 MHz CL30 Blanc CMH32GX5M2B6000C30W",   # l'ancienne CL30
+                       "Corsair Vengeance RGB 32 Go DDR5 6000 MHz CL36 CMH32GX5M2B6000C36W",
+                       "Kingston FURY Beast RGB 32 Go DDR5 6000 MHz CL38",
+                       "Corsair Vengeance RGB 64 Go (2x32 Go) DDR5 6000 CMH64GX5M2D6000Z38W"):
             self.assertEqual(shopping.to_results([offre(refuse)], cfg, set()), [], refuse)
 
     def test_un_releve_tout_verifie_n_a_pas_de_section_non_verifies(self):
