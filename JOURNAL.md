@@ -161,3 +161,12 @@ Suite de « Chaque prix dit s'il est vérifié » : recherche de fiches directes
 - OS (Windows 11 Pro, toutes offres, au moins cher — choix d'Antoni, même avec le risque de clés du marché gris) et support MSI : entrées de recherche SerpApi. Le budget compte l'OS à 10 € ; les offres de détail normales sont bien plus chères et seront écartées comme « hors plage ».
 - Un test vérifie que tout article suivi a une fiche directe ou une recherche (seul `outils_montage` n'en a pas encore : deux produits à choisir).
 - Non vérifiable ici : les recherches SerpApi (pas de clé dans ce conteneur) ; elles se jugent au prochain relevé.
+
+### RAM CL30 blanche : le filtre de noms, et ce que les recherches renvoient — 10/12/2026
+
+Antoni doit prendre la Vengeance RGB 32 Go DDR5-6000 **CL30 blanche** (CMH32GX5M2B6000C30W). Le relevé ne la confirmait pas (1 source sur 2 : Rue du Commerce, 802,74 € ; LDLC et Alternate en rupture, PCComponentes fermé aux robots).
+
+- Constat sur le journal du relevé : Google Shopping (38 offres) et Amazon (54) étaient **toutes écartées par le nom**, pas par le stock. Le filtre voulait « 32 » comme mot entier alors que les titres écrivent « 32GB ».
+- Filtre de la RAM élargi : « 32 go | 32go | 32gb | 32 gb », et la référence `c30w` prouve à la fois la couleur blanche et la latence CL30 ; exclusions ajoutées pour les kits de 64 Go (« 64gb », « 2x32 »). Test Python (vu échouer avant) : accepte les titres réels, refuse la version noire (référence …C30 sans W), le CL36, la couleur absente et les kits 64 Go. Requête de recherche : référence exacte ajoutée.
+- Essai du relevé lancé sur la branche (run 48513711477, rien fusionné) : **toujours 0 offre retenue** sur 31 (Shopping) et 46 (Amazon). Les titres de ces moteurs omettent CL30 et la couleur (« Up to 6000MHz », « Vengeance RGB DDR5 32 Go 6000 MHz ») : on ne peut pas savoir si c'est la blanche CL30 ; le filtre les refuse à raison. Offres vues, non confirmables : 667,31 € (titre tronqué), 684,25 € (Amazon, sans RGB dans le titre), 702,49 €, 705 € (référence C36W : mauvaise latence).
+- Seule voie de confirmation automatique : les fiches directes qui donnent le nom complet (LDLC, Alternate) quand elles seront de nouveau en stock.
