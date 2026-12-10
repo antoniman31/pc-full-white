@@ -267,6 +267,382 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "PC&Co",
+        "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Caractéristiques",
+            "lignes": [
+              [
+                "Résolution maximale",
+                "3840 x 2160 pixels"
+              ],
+              [
+                "Technologie de Traitement en parallèle",
+                "Non pris en charge"
+              ],
+              [
+                "Quantité de ports HDMI",
+                "1"
+              ],
+              [
+                "Quantité de ports DVI-D",
+                "0"
+              ],
+              [
+                "Version HDMI",
+                "2.1"
+              ],
+              [
+                "Type de refroidissement",
+                "Passif"
+              ],
+              [
+                "Couleur du produit",
+                "Blanc"
+              ],
+              [
+                "Profondeur",
+                "244 mm"
+              ],
+              [
+                "Câbles inclus",
+                "SATA"
+              ],
+              [
+                "Prise en charge du système d'exploitation Windows",
+                "Windows 11"
+              ],
+              [
+                "Guide d'installation rapide",
+                "Oui"
+              ],
+              [
+                "Nombre de ports VGA (D-Sub)",
+                "0"
+              ],
+              [
+                "Largeur",
+                "305 mm"
+              ],
+              [
+                "Fabricant de processeur",
+                "AMD"
+              ],
+              [
+                "Mémoire interne maximale",
+                "256 Go"
+              ],
+              [
+                "Carte graphique intégrée",
+                "Non"
+              ],
+              [
+                "Wifi",
+                "Oui"
+              ],
+              [
+                "Norme Wi-Fi",
+                "Wi-Fi 7 (802.11be)"
+              ],
+              [
+                "Ethernet/LAN",
+                "Oui"
+              ],
+              [
+                "Bluetooth",
+                "Oui"
+              ],
+              [
+                "Standards wifi",
+                "Wi-Fi 7 (802.11be)"
+              ],
+              [
+                "Modèle de contrôleur WLAN",
+                "MediaTek MT7925"
+              ],
+              [
+                "Modèle du Bluetooth",
+                "5.4"
+              ],
+              [
+                "Quantité de Ports USB 2.0",
+                "2"
+              ],
+              [
+                "Quantité de ports de type A USB 3.2 Gen 1 (3.1 Gen 1)",
+                "6"
+              ],
+              [
+                "Quantité de ports de type C USB 3.2 Gen 1 (3.1 Gen 1)",
+                "0"
+              ],
+              [
+                "Quantité de ports de type A USB 3.2 Gen 2 (3.1 Gen 2)",
+                "2"
+              ],
+              [
+                "Quantité de ports de type C USB 3.2 Gen 2 (3.1 Gen 2)",
+                "2"
+              ],
+              [
+                "Nombre de port ethernet LAN (RJ-45)",
+                "1"
+              ],
+              [
+                "Type de support (slot)",
+                "DIMM"
+              ],
+              [
+                "Types de lecteurs de stockage pris en charge",
+                "HDD & SSD"
+              ],
+              [
+                "Nombre d'unités de stockage pris en charge",
+                "6"
+              ],
+              [
+                "Nombre de logements pour mémoire",
+                "4"
+              ],
+              [
+                "Types de mémoire pris en charge",
+                "DDR5-SDRAM"
+              ],
+              [
+                "Canaux de mémoire",
+                "Double canal"
+              ],
+              [
+                "Sortie de casque",
+                "1"
+              ],
+              [
+                "Elément de forme de carte mère",
+                "ATX"
+              ],
+              [
+                "Carte mère chipset",
+                "AMD B850"
+              ],
+              [
+                "Socket de processeur (réceptable de processeur)",
+                "Emplacement AM5"
+              ],
+              [
+                "Puce audio",
+                "Realtek ALC4080"
+              ],
+              [
+                "Entrée ligne",
+                "Oui"
+              ],
+              [
+                "Canaux de sortie audio",
+                "7.1 canaux"
+              ],
+              [
+                "Type de source d'alimentation",
+                "ATX"
+              ],
+              [
+                "Type d'interface Ethernet",
+                "5 Gigabit Ethernet"
+              ],
+              [
+                "Processeurs compatibles",
+                "AMD Ryzen 7000 Series, AMD Ryzen 8000 Series, AMD Ryzen 9000 Series"
+              ],
+              [
+                "Prise en charge des douilles du processeur",
+                "Emplacement AM5"
+              ],
+              [
+                "Сompatibilité ECC",
+                "ECC & Non-ECC"
+              ],
+              [
+                "Vitesse d'horloge de la mémoire prise en charge (max)",
+                "9000 MHz"
+              ],
+              [
+                "Mémoire sans tampon",
+                "Oui"
+              ],
+              [
+                "Mémoire interne maximale par emplacement",
+                "64 Go"
+              ],
+              [
+                "Interfaces de lecteur de stockage prises en charge",
+                "M.2, SATA III"
+              ],
+              [
+                "Nombre de disque dur supporté",
+                "4"
+              ],
+              [
+                "Support RAID",
+                "Oui"
+              ],
+              [
+                "Niveaux RAID",
+                "0, 1, 5, 10"
+              ],
+              [
+                "Connecteurs USB 2.0",
+                "3"
+              ],
+              [
+                "connecteurs USB 3.2 Gen 1 (3.1 Gen 1)",
+                "2"
+              ],
+              [
+                "Connecteurs USB 3.2 Gen 2 (3.1 Gen 2)",
+                "1"
+              ],
+              [
+                "Nombre de connecteurs SATA III",
+                "2"
+              ],
+              [
+                "Connecteur audio panneau avant",
+                "Oui"
+              ],
+              [
+                "Connecteur de panneau avant",
+                "Oui"
+              ],
+              [
+                "Connecteur ATX (24-pin)",
+                "Oui"
+              ],
+              [
+                "Connecteur CPU FAN",
+                "Oui"
+              ],
+              [
+                "Nombre de connecteurs pour le ventilateur de l'unité centrale",
+                "2"
+              ],
+              [
+                "Nombre de connecteur pour le ventilateur du boîtier",
+                "4"
+              ],
+              [
+                "Connecteur EPS power (8-pin)",
+                "Oui"
+              ],
+              [
+                "Nombre de connecteurs d'alimentation EPS (8 broches)",
+                "2"
+              ],
+              [
+                "Nombre de connecteurs de pompe à eau",
+                "1"
+              ],
+              [
+                "Connecteur au LED RGB",
+                "Oui"
+              ],
+              [
+                "Nombre de broches de DEL RVB",
+                "3"
+              ],
+              [
+                "composant pour",
+                "PC"
+              ],
+              [
+                "famille de composant de produits",
+                "AMD"
+              ],
+              [
+                "Emplacements PCI Express x16 (Gén. 5.x)",
+                "1"
+              ],
+              [
+                "Nombre d'emplacements M.2 (M)",
+                "4"
+              ],
+              [
+                "1ère plus grande taille de clé M.2",
+                "2280"
+              ],
+              [
+                "1ère génération de M.2 PCI Express",
+                "5.0"
+              ],
+              [
+                "2e plus grande taille de clé M.2",
+                "2280"
+              ],
+              [
+                "2e génération de M.2 PCI Express",
+                "4.0"
+              ],
+              [
+                "Type de BIOS",
+                "UEFI AMI"
+              ],
+              [
+                "Capacité de mémoire du BIOS",
+                "512 Mbit"
+              ],
+              [
+                "Emplacements PCI Express x16 (Gén. 4.x)",
+                "1"
+              ],
+              [
+                "Jack antenne WIFI-AP",
+                "2"
+              ],
+              [
+                "Antenne fournie",
+                "Oui"
+              ],
+              [
+                "3e plus grande taille de clé M.2",
+                "2280"
+              ],
+              [
+                "3e génération de M.2 PCI Express",
+                "4.0"
+              ],
+              [
+                "Embases Thunderbolt",
+                "1"
+              ],
+              [
+                "Port de sortie S/PDIF",
+                "Oui"
+              ],
+              [
+                "Sortie Audio numérique (Optique)",
+                "1"
+              ],
+              [
+                "Bouton de nettoyage CMOS",
+                "Oui"
+              ],
+              [
+                "4e plus grande taille de clé M.2",
+                "2280"
+              ],
+              [
+                "4e génération de M.2 PCI Express",
+                "4.0"
+              ],
+              [
+                "Bouton BIOS flashback",
+                "Oui"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -453,7 +829,144 @@
       "model": "Seagate 5To SATA 2,5\" 15mm · shuck · ST5000LM000 · SMART BON 2808h",
       "price": 0,
       "status": "owned_external",
-      "note": "Disque déjà possédé, à shucker en premier — irréversible"
+      "note": "Disque déjà possédé, à shucker en premier — irréversible",
+      "fiche": {
+        "source": "Seagate (fiche technique PDF)",
+        "url": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-2-5/barracuda-2-5-DS1907-4-2507US-en_US.pdf",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Général",
+            "lignes": [
+              [
+                "Modèle",
+                "ST5000LM000 (BarraCuda 2,5\")"
+              ],
+              [
+                "Capacité",
+                "5 To"
+              ],
+              [
+                "Octets par secteur (logique/physique)",
+                "512/4096"
+              ]
+            ]
+          },
+          {
+            "titre": "Performances",
+            "lignes": [
+              [
+                "Interface",
+                "SATA 6 Gb/s"
+              ],
+              [
+                "Débit de transfert",
+                "Jusqu'à 140 Mo/s"
+              ],
+              [
+                "Cache",
+                "128 Mo"
+              ],
+              [
+                "Vitesse de rotation",
+                "5400 tr/min"
+              ],
+              [
+                "Technologie d'enregistrement",
+                "SMR"
+              ]
+            ]
+          },
+          {
+            "titre": "Fiabilité",
+            "lignes": [
+              [
+                "Cycles de chargement/déchargement",
+                "600 000"
+              ],
+              [
+                "Méthode de repos des têtes",
+                "QuietStep Ramp Load"
+              ],
+              [
+                "Erreurs de lecture non récupérables par bits lus (max)",
+                "1 pour 10E14"
+              ],
+              [
+                "Garantie limitée",
+                "2 ans"
+              ]
+            ]
+          },
+          {
+            "titre": "Consommation",
+            "lignes": [
+              [
+                "Courant de démarrage (+5 V)",
+                "1,2 A"
+              ],
+              [
+                "Lecture/écriture, moyenne",
+                "1,9/2,1 W"
+              ],
+              [
+                "Veille, moyenne",
+                "1,1 W"
+              ]
+            ]
+          },
+          {
+            "titre": "Environnement",
+            "lignes": [
+              [
+                "Température de fonctionnement",
+                "0 °C à 60 °C"
+              ],
+              [
+                "Température hors fonctionnement",
+                "-40 °C à 70 °C"
+              ],
+              [
+                "Choc en fonctionnement (2 ms)",
+                "300 G"
+              ],
+              [
+                "Choc hors fonctionnement (1 ms)",
+                "650 G"
+              ],
+              [
+                "Bruit au repos, typique",
+                "2,6 bels"
+              ],
+              [
+                "Bruit en recherche, typique",
+                "2,7 bels"
+              ]
+            ]
+          },
+          {
+            "titre": "Dimensions",
+            "lignes": [
+              [
+                "Hauteur",
+                "15,0 mm"
+              ],
+              [
+                "Largeur",
+                "69,85 mm"
+              ],
+              [
+                "Profondeur",
+                "100,35 mm"
+              ],
+              [
+                "Poids (max)",
+                "190 g"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "gpu",
@@ -1806,6 +2319,132 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "Xiaomi",
+        "url": "https://www.mi.com/global/product/xiaomi-mini-led-gaming-monitor-g-pro-27qi/specs/",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Display specifications",
+            "lignes": [
+              [
+                "Display size",
+                "27 inches"
+              ],
+              [
+                "Aspect ratio",
+                "16:9"
+              ],
+              [
+                "Resolution",
+                "2560 × 1440"
+              ],
+              [
+                "Monitor type",
+                "Fast IPS"
+              ],
+              [
+                "Local dimming zones",
+                "1152"
+              ],
+              [
+                "Response time",
+                "GTG 1ms (Typ.)"
+              ],
+              [
+                "Refresh rate",
+                "180Hz"
+              ],
+              [
+                "VRR (Variable refresh rate)",
+                "Supported"
+              ],
+              [
+                "Peak brightness",
+                "2000nits"
+              ],
+              [
+                "Contrast ratio",
+                "1000:1"
+              ],
+              [
+                "Colour accuracy",
+                "∆E<1"
+              ],
+              [
+                "Colours",
+                "1.07 billion"
+              ],
+              [
+                "Colour gamut",
+                "100% sRGB, 99%DCI-P3, 99%Adobe RGB"
+              ],
+              [
+                "Ports",
+                "HDMI 2.0 x2"
+              ]
+            ]
+          },
+          {
+            "titre": "Dimensions and weight",
+            "lignes": [
+              [
+                "Dimensions (excluding stand)",
+                "(L) 613.3 × (W) 364.5 × (H) 63.9mm"
+              ],
+              [
+                "Dimensions (including stand)",
+                "(L) 613.3 × (W) 521.2 × (H) 227.3mm"
+              ],
+              [
+                "Net weight (excluding stand)",
+                "3.9kg"
+              ],
+              [
+                "Net weight (including stand)",
+                "6kg"
+              ],
+              [
+                "Tilt angle",
+                "Forward 5° ±2, backward 21° ±2"
+              ],
+              [
+                "Swivel",
+                "-35°±3~+35°±3"
+              ],
+              [
+                "Portrait pivot",
+                "-92°±2~+92°±2"
+              ],
+              [
+                "Height adjustment",
+                "0~120mm+/-5"
+              ],
+              [
+                "Wall-mount size",
+                "75mm x 75mm"
+              ]
+            ]
+          },
+          {
+            "titre": "Power supply",
+            "lignes": [
+              [
+                "Input voltage/current (rated)",
+                "24V/2.71A"
+              ],
+              [
+                "Power",
+                "65W"
+              ],
+              [
+                "Package contents",
+                "Monitor x1"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -1815,7 +2454,7 @@
       "price": 74.99,
       "status": "to_buy",
       "specs": {
-        "Dalle": "23,8\" FHD 1920×1080 · IPS · 100 Hz · 6 ms",
+        "Dalle": "23,8\" FHD 1920×1080 · IPS · 144 Hz · 6 ms",
         "Connectique": "HDMI 2.0 + DP 1.4 · câble HDMI 2.0 fourni",
         "VESA": "75×75 · Position vertical gauche sur bras"
       },
@@ -1863,6 +2502,90 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "Xiaomi",
+        "url": "https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Specifications",
+            "lignes": [
+              [
+                "Product model",
+                "P24FDA-RAGL"
+              ],
+              [
+                "Resolution",
+                "1920x1080"
+              ],
+              [
+                "Rated power",
+                "24W"
+              ],
+              [
+                "Refresh rate",
+                "144Hz"
+              ],
+              [
+                "Screen size",
+                "23.8 inches"
+              ],
+              [
+                "Colour accuracy",
+                "∆E<1"
+              ],
+              [
+                "Display viewing angle",
+                "178° (H)/178° (V)"
+              ],
+              [
+                "Response time",
+                "6ms"
+              ],
+              [
+                "Brightness",
+                "300nits"
+              ],
+              [
+                "Product dimensions (including base)",
+                "539.2 x 170.0 x 433.7mm"
+              ],
+              [
+                "Static contrast ratio",
+                "1500:1"
+              ],
+              [
+                "Product net weight (including base)",
+                "3kg"
+              ],
+              [
+                "Colour depth/No. of colours",
+                "8 bit (6 bit + FRC)/16.7M"
+              ],
+              [
+                "Wall mount dimensions",
+                "75 x 75mm"
+              ],
+              [
+                "Aspect ratio",
+                "16:9"
+              ],
+              [
+                "Tilt adjustment",
+                "Forward 5°/Backward 15°"
+              ],
+              [
+                "Package contents",
+                "Monitor x1"
+              ],
+              [
+                "Ports",
+                "DP 1.4 port x1"
+              ]
+            ]
+          }
+        ]
       }
     }
   ],
@@ -1985,6 +2708,74 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "Rue du Commerce",
+        "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
+        "date": "2026-12-10",
+        "groupes": [
+          {
+            "titre": "Informations générales",
+            "lignes": [
+              [
+                "Désignation",
+                "Logitech Z207 Blanc"
+              ],
+              [
+                "Marque",
+                "Logitech"
+              ],
+              [
+                "Modèle",
+                "980-001292"
+              ],
+              [
+                "Type d'enceinte",
+                "Enceinte sans-fil"
+              ],
+              [
+                "Tuner FM",
+                "Non"
+              ]
+            ]
+          },
+          {
+            "titre": "Communication",
+            "lignes": [
+              [
+                "Bluetooth",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Performances",
+            "lignes": [
+              [
+                "Puissance",
+                "10 W"
+              ]
+            ]
+          },
+          {
+            "titre": "Alimentation",
+            "lignes": [
+              [
+                "Batterie intégrée",
+                "Oui"
+              ]
+            ]
+          },
+          {
+            "titre": "Caractéristiques physiques",
+            "lignes": [
+              [
+                "Couleur",
+                "Blanc"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -2405,7 +3196,7 @@
           "items": [
             "Fixer Xiaomi A24i 2026 sur bras ONKRON G160-W dual (côté gauche) · VESA 75×75 · orienter vertical portrait",
             "Brancher câble HDMI 2.0 fourni avec l'A24i : A24i → GPU",
-            "Paramètres Windows → Affichage : A24i à gauche · orientation Portrait · 1920×1080 à 100Hz",
+            "Paramètres Windows → Affichage : A24i à gauche · orientation Portrait · 1920×1080 à 144Hz",
             "Vérifier déplacement souris fluide entre les 2 écrans"
           ]
         }
@@ -2516,7 +3307,7 @@
           "items": [
             "SignalRGB Pro actif · thème Full White",
             "XMP/EXPO actif → DDR5-6000 MT/s",
-            "G Pro 27Qi 2026 à 180Hz · A24i 2026 à 100Hz portrait",
+            "G Pro 27Qi 2026 à 180Hz · A24i 2026 à 144Hz portrait",
             "Hagibis Mini affiche stats AIDA64",
             "Nova 1P branché · Sonar actif",
             "OCCT CPU+GPU 30min → 0 erreur",

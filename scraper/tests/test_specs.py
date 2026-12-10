@@ -5,12 +5,17 @@ from pathlib import Path
 import fakes
 from fakes import load_data, make_fetcher, product_html
 from report import render_report
-from specs import fiche_url, parse_fiche_ldlc, read_fiche
+from specs import fiche_url, parse_fiche_ldlc, parse_fiche_mi, parse_fiche_pcandco, read_fiche
 from update_prices import run
 
 FIXTURE = (Path(__file__).parent / "fixtures" / "ldlc_fiche_ssd.html").read_text(encoding="utf-8")   # extrait réel de la fiche LDLC du 990 PRO
 URL = "https://www.ldlc.com/fiche/PB00512964.html"
 TODAY = date(2026, 12, 10)
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def _fixture(nom: str) -> str:
+    return (FIXTURES / nom).read_text(encoding="utf-8")
 
 
 class FicheLdlc(unittest.TestCase):
@@ -114,3 +119,61 @@ class DansLeReleve(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FichesAutresSites(unittest.TestCase):
+    """Rue du Commerce, mi.com (constructeur Xiaomi) et PC&Co : chacun sa mise en page, un lecteur par famille."""
+
+    def test_rue_du_commerce_lit_la_valeur_sans_classe(self):
+        g = parse_fiche_ldlc(_fixture("rdc_fiche_enceintes.html"))
+        lignes = dict(sum((x["lignes"] for x in g), []))
+        self.assertEqual(lignes["Modèle"], "980-001292")
+        self.assertEqual(lignes["Puissance"], "10 W")
+        self.assertEqual(lignes["Marque"], "Logitech")                    # lien de filtre retiré, texte gardé
+
+    def test_mi_com_libelle_puis_valeur(self):
+        """A24i : un libellé en gras suivi de sa valeur ; c'est ici que se lit le 144 Hz du modèle 2026."""
+        g = parse_fiche_mi(_fixture("mi_a24i.html"))
+        lignes = dict(sum((x["lignes"] for x in g), []))
+        self.assertEqual(lignes["Refresh rate"], "144Hz")
+        self.assertEqual(lignes["Response time"], "6ms")
+        self.assertEqual(lignes["Static contrast ratio"], "1500:1")      # un « : » sans espace n'est pas un séparateur
+
+    def test_mi_com_lignes_libelle_deux_points_valeur(self):
+        """G Pro 27Qi : des lignes « libellé: valeur » rangées sous des titres de groupe."""
+        g = parse_fiche_mi(_fixture("mi_gpro.html"))
+        self.assertEqual(g[0]["titre"], "Display specifications")
+        lignes = dict(sum((x["lignes"] for x in g), []))
+        self.assertEqual(lignes["Refresh rate"], "180Hz")
+        self.assertEqual(lignes["Resolution"], "2560 × 1440")
+
+    def test_pc_and_co_liste_de_definitions(self):
+        g = parse_fiche_pcandco(_fixture("pcandco_fiche_cm.html"))
+        lignes = dict(sum((x["lignes"] for x in g), []))
+        self.assertEqual(lignes["Version HDMI"], "2.1")
+        self.assertEqual(len(lignes), 12)
+
+    def test_une_page_sans_liste_ne_donne_rien(self):
+        self.assertEqual(parse_fiche_pcandco("<html><body><p>Erreur</p></body></html>"), [])
+        self.assertEqual(parse_fiche_mi("<html><body><p>Erreur</p></body></html>"), [])
+
+    def test_la_source_porte_le_nom_du_site(self):
+        for url, fixture, attendu in [("https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/", "mi_a24i.html", "Xiaomi"),
+                                      ("https://www.rueducommerce.fr/produit/logitech-z207-34421995", "rdc_fiche_enceintes.html", "Rue du Commerce"),
+                                      ("https://pcandco.fr/carte-mere/16125-x.html", "pcandco_fiche_cm.html", "PC&Co")]:
+            fetcher, _, _ = make_fetcher({url: _fixture(fixture)})
+            f = read_fiche(fetcher, url, TODAY)
+            self.assertIsNotNone(f, url)
+            self.assertEqual(f["source"], attendu)
+            self.assertEqual(f["url"], url)
+
+    def test_un_site_sans_lecteur_reste_non_lu(self):
+        url = "https://www.corsair.com/fr/fr/p/memory/x"
+        fetcher, _, _ = make_fetcher({url: "<html></html>"})
+        self.assertIsNone(read_fiche(fetcher, url, TODAY))
+
+    def test_le_nom_du_produit_ne_vient_que_des_libelles_exacts(self):
+        """PC&Co a une ligne « Modèle de contrôleur WLAN » : prise pour le nom, elle faisait refuser la fiche de la carte mère."""
+        url = "https://pcandco.fr/carte-mere/16125-x.html"
+        fetcher, _, _ = make_fetcher({url: _fixture("pcandco_fiche_cm.html").replace("<dl>", "<dl><dt>Modèle de contrôleur WLAN</dt><dd>MediaTek MT7925</dd>")})
+        self.assertIsNotNone(read_fiche(fetcher, url, TODAY, ["b850 a", "neo"]))

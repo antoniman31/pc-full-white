@@ -65,7 +65,8 @@ Dernière mise à jour de cette section : 21/10/2026.
 ## Optionnel
 
 - [ ] `LICENSE` : à décider. Un repo public sans licence est « tous droits réservés » par défaut. Reprendre la même que les autres repos publics (ex. gta6-backend, game-library) si on veut en mettre une.
-- [ ] Fiches techniques : 21 articles sur 29 sans fiche (RAM CL38, carte mère, écrans, bras, enceintes, ventilos SIDE…). Donner l'adresse d'une fiche LDLC (`fiche_url` dans `scraper/sources.json`) quand le produit y existe, ou demander un lecteur pour un autre site (PC&Co a un tableau lisible pour la carte mère).
+- [ ] Fiches techniques : 13 articles sur 29 en ont une. Manquent : RAM CL38 (Corsair bloque les robots, aucune fiche lisible), ventilos SIDE (LDLC n'a que le P12 Pro A-RGB non « Reverse »), bras ONKRON (seules les dimensions d'emballage), support MSI, OS, outils de montage, et le mobilier et les produits déjà achetés (non cherchés). Les remplir en collant la fiche à la main, ou demander un lecteur pour un autre site.
+- [ ] A24i : le modèle suivi est l'« A24i 2026 » (144 Hz, 6 ms, 300 nits d'après mi.com), mais les sources de prix de `sources.json` (Grosbill, Cybertek, Cdiscount, Darty, Fnac) décrivent l'ancien A24i à 100 Hz. À vérifier : le prix suivi est peut-être celui du mauvais produit.
 - [ ] Cartes : la ligne courte du modèle n'est pas générée depuis la fiche (gabarit par type de produit, utile seulement pour les articles qui ont une fiche). À reprendre si besoin.
 
 ## Décisions prises

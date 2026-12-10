@@ -195,3 +195,17 @@ test("ecartsFiche : un chiffre écrit à la main absent de la fiche est signalé
   assert.deepEqual(json(L.ecartsFiche({ model: "5.5 GHz" })), []);                           // sans fiche : rien à comparer
 });
 
+
+test("nombresUnites : 15,0 mm vaut 15 mm, 512 Mbit vaut 64 Mo", () => {
+  const cles = (x) => [...L.nombresUnites(x).keys()];
+  assert.deepEqual(cles("hauteur 15,0 mm"), cles("15mm"));
+  assert.deepEqual(cles("BIOS 512 Mbit"), cles("BIOS 64Mo"));
+  assert.notDeepEqual(cles("15,5 mm"), cles("15 mm"));                  // un vrai écart reste un écart
+});
+
+test("tuilesDeFiche : carte mère, disque dur et écrans Xiaomi (libellés français ou anglais selon la source)", () => {
+  const f = (lignes) => ({ groupes: [{ titre: "t", lignes }] });
+  assert.deepEqual(json(L.tuilesDeFiche("cm", f([["Carte mère chipset", "AMD B850"], ["Socket de processeur (réceptable de processeur)", "Emplacement AM5"], ["Nombre d'emplacements M.2 (M)", "4"]]))).map(x => x.n), ["AMD B850", "Emplacement AM5", "4"]);
+  assert.deepEqual(json(L.tuilesDeFiche("hdd", f([["Capacité", "5 To"], ["Cache", "128 Mo"], ["Vitesse de rotation", "5400 tr/min"]]))).map(x => x.n), ["5 To", "128 Mo", "5400 tr/min"]);
+  for (const id of ["a24i", "gpro27qi"]) assert.deepEqual(json(L.tuilesDeFiche(id, f([["Refresh rate", "144Hz"], ["Resolution", "1920x1080"], ["Response time", "6ms"]]))).map(x => x.n), ["144Hz", "1920x1080", "6ms"]);
+});

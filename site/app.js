@@ -1618,6 +1618,9 @@ const TUILES = {
   alim: [{ u: "puissance", k: [/^puissance$/i] }, { u: "modularité", k: [/^modularité/i] }, { u: "certification", k: [/^norme\(s\) 80 plus/i] }],
   aio: [{ u: "radiateur", k: [/^compatibilité radiateur aio/i], re: /\d+\s*mm/ }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }],
 };
+TUILES.cm = [{ u: "chipset", k: [/^carte mère chipset/i] }, { u: "socket", k: [/^socket de processeur/i] }, { u: "slots M.2", k: [/^nombre d'emplacements m\.2/i] }];
+TUILES.hdd = [{ u: "capacité", k: [/^capacité$/i] }, { u: "cache", k: [/^cache$/i] }, { u: "rotation", k: [/^vitesse de rotation/i] }];
+TUILES.gpro27qi = TUILES.a24i = [{ u: "fréquence", k: [/^refresh rate/i] }, { u: "résolution", k: [/^resolution/i] }, { u: "réponse", k: [/^response time/i] }];
 TUILES.ventilos_bottom = TUILES.ventilo_rear = TUILES.ventilos_side = [{ u: "diamètre", k: [/^diamètre ventilateur/i] }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }];
 function tuilesDeFiche(id, fiche) {
   if (!fiche || !Array.isArray(fiche.groupes) || !TUILES[id]) return [];
@@ -1630,11 +1633,17 @@ function tuilesDeFiche(id, fiche) {
   return out.length >= 2 ? out : [];
 }
 // Nombres suivis d'une unité (« 7 450 Mo/s », « 140mm », « 5.2 GHz ») : de quoi comparer une description écrite à la main à la fiche.
-const UNITES_FICHE = "mo/s|go/s|mt/s|gbps|ghz|mhz|khz|hz|mm|cm|ms|rpm|cfm|kg|go|to|mo|w|g";
+const UNITES_FICHE = "mo/s|go/s|mt/s|gbps|ghz|mhz|khz|hz|mm|cm|ms|rpm|cfm|kg|go|to|mo|mbit|w|g";
 function nombresUnites(texte) {
   const re = new RegExp(`(\\d{1,3}(?:[ \\u00a0]\\d{3})+|\\d+)(?:[.,](\\d+))?\\s*(${UNITES_FICHE})(?![a-z/])`, "gi");
   const out = new Map();
-  for (const m of String(texte).matchAll(re)) out.set(`${m[1].replace(/[ \u00a0]/g, "")}${m[2] ? "." + m[2] : ""} ${m[3].toLowerCase()}`, m[0].trim());
+  for (const m of String(texte).matchAll(re)) {
+    // « 15,0 mm » et « 15 mm » sont le même chiffre ; un BIOS de « 512 Mbit » est un BIOS de 64 Mo (8 bits par octet).
+    const dec = m[2] && /[1-9]/.test(m[2]) ? "." + m[2].replace(/0+$/, "") : "";
+    let n = `${m[1].replace(/[ \u00a0]/g, "")}${dec}`, u = m[3].toLowerCase();
+    if (u === "mbit") { n = String(Number(n) / 8); u = "mo"; }
+    out.set(`${n} ${u}`, m[0].trim());
+  }
   return out;
 }
 // Chiffres de la description (modèle, caractéristiques) qui ne figurent dans aucune ligne de la fiche : à vérifier.
