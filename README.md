@@ -81,6 +81,8 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Fiches techniques.** À chaque relevé complet, le script lit aussi la fiche LDLC en français de chaque article (une requête de plus) et l'écrit sous `fiche` dans `prices.json` ; le site la montre dans un pli « Fiche technique complète ». Une fiche n'est gardée que si sa désignation correspond aux motifs `match` de l'article. Pour un produit que LDLC vend, ajoute `"fiche_url": "https://www.ldlc.com/fiche/PB….html"` à son entrée de `sources.json` si la déduction automatique (depuis sa source LDLC) ne suffit pas. `python3 scraper/update_prices.py --fiches` lit seulement les fiches, sans toucher aux prix. Un article sans fiche s'affiche « Fiche technique non lue ».
 
+Carte ouverte : trois chiffres clés tirés de la fiche, le moins cher en bloc « Meilleur prix » puis les autres magasins comparés (barre et écart en euros), « Mon installation » (champ `usage`, jamais écrasé par le relevé) et une alerte « description à vérifier » quand un chiffre écrit à la main n'est dans aucune ligne de la fiche. Deux colonnes à partir de 840 px.
+
 ## Structure
 
 ```
@@ -99,7 +101,7 @@ pc-full-white/
 │   ├── check_prices.py      # recalcule les totaux, refuse un JSON incohérent
 │   ├── apply_changes.py     # applique changes.json à prices.json
 │   └── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité
-├── tests/                   # Playwright (14 fichiers) ; unit/ : logique pure, sans navigateur
+├── tests/                   # Playwright (15 fichiers) ; unit/ : logique pure, sans navigateur
 ├── docs/                    # archive : anciens PDFs (Sauvegarde, LITE, Workflow)
 ├── .github/workflows/
 │   ├── checks.yml           # données, tests du scraper, tests de logique, accessibilité
@@ -133,7 +135,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 | Tests | Nombre | Rôle |
 |---|---|---|
 | `scraper/tests` (Python) | 167 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
-| `tests/unit` (Node) | 13 | nettoyage des changements locaux, calcul du budget |
+| `tests/unit` (Node) | 17 | nettoyage des changements locaux, calcul du budget |
 | `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 
 **Conventions.**

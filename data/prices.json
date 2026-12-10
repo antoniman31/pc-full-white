@@ -297,7 +297,7 @@
       "category": "PC",
       "icon": "💿",
       "name": "SSD",
-      "model": "Samsung 990 PRO 2To PCIe 4.0 · 7 450 Mo/s · slot M.2_1 (PCIe 5.0 rétrocompatible)",
+      "model": "Samsung 990 PRO 2To PCIe 4.0 · 7 450 Mo/s",
       "price": 579.99,
       "status": "to_buy",
       "note": "4 To écarté (597 €, pénurie NAND)",
@@ -442,7 +442,8 @@
             ]
           }
         ]
-      }
+      },
+      "usage": "Slot M.2_1 de la carte mère (PCIe 5.0, rétrocompatible)"
     },
     {
       "id": "hdd",
@@ -459,7 +460,7 @@
       "category": "PC",
       "icon": "🎮",
       "name": "GPU",
-      "model": "Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G (blanc) · 16 Go GDDR7 · GPU horizontal (sans stand)",
+      "model": "Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G (blanc) · 16 Go GDDR7",
       "price": 1699.99,
       "target_price": 1479,
       "status": "to_buy",
@@ -677,7 +678,8 @@
             ]
           }
         ]
-      }
+      },
+      "usage": "GPU monté à l'horizontale, sans stand"
     },
     {
       "id": "boitier",
@@ -951,7 +953,7 @@
       "category": "PC",
       "icon": "🔌",
       "name": "Alimentation",
-      "model": "Corsair RM850e 850W 80+ Gold · Cybenetics Gold blanc · câble 12V-2x6 natif",
+      "model": "Corsair RM850e 850W 80+ Gold · Cybenetics Gold blanc",
       "price": 129.99,
       "status": "to_buy",
       "offers": [
@@ -1118,7 +1120,8 @@
             ]
           }
         ]
-      }
+      },
+      "usage": "Câble 12V-2x6 natif"
     },
     {
       "id": "aio",
@@ -1279,7 +1282,7 @@
       "category": "PC",
       "icon": "🌀",
       "name": "Ventilos SIDE ×3",
-      "model": "ARCTIC P12 Pro Reverse A-RGB 120mm blanc → CHA_FAN 3 · ARGB n°3",
+      "model": "ARCTIC P12 Pro Reverse A-RGB 120mm blanc",
       "price": 31.78,
       "status": "to_buy",
       "note": "",
@@ -1306,14 +1309,15 @@
       "verif": {
         "date": "2026-12-10",
         "etat": "verifie"
-      }
+      },
+      "usage": "CHA_FAN 3 · ARGB n°3"
     },
     {
       "id": "ventilos_bottom",
       "category": "PC",
       "icon": "🌀",
       "name": "Ventilos BOTTOM ×3",
-      "model": "ARCTIC P14 Pro Reverse A-RGB 140mm blanc → CHA_FAN 2 · ARGB n°2",
+      "model": "ARCTIC P14 Pro Reverse A-RGB 140mm blanc",
       "price": 44.97,
       "status": "to_buy",
       "note": "",
@@ -1432,14 +1436,15 @@
             ]
           }
         ]
-      }
+      },
+      "usage": "CHA_FAN 2 · ARGB n°2"
     },
     {
       "id": "ventilo_rear",
       "category": "PC",
       "icon": "🌀",
       "name": "Ventilo REAR ×1",
-      "model": "ARCTIC P14 Pro A-RGB 140mm blanc → CHA_FAN 1 · ARGB n°1",
+      "model": "ARCTIC P14 Pro A-RGB 140mm blanc",
       "price": 15.95,
       "status": "to_buy",
       "note": "Pas de version Reverse du BioniX pour l'instant — veille en cours",
@@ -1558,7 +1563,8 @@
             ]
           }
         ]
-      }
+      },
+      "usage": "CHA_FAN 1 · ARGB n°1"
     },
     {
       "id": "os",
@@ -1643,7 +1649,7 @@
       "category": "PC",
       "icon": "🔧",
       "name": "Support rangement MSI Pulse 17",
-      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière) · fixé sous le plateau",
+      "model": "otuiaim acier 2mm · lot 3 pièces = 1 emplacement (gauche+droite+arrière)",
       "price": 18,
       "status": "to_buy",
       "note": "",
@@ -1659,7 +1665,8 @@
           "price": 33.99,
           "seen": "2026-12-10"
         }
-      ]
+      ],
+      "usage": "Fixé sous le plateau"
     }
   ],
   "airflow": [

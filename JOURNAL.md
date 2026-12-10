@@ -203,3 +203,14 @@ Demande d'Antoni : « le plus de trucs possible » sur chaque produit (fréquenc
 - Site : sous les caractéristiques, un pli « Fiche technique complète · N lignes », fermé par défaut, groupes lisibles, source et date ; texte échappé, lien repris seulement en https. Sans fiche : « Fiche technique non lue » et un lien vers la page d'une boutique.
 - Couverture mesurée aujourd'hui : **8 articles sur 29 ont leur fiche** (CPU, SSD, GPU, boîtier, alim, AIO, ventilos BOTTOM et REAR). Les autres sont « non lus » : LDLC interdit la recherche aux robots (`robots.txt`), et ne vend pas la RAM CMH32GX5M2D6000Z38W, la carte mère STRIX B850-A NEO ni l'écran A24i. Les fiches des autres revendeurs ont chacune une mise en page différente (PC&Co en a une lisible pour la carte mère, mais il faudrait un lecteur par site).
 - Pas encore fait : la ligne courte du modèle générée depuis la fiche, l'alerte « description à vérifier » (nombre + unité absent de la fiche) et les produits déjà achetés. Ils arrivent avec le nouveau design (PR suivante).
+
+### Nouveau corps de carte (mix B/C) — 10/12/2026
+
+Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliables) et de C (comparaison des prix).
+
+- Trois tuiles de chiffres clés par type de produit, tirées de la fiche technique (CPU : cœurs/threads, boost, TDP ; SSD : capacité, lecture, écriture ; GPU : mémoire, boost, consommation ; boîtier, alim, AIO et ventilos aussi). Quand elles existent, elles remplacent les pastilles de la ligne courte ; sans fiche, rien ne change.
+- « Où acheter » : le moins cher en tête, en bloc « Meilleur prix » ; les autres avec une barre proportionnelle et l'écart en euros ; trois offres visibles, les suivantes derrière « Voir les N autres » (un `<details>` natif, sans script).
+- « Mon installation » : un champ `usage` par article, que le relevé ne touche jamais. J'y ai déplacé les annotations qu'Antoni avait écrites dans le modèle (slot M.2_1 du SSD, GPU horizontal sans stand, câble 12V-2x6 natif, CHA_FAN et ARGB des trois ventilos, support MSI fixé sous le plateau). `check_prices.py` vérifie que c'est un texte de 300 caractères au plus.
+- Alerte « description à vérifier » : chaque nombre suivi d'une unité (Hz, W, mm, Mo/s…) écrit dans le modèle ou les caractéristiques doit se retrouver dans une ligne de la fiche. Sur les données d'aujourd'hui : aucun faux positif sur les 8 fiches lues. Elle ne peut pas juger les articles sans fiche (21 sur 29), dont l'A24i.
+- Sur grand écran (840 px et plus), la carte ouverte passe en deux colonnes : prix et achat à gauche, fiche et installation à droite.
+- **Pas fait, volontairement** : la ligne courte du modèle n'est pas générée depuis la fiche. Elle demande un gabarit par type de produit et n'aurait servi que pour 8 articles ; les tuiles couvrent déjà l'essentiel du besoin. À reprendre si Antoni y tient.
