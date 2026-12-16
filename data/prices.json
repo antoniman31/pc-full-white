@@ -2,8 +2,8 @@
   "meta": {
     "project": "PC Full White",
     "owner": "AntoniMan31",
-    "last_verified": "2026-12-10",
-    "next_verification": "2026-12-15",
+    "last_verified": "2026-12-16",
+    "next_verification": "2027-01-01",
     "currency": "EUR",
     "prime_limit": 5200,
     "pc_limit": 3775,
@@ -12,25 +12,25 @@
     "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 699,99 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
     "workflow_subtitle": "6 phases · Gaming · Dev Android · IA locale · Mai-Juin 2027",
     "last_run": {
-      "date": "2026-12-10",
+      "date": "2026-12-16",
       "tracked": 23,
       "verified": 18,
-      "updated": 0,
+      "updated": 5,
       "searches": {
-        "used": 8,
+        "used": 13,
         "budget": 40
       }
     }
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5166.49,
-    "total_complete": 5587.67,
-    "margin_vs_prime": 33.51,
-    "pc_total": 4212.78,
-    "pc_margin": -437.78,
-    "mobilier_2026_total": 469.88,
-    "periph_2027_remaining": 4696.61
+    "remaining_to_buy": 5212.13,
+    "total_complete": 5633.31,
+    "margin_vs_prime": -12.13,
+    "pc_total": 4270.24,
+    "pc_margin": -495.24,
+    "mobilier_2026_total": 455.64,
+    "periph_2027_remaining": 4756.49
   },
   "pc_components": [
     {
@@ -39,32 +39,20 @@
       "icon": "🖥️",
       "name": "CPU",
       "model": "AMD Ryzen 7 9800X3D · 8c/16t · 4.7/5.2 GHz · AM5",
-      "price": 434.99,
+      "price": 489.99,
       "status": "to_buy",
       "offers": [
-        {
-          "retailer": "Grosbill",
-          "url": "https://www.grosbill.com/processeur/amd-ryzen-7-9800x3d-148505.aspx",
-          "price": 434.99,
-          "seen": "2026-12-10"
-        },
-        {
-          "retailer": "Cybertek",
-          "url": "https://www.cybertek.fr/processeur/amd-ryzen-7-9800x3d-148505.aspx",
-          "price": 444.95,
-          "seen": "2026-12-10"
-        },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wpr_puis_ref_est_in20025379.html",
           "price": 489.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00650664.html",
           "price": 499.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -73,13 +61,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00650664.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -247,16 +235,22 @@
       "note": "Vendeur tiers (Amazon, Azerty NL) : prix à reconfirmer",
       "offers": [
         {
-          "retailer": "Amazon.fr",
-          "url": "https://www.amazon.fr/-/en/ASUS-STRIX-B850-GAMING-Socket/dp/B0GKGT264T/",
+          "retailer": "Amazon.fr (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ASUS%20ROG%20STRIX%20B850-A%20GAMING%20WIFI7%20NEO&prds=catalogid:2524760012608721142,productid:4319560497892923705,headlineOfferDocid:3636078539136490253,imageDocid:16249239152047269745,rds:PC_15904353775695249753%7CPROD_PC_15904353775695249753,gpcid:15904353775695249753,mid:576462916763566762,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 257.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "PC&Co",
           "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
-          "price": 263.9,
-          "seen": "2026-12-10"
+          "price": 301.9,
+          "seen": "2026-12-16"
+        },
+        {
+          "retailer": "eBay DE (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ASUS%20ROG%20STRIX%20B850-A%20GAMING%20WIFI7%20NEO&prds=productid:13424033889089115151,headlineOfferDocid:13424033889089115151,imageDocid:8308481356288651734,rds:PC_15904353775695249753%7CPROD_PC_15904353775695249753,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 436.99,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Amazon.fr",
@@ -265,13 +259,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "PC&Co",
         "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Caractéristiques",
@@ -658,12 +652,12 @@
         {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Corsair-Vengeance-Ddr5-6000mt-cmh32gx5m2d6000z38w/dp/B0H9YNXFG6/",
-          "price": 720,
-          "seen": "2026-12-10"
+          "price": 722.05,
+          "seen": "2026-12-16"
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
       }
@@ -682,13 +676,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ssd_puis_ref_est_in20014575.html",
           "price": 579.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00512964.html",
           "price": 599.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -697,13 +691,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00512964.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -983,13 +977,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wgfx_pcie_puis_ref_est_in20027237.html",
           "price": 1699.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00666549.html",
           "price": 1739.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -998,13 +992,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00666549.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1200,14 +1194,14 @@
       "icon": "📦",
       "name": "Boîtier",
       "model": "Antec C8 Full Tower E-ATX blanc",
-      "price": 126.92,
+      "price": 134.38,
       "status": "to_buy",
       "offers": [
         {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Antec-C8-White-Aluminum-Included/dp/B0D7ZGB5BB/",
-          "price": 126.92,
-          "seen": "2026-11-28"
+          "price": 134.38,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Grosbill",
@@ -1226,13 +1220,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00661921.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1474,13 +1468,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20028130.html",
           "price": 129.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00677515.html",
           "price": 134.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -1489,13 +1483,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00677515.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1642,20 +1636,32 @@
       "icon": "❄️",
       "name": "AIO",
       "model": "ARCTIC Liquid Freezer III Pro 360 A-RGB Blanc · ACFRE00188A · pâte thermique incluse",
-      "price": 104.99,
+      "price": 99.99,
       "status": "to_buy",
       "offers": [
+        {
+          "retailer": "Grosbill",
+          "url": "https://www.grosbill.com/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
+          "price": 99.99,
+          "seen": "2026-12-16"
+        },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_reliq_puis_ref_est_in20028061.html",
           "price": 104.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
+        },
+        {
+          "retailer": "Cybertek",
+          "url": "https://www.cybertek.fr/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
+          "price": 104.99,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00686389.html",
           "price": 109.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -1664,13 +1670,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00686389.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1807,12 +1813,6 @@
           "seen": "2026-12-08"
         },
         {
-          "retailer": "Amazon.fr",
-          "url": "https://www.amazon.fr/-/en/ARCTIC-P12-Reverse-RGB-White/dp/B0FJRXWRXF/",
-          "price": 32.49,
-          "seen": "2026-11-28"
-        },
-        {
           "retailer": "Topbiz (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:9714339091430296480,headlineOfferDocid:9714339091430296480,imageDocid:9778699005373411147,rds:PC_685308149863123241%7CPROD_PC_685308149863123241,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 39.49,
@@ -1820,7 +1820,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "usage": "CHA_FAN 3 · ARGB n°3",
@@ -1932,13 +1932,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20030417.html",
           "price": 44.97,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00716214.html",
           "price": 47.85,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -1947,13 +1947,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00716214.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -2059,13 +2059,13 @@
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00699283.html",
           "price": 15.95,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20029261.html",
           "price": 15.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Materiel.net",
@@ -2074,13 +2074,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00699283.html",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -2182,7 +2182,7 @@
       "status": "to_buy",
       "note": "Garder la facture · prix à reconfirmer",
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "offers": [
@@ -2278,7 +2278,7 @@
       "status": "to_buy",
       "note": "prix à reconfirmer",
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "sans_source"
       },
       "fiche": {
@@ -2316,11 +2316,18 @@
       "status": "to_buy",
       "note": "Prix lu sur la fiche Amazon le 10/12/2026 (22,14 €, Prime, en stock). Amazon n'est pas lisible par le relevé : relire le prix avant l'achat.",
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "a_confirmer",
-        "raison": "prix saisi à la main : à confirmer"
+        "raison": "variation de +54%, à confirmer à la main"
       },
-      "offers": [],
+      "offers": [
+        {
+          "retailer": "Amazon.fr - Seller (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=otuiaim%20support%20rangement%20sous%20bureau%20acier%203%20pi%C3%A8ces&prds=productid:5944435588285305958,headlineOfferDocid:5944435588285305958,imageDocid:16465298625250380248,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 33.99,
+          "seen": "2026-12-16"
+        }
+      ],
       "usage": "Fixé sous le plateau",
       "price_manual": true
     }
@@ -2450,14 +2457,8 @@
         {
           "retailer": "Pixmania",
           "url": "https://www.pixmania.com/fr/fr/moniteur-de-jeu-mini-led-xiaomi-g-pro-27qi-2026-ela6394eu-655676.html",
-          "price": 327.22,
-          "seen": "2026-12-10"
-        },
-        {
-          "retailer": "Amazon.fr",
-          "url": "https://www.amazon.fr/-/en/Xiaomi-Gaming-Monitor-FreeSync-DCI-P3/dp/B0GT69SMGQ/",
-          "price": 349,
-          "seen": "2026-11-28"
+          "price": 374,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Cdiscount",
@@ -2466,13 +2467,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Xiaomi",
         "url": "https://www.mi.com/global/product/xiaomi-mini-led-gaming-monitor-g-pro-27qi/specs/",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Display specifications",
@@ -2649,13 +2650,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Xiaomi",
         "url": "https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Specifications",
@@ -2767,15 +2768,15 @@
       "offers": [
         {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=ONKRON%20G160%20support%20double%20%C3%A9cran%20blanc&prds=catalogid:2512599716563894523,productid:18297745193040022432,headlineOfferDocid:5823959293005633992,imageDocid:10287259044799819698,rds:PC_2574532717393243594%7CPROD_PC_2574532717393243594,gpcid:12035968057088474291,mid:576462915929282801,pvt:hg&hl=fr&gl=fr&udm=28",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ONKRON%20G160%20support%20double%20%C3%A9cran%20blanc&prds=catalogid:2512599716563894523,productid:18297745193040022432,headlineOfferDocid:5823959293005633992,imageDocid:10287259044799819698,rds:PC_171650150891139054%7CPROD_PC_171650150891139054,gpcid:12035968057088474291,mid:576462915929282801,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 58.99,
-          "seen": "2026-11-28"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "ONKRON",
           "url": "https://onkron.fr/products/g160-blanc-support-de-bureau-pour-2-ecrans-pc-de-13-a-32-et-10-kg-max-chacun",
           "price": 60.99,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Darty",
@@ -2789,7 +2790,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
@@ -2862,21 +2863,21 @@
       "id": "enceintes",
       "icon": "🔊",
       "name": "Enceintes Logitech Z207 blanche",
-      "price": 53.32,
+      "price": 55.74,
       "status": "to_buy",
       "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires",
       "offers": [
         {
           "retailer": "Rue du Commerce",
           "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
-          "price": 53.32,
-          "seen": "2026-12-10"
+          "price": 55.74,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Pixmania",
           "url": "https://www.pixmania.com/fr/fr/enceintes-z207-blanc-140677.html",
-          "price": 58.44,
-          "seen": "2026-12-10"
+          "price": 69.94,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Cdiscount",
@@ -2895,13 +2896,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Rue du Commerce",
         "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -3166,11 +3167,11 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-10571532/",
           "price": 219,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       }
     },
@@ -3186,11 +3187,11 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-90571528/",
           "price": 179,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       }
     },
@@ -3199,27 +3200,27 @@
       "icon": "💡",
       "name": "Lampe",
       "model": "Xiaomi Mi LED Desk Lamp 1S blanc · Ra 90 · HomeKit",
-      "price": 57.12,
+      "price": 42.88,
       "status": "to_buy",
       "note": "prix à reconfirmer",
       "offers": [
         {
-          "retailer": "ManoMano.fr (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:16640663539205663664,imageDocid:7927994024524801076,rds:PC_769786456024069734%7CPROD_PC_769786456024069734,gpcid:769786456024069734,mid:576462898008496815,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 57.12,
-          "seen": "2026-11-28"
+          "retailer": "xiaomihomekenya.co.ke (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=productid:18376458133464327078,headlineOfferDocid:18376458133464327078,imageDocid:17805383093057521162,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 42.88,
+          "seen": "2026-12-16"
+        },
+        {
+          "retailer": "Amazon.fr - Seller (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:4067941824628577543,imageDocid:11137104577691948988,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,gpcid:1729153417917890984,mid:576462912436108612,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 56.76,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Microless.com (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:12151132649336965901,productid:11255175785176855142,headlineOfferDocid:4065491420212194189,imageDocid:16024030947187098487,rds:PC_6818557462689319535%7CPROD_PC_6818557462689319535,gpcid:6818557462689319535,mid:576462917389185019,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 68.81,
-          "seen": "2026-11-28"
-        },
-        {
-          "retailer": "Leroy Merlin France (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:17324860038659554452,productid:5691381033116302292,headlineOfferDocid:8415041364502298996,imageDocid:3749306042935940319,rds:PC_8848853763128771745%7CPROD_PC_8848853763128771745,gpcid:8848853763128771745,mid:576462778206011806,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 77.3,
-          "seen": "2026-11-28"
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:12151132649336965901,productid:12190857535732354287,headlineOfferDocid:4065491420212194189,imageDocid:16024030947187098487,gpcid:1445396118821247272,mid:576462581481054562,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 67.98,
+          "seen": "2026-12-16"
         },
         {
           "retailer": "Cdiscount",
@@ -3238,7 +3239,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "verifie"
       }
     }
@@ -3278,7 +3279,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "sans_reponse",
         "raison": "aucune source exploitable"
       },
@@ -3328,11 +3329,11 @@
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=productid:114417531864378830,headlineOfferDocid:114417531864378830,imageDocid:3151219232061491351,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 8.79,
-          "seen": "2026-12-10"
+          "seen": "2026-12-16"
         }
       ],
       "verif": {
-        "date": "2026-12-10",
+        "date": "2026-12-16",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
       },
@@ -3813,24 +3814,30 @@
       "label": "10/12",
       "pc_total": 4213,
       "budget_total": 5588
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16/12",
+      "pc_total": 4270,
+      "budget_total": 5633
     }
   ],
   "price_history_components": [
     {
       "component": "CPU 9800X3D",
       "ref": 367,
-      "current": 434.99,
-      "evolution": 67.99,
+      "current": 489.99,
+      "evolution": 122.99,
       "trend": "up",
       "series": [
         367,
-        489.99,
         544.99,
         404.99,
         404.99,
         404.99,
         434.99,
-        434.99
+        434.99,
+        489.99
       ],
       "refs": [
         "cpu"
@@ -3844,11 +3851,11 @@
       "trend": "down",
       "series": [
         270,
-        283.9,
         252.9,
         252.9,
         256.9,
         256.9,
+        257.99,
         257.99,
         257.99
       ],
@@ -3869,7 +3876,7 @@
         669.84,
         669.84,
         669.84,
-        669.84,
+        720,
         720
       ],
       "refs": [
@@ -3884,11 +3891,11 @@
       "trend": "up",
       "series": [
         570,
-        469.99,
         529.99,
         529.99,
         529.99,
         539.39,
+        579.99,
         579.99,
         579.99
       ],
@@ -3905,7 +3912,7 @@
       "series": [
         1079,
         1469.99,
-        1469.99,
+        1699.99,
         1699.99,
         1699.99,
         1699.99,
@@ -3919,8 +3926,8 @@
     {
       "component": "Boîtier Antec C8",
       "ref": 99.9,
-      "current": 126.92,
-      "evolution": 27.02,
+      "current": 134.38,
+      "evolution": 34.48,
       "trend": "up",
       "series": [
         99.9,
@@ -3930,7 +3937,7 @@
         126.92,
         126.92,
         126.92,
-        126.92
+        134.38
       ],
       "refs": [
         "boitier"
@@ -3947,8 +3954,8 @@
         129.99,
         129.99,
         129.99,
-        129.99,
         119.99,
+        129.99,
         129.99,
         129.99
       ],
@@ -3959,18 +3966,18 @@
     {
       "component": "AIO LF III Pro 360",
       "ref": 99.75,
-      "current": 104.99,
-      "evolution": 5.24,
-      "trend": "up",
+      "current": 99.99,
+      "evolution": 0.24,
+      "trend": "stable",
       "series": [
         99.75,
         99.99,
         99.99,
         99.99,
-        99.99,
         97.64,
         104.99,
-        104.99
+        104.99,
+        99.99
       ],
       "refs": [
         "aio"
@@ -3985,10 +3992,10 @@
       "series": [
         76,
         92.7,
-        92.7,
         92.52,
         92.52,
         88.29,
+        92.7,
         92.7,
         92.7
       ],
@@ -4063,23 +4070,23 @@
   ],
   "price_history_dates": [
     "Réf.",
-    "24/10",
     "01/11",
     "13/11",
     "15/11",
     "28/11",
     "08/12",
-    "10/12"
+    "10/12",
+    "16/12"
   ],
   "price_history_total_series": [
     3249,
-    3894,
     3978,
     4068,
     4072,
     4065,
     4158,
-    4213
+    4213,
+    4270
   ],
   "purchase_recap": [
     {
@@ -4101,7 +4108,7 @@
     {
       "label": "Lampe Xiaomi Mi LED Desk Lamp 1S blanc",
       "when": "Phase 0 · 2026",
-      "price": 57.12,
+      "price": 42.88,
       "refs": [
         "lampe"
       ]
@@ -4117,7 +4124,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4212.78,
+      "price": 4270.24,
       "refs": [
         "pc_total"
       ]
@@ -4149,7 +4156,7 @@
     {
       "label": "Enceintes Logitech Z207 blanc",
       "when": "Phase 3 · 2027",
-      "price": 53.32,
+      "price": 55.74,
       "refs": [
         "enceintes"
       ]
