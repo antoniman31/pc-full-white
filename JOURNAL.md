@@ -279,3 +279,11 @@ Test : `tests/zones-sures.spec.mjs`, encoches simulées par Chromium, vu échoue
 Thème et vue de l'historique : les flèches passent d'un choix à l'autre et l'appliquent, Tab n'entre que sur le choix coché (motif « radio group » de l'ARIA). Avant, un lecteur d'écran annonçait des boutons radio qui n'en avaient pas les touches.
 
 Test : `a11y.spec.mjs`, « les boutons radio répondent aux flèches… », vu échouer sur l'ancien code.
+
+### Espacements en jetons — 21/12/2026
+
+Marges, espacements intérieurs et écarts de `style.css` passent par 21 jetons `--esp-N` (336 valeurs remplacées). Au-delà de 32 px, ce sont des réserves de mise en page propres à un endroit (barres, rail) : elles restent écrites sur place.
+
+Rendu : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs (190 474 éléments), quatre passes. Deux sans écart ; deux avec un écart de quelques pixels, chacun à un seul endroit et absent des autres passes (courbe de l'historique, volets du budget en cours d'ouverture) : mesure prise trop tôt, pas un effet des jetons.
+
+Test : `tests/unit/couleurs.mjs` refuse un espacement en dur et un jeton absent ou mal nommé ; vu échouer sur l'ancien code.
