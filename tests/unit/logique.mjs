@@ -3,14 +3,14 @@
 // fichier et exécutés dans un contexte vide. Lancer : node --test tests/unit/logique.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const src = readFileSync(new URL("../../site/app.js", import.meta.url), "utf-8");
 const blocs = [...src.matchAll(/\/\/ >>> logique pure[^\n]*\n([\s\S]*?)\n\/\/ <<< fin logique pure/g)].map((m) => m[1]);
 assert.ok(blocs.length >= 4, `blocs de logique pure trouvés : ${blocs.length}`);
 const L = vm.runInNewContext(
-  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic })",
+  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic, todayISO, horodatageParis, joursDepuis, tuilesDeFiche, nombresUnites, ecartsFiche })",
   {},
 );
 const BASE = JSON.parse(readFileSync(new URL("../../scraper/tests/fixtures/prices_baseline.json", import.meta.url), "utf-8"));
@@ -160,4 +160,84 @@ test("estDoubleClic : deux appuis à moins de 350 ms, pas un seul ni deux trop e
   assert.equal(L.estDoubleClic(1000, 1349), true);
   assert.equal(L.estDoubleClic(1000, 1350), false);
   assert.equal(L.estDoubleClic(1000, 900), false);   // une horloge qui recule ne compte pas
+});
+
+const fiche = (...lignes) => ({ groupes: [{ titre: "T", lignes }] });
+
+test("tuilesDeFiche : trois chiffres clés par type de produit, tirés des libellés de la fiche", () => {
+  const cpu = fiche(["Nombre de core", "8"], ["Nombre de Threads", "16"], ["Fréquence en mode Turbo", "5.2 GHz"], ["TDP", "120 W"]);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", cpu)), [{ n: "8 / 16", u: "cœurs / threads" }, { n: "5.2 GHz", u: "boost" }, { n: "120 W", u: "TDP" }]);
+  const aio = fiche(["Compatibilité radiateur AIO", "Radiateur 360 mm · Radiateur 240 mm"], ["Vitesse de rotation maxi", "3000 RPM"], ["Débit d'air maxi", "77 CFM"]);
+  assert.equal(L.tuilesDeFiche("aio", aio)[0].n, "360 mm");                  // le premier format, pas la phrase entière
+});
+
+test("tuilesDeFiche : une tuile absente est omise, moins de deux tuiles = aucune, produit inconnu = aucune", () => {
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", fiche(["TDP", "120 W"], ["Nombre de core", "8"]))), []);   // cœurs sans threads, boost absent : une seule tuile, donc aucune
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", fiche(["TDP", "120 W"]))), []);
+  assert.deepEqual(json(L.tuilesDeFiche("clavier", fiche(["TDP", "120 W"], ["Nombre de core", "8"]))), []);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", null)), []);
+  assert.deepEqual(json(L.tuilesDeFiche("cpu", { groupes: "x" })), []);
+});
+
+test("nombresUnites : espaces de milliers, virgule décimale et unités collées sont reconnus", () => {
+  const n = (t) => [...L.nombresUnites(t).keys()].sort();
+  assert.deepEqual(n("7 450 Mo/s · 2To · 140mm · 5,2 GHz · 850W"), ["140 mm", "2 to", "5.2 ghz", "7450 mo/s", "850 w"]);
+  assert.deepEqual(n("PCIe 4.0 · 8c/16t · 12V-2x6"), []);                  // pas d'unité : ignoré
+  assert.deepEqual(n("2 GB de cache"), []);                                  // « GB » n'est pas « g » : le (?![a-z/]) l'empêche
+});
+
+test("ecartsFiche : un chiffre écrit à la main absent de la fiche est signalé, jamais l'inverse", () => {
+  const f = fiche(["Fréquence CPU", "4.7 GHz"], ["Fréquence en mode Turbo", "5.2 GHz"], ["Vitesse en lecture", "7450 Mo/s"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "Ryzen · 4.7/5.2 GHz", fiche: f })), []);
+  assert.deepEqual(json(L.ecartsFiche({ model: "SSD · 7 450 Mo/s", fiche: f })), []);        // « 7 450 » = « 7450 »
+  assert.deepEqual(json(L.ecartsFiche({ model: "Ryzen · 5.5 GHz", fiche: f })), ["5.5 GHz"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "Écran", specs: { Dalle: "IPS · 144 Hz · 1 ms" }, fiche: f })), ["144 Hz", "1 ms"]);
+  assert.deepEqual(json(L.ecartsFiche({ model: "5.5 GHz" })), []);                           // sans fiche : rien à comparer
+});
+
+
+test("nombresUnites : 15,0 mm vaut 15 mm, 512 Mbit vaut 64 Mo", () => {
+  const cles = (x) => [...L.nombresUnites(x).keys()];
+  assert.deepEqual(cles("hauteur 15,0 mm"), cles("15mm"));
+  assert.deepEqual(cles("BIOS 512 Mbit"), cles("BIOS 64Mo"));
+  assert.notDeepEqual(cles("15,5 mm"), cles("15 mm"));                  // un vrai écart reste un écart
+});
+
+test("tuilesDeFiche : carte mère, disque dur et écrans Xiaomi (libellés français ou anglais selon la source)", () => {
+  const f = (lignes) => ({ groupes: [{ titre: "t", lignes }] });
+  assert.deepEqual(json(L.tuilesDeFiche("cm", f([["Carte mère chipset", "AMD B850"], ["Socket de processeur (réceptable de processeur)", "Emplacement AM5"], ["Nombre d'emplacements M.2 (M)", "4"]]))).map(x => x.n), ["AMD B850", "Emplacement AM5", "4"]);
+  assert.deepEqual(json(L.tuilesDeFiche("hdd", f([["Capacité", "5 To"], ["Cache", "128 Mo"], ["Vitesse de rotation", "5400 tr/min"]]))).map(x => x.n), ["5 To", "128 Mo", "5400 tr/min"]);
+  for (const id of ["a24i", "gpro27qi"]) assert.deepEqual(json(L.tuilesDeFiche(id, f([["Refresh rate", "144Hz"], ["Resolution", "1920x1080"], ["Response time", "6ms"]]))).map(x => x.n), ["144Hz", "1920x1080", "6ms"]);
+});
+
+test("aujourd'hui est le jour de Paris, y compris les nuits de changement d'heure", () => {
+  assert.equal(L.todayISO(new Date("2026-12-31T23:30:00Z")), "2027-01-01");   // hiver, UTC+1
+  assert.equal(L.todayISO(new Date("2027-07-14T22:30:00Z")), "2027-07-15");   // été, UTC+2
+  assert.equal(L.todayISO(new Date("2027-03-27T22:59:00Z")), "2027-03-27");   // veille du passage à l'heure d'été
+  assert.equal(L.todayISO(new Date("2027-03-28T22:00:00Z")), "2027-03-29");
+  assert.equal(L.todayISO(new Date("2027-10-30T22:00:00Z")), "2027-10-31");   // nuit du retour à l'heure d'hiver
+  assert.equal(L.todayISO(new Date("2027-10-31T22:59:00Z")), "2027-10-31");
+  assert.equal(L.horodatageParis(new Date("2027-03-28T01:00:00Z")), "20270328030000");   // 2 h n'existe pas ce matin-là
+  assert.equal(L.horodatageParis(new Date("2026-12-31T23:00:00Z")), "20270101000000");   // minuit s'écrit 00, jamais 24
+});
+
+test("joursDepuis compte des jours de calendrier, sans dériver aux changements d'heure", () => {
+  assert.equal(L.joursDepuis("2027-03-27", new Date("2027-03-28T22:30:00Z")), 2);
+  assert.equal(L.joursDepuis("2027-10-30", new Date("2027-10-31T22:30:00Z")), 1);
+  assert.equal(L.joursDepuis("2026-12-31", new Date("2026-12-31T23:30:00Z")), 1);
+});
+
+test("aucune date affichée sans le fuseau de Paris, aucun jour lu dans le fuseau de l'appareil", () => {
+  assert.deepEqual(src.match(/\.get(?:FullYear|Month|Date|Day|Hours|Minutes)\(\)/g) ?? [], []);
+  const formats = src.split("\n").filter((l) => /Intl\.DateTimeFormat\(|toLocale(?:Date|Time)String\(|new Date\([^)]*\)\.toLocaleString\(/.test(l) && !l.includes("Europe/Paris"));
+  assert.deepEqual(formats, []);
+});
+
+test("la version est remplie à la publication : Jekyll allumé, en-tête vide, extensions coupées", () => {
+  // Un .nojekyll remis ou un en-tête perdu, et la page dirait « version inconnue » pour toujours sans que rien d'autre ne casse.
+  const racine = new URL("../../", import.meta.url);
+  assert.equal(existsSync(new URL(".nojekyll", racine)), false);
+  assert.match(readFileSync(new URL("site/version.json", racine), "utf-8"), /^---\n---\n.*site\.github\.build_revision.*site\.time/);
+  const conf = readFileSync(new URL("_config.yml", racine), "utf-8");
+  for (const ext of ["optional_front_matter", "readme_index", "relative_links"]) assert.match(conf, new RegExp(`^${ext}:\\n  enabled: false$`, "m"));
 });
