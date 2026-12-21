@@ -265,3 +265,11 @@ La politique de sécurité autorisait encore `style-src 'unsafe-inline'`. Tous l
 Rendu identique : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs, 190 474 éléments, aucun écart. `csp.spec.mjs` exige l'absence d'`unsafe-inline` et vérifie que chaque barre a sa largeur ; vu échouer sur l'ancien code. Les tests à texte agrandi posent la taille par le script : la politique refuse leur balise `<style>`.
 
 Relevé au passage : avec le Chromium complet (pas celui, sans fenêtre, de la CI), le test « aux deux bouts du groupe, rien ne se passe » échoue, sur l'ancien code aussi : le glissement vers la droite revient à l'onglet précédent de l'historique, sans doute par le « Retour » au glissement du navigateur. À regarder sur le S26.
+
+### Bord à bord et rail en paysage — 21/12/2026
+
+La page prend tout l'écran (`viewport-fit=cover`) et réserve ce que le système recouvre : caméra sur les côtés en paysage, barre de gestes en bas. Quatre jetons `--sur-haut`, `--sur-droite`, `--sur-bas`, `--sur-gauche` et `--bas-barre` servent à la barre du haut, à la navigation, à la barre d'envoi, au message et au schéma plein écran. Sans encoche, le rendu ne change pas (comparaison des styles calculés).
+
+Défaut trouvé par le nouveau test et corrigé : téléphone en paysage, « Réglages » tombait sous le bord de l'écran (400 à 464 px pour 412 px de haut). Sous 500 px de haut, le rail se resserre, et il défile s'il manque encore de la place.
+
+Test : `tests/zones-sures.spec.mjs`, encoches simulées par Chromium, vu échouer sur l'ancien code. Le vrai rendu reste à regarder sur le S26.
