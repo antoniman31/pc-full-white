@@ -257,3 +257,11 @@ Tests : 3 de plus dans `tests/unit/logique.mjs` (changements d'heure du 28/03 et
 La page allait chercher la version dans l'API de GitHub, au clic sur « Voir la version » ; la règle commune « Interface » dit « aucune requête réseau ». GitHub Pages remplit maintenant `site/version.json` à la publication (commit et date), la page le lit chez elle et l'affiche d'office : le bouton disparaît. Pour cela `.nojekyll` est retiré et `_config.yml` coupe les trois extensions de GitHub qui transformeraient les `.md` en pages.
 
 Vérifié par une construction Jekyll locale : `version.json` rempli, tous les autres fichiers publiés identiques ; seuls `.claude`, `.github`, `.gitignore` et `_config.yml` ne sont plus en ligne. Les extensions coupées n'étaient pas installées localement : leur coupure suit la documentation, à confirmer sur le site publié. En local, sans Jekyll, la page dit « version inconnue ».
+
+### Plus aucun style en ligne — 21/12/2026
+
+La politique de sécurité autorisait encore `style-src 'unsafe-inline'`. Tous les `style="…"` d'`index.html` et de `app.js` sont passés en classes de `site/style.css`, et les largeurs calculées (barres) sont posées par le script (`data-largeur`, fonction `poser`). La politique est maintenant `style-src 'self'`.
+
+Rendu identique : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs, 190 474 éléments, aucun écart. `csp.spec.mjs` exige l'absence d'`unsafe-inline` et vérifie que chaque barre a sa largeur ; vu échouer sur l'ancien code. Les tests à texte agrandi posent la taille par le script : la politique refuse leur balise `<style>`.
+
+Relevé au passage : avec le Chromium complet (pas celui, sans fenêtre, de la CI), le test « aux deux bouts du groupe, rien ne se passe » échoue, sur l'ancien code aussi : le glissement vers la droite revient à l'onglet précédent de l'historique, sans doute par le « Retour » au glissement du navigateur. À regarder sur le S26.

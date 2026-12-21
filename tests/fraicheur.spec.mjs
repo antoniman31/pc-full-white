@@ -89,9 +89,7 @@ test("les mentions de vérification les plus longues ne font pas déborder les c
   await page.setViewportSize({ width: 360, height: 900 });
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
-      const st = document.createElement("style");
-      st.textContent = "html { font-size: 200% !important; }";
-      document.head.appendChild(st);
+      document.documentElement.style.setProperty("font-size", "200%", "important");   // la CSP refuse une balise <style>
     });
   });
   await ouvrir(page, (par) => {
