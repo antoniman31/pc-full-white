@@ -181,10 +181,13 @@ function saveChecklist() {
 // format de data/changes.json (voir scraper/changes.py) : mêmes champs, mêmes limites.
 // >>> logique pure testée par tests/unit/logique.mjs
 const round2 = (n) => Math.round(n * 100) / 100;
-const todayISO = () => {
-  const t = new Date();
-  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-};
+// « Aujourd'hui » est le jour de Paris, pas celui de l'appareil ni le jour UTC (règle commune) : à 23 h 30 UTC, il est déjà demain à Paris.
+const parisParts = (d) => Object.fromEntries(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hourCycle: "h23", year: "numeric",
+  month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map((p) => [p.type, p.value]));
+const todayISO = (d = new Date()) => { const p = parisParts(d); return `${p.year}-${p.month}-${p.day}`; };
+const horodatageParis = (d = new Date()) => { const p = parisParts(d); return `${p.year}${p.month}${p.day}${p.hour}${p.minute}${p.second}`; };
+// Écart en jours de calendrier : deux dates nues se lisent à minuit UTC, donc sans l'heure perdue ou gagnée aux changements d'heure.
+const joursDepuis = (iso, d = new Date()) => Math.round((Date.parse(todayISO(d)) - Date.parse(iso)) / 86400000);
 const formatISOFR = (iso) => String(iso || "").split("-").reverse().join("/");
 const textOf = (v, n) => String(v ?? "").trim().slice(0, n);
 const priceOK = (v) => typeof v === "number" && Number.isFinite(v) && v > 0 && v < MAX_PRICE;
@@ -892,7 +895,7 @@ function releveStatut() {
   if (releveEnCours(run)) return r.busy ? "Relevé en cours chez GitHub…" : "Un relevé est en cours chez GitHub…";
   if (r.msg) return r.msg;
   if (!run) return state.sync.token ? "" : "Enregistre d'abord un token (section « Envoyer vers le dépôt »).";
-  const quand = new Date(run.updated_at || run.created_at).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const quand = new Date(run.updated_at || run.created_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return `Dernier lancement : ${quand}, ${run.conclusion === "success" ? "réussi" : run.conclusion === "cancelled" ? "annulé" : "échoué"}.`;
 }
 
@@ -971,7 +974,7 @@ async function sendChanges() {
     if (reuse) branch = reuse.branch;
     else {
       const base = await gh(`/git/ref/heads/${REPO_BASE}`);
-      branch = `site-changes/${new Date().toISOString().replace(/\D/g, "").slice(0, 14)}`;
+      branch = `site-changes/${horodatageParis()}`;
       await gh("/git/refs", "POST", { ref: `refs/heads/${branch}`, sha: base.object.sha });
     }
     let sha;
@@ -1341,7 +1344,7 @@ function renderHero() {
   document.getElementById("mini-cur").textContent = fmtEUR(b.remaining_to_buy);
   document.getElementById("mini-margin").textContent = fmtEUR(b.margin_vs_prime);
   const age = document.getElementById("data-age");
-  const jours = Math.floor((Date.now() - new Date(`${d.meta.last_verified}T12:00:00`).getTime()) / 86400000);
+  const jours = joursDepuis(d.meta.last_verified);
   age.textContent = `Prix relevés le ${formatDateFR(d.meta.last_verified)} · ${jours <= 0 ? "aujourd'hui" : jours === 1 ? "hier" : `il y a ${jours} jours`}${jours > 21 ? " : relevé ancien, les prix ont pu bouger" : ""}`;
   age.classList.toggle("stale", jours > 21);
   document.getElementById("stat-bought").textContent = fmtEUR(b.already_bought);
@@ -1558,7 +1561,7 @@ function freshnessOf(item) {
   const offers = (item.offers || []).filter(o => typeof o.price === "number" && /^\d{4}-\d{2}-\d{2}$/.test(String(o.seen)) && /^https:\/\//.test(String(o.url)));
   if (!offers.length) return null;
   const best = offers.reduce((a, b) => (b.price < a.price ? b : a));
-  const days = Math.max(0, Math.round((Date.parse(todayISO()) - Date.parse(best.seen)) / 86400000));
+  const days = Math.max(0, joursDepuis(best.seen));
   const shops = new Set(offers.map(o => shopName(o.retailer).toLowerCase()));
   const vieux = days > FRESH_DAYS, seul = shops.size === 1 && !shops.has("ikea");
   return { date: formatISOFR(best.seen).slice(0, 5), days, vieux, seul, fragile: vieux || seul };
