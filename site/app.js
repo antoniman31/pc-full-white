@@ -2183,6 +2183,24 @@ function wireSwipe(getTabs) {
   document.addEventListener("touchcancel", () => { start = null; }, { passive: true });
 }
 
+// Boutons radio au clavier : Tab entre sur le choix coché, les flèches passent d'un choix à l'autre et l'appliquent
+// (motif « radio group » de l'ARIA). Sans cela, un lecteur d'écran annonçait des boutons radio qui n'en avaient pas les touches.
+function cocherRadio(boutons, estCoche) {
+  boutons.forEach(b => { b.setAttribute("aria-checked", String(estCoche(b))); b.tabIndex = estCoche(b) ? 0 : -1; });
+}
+function wireRadios() {
+  const PAS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  document.addEventListener("keydown", (e) => {
+    const b = e.target.closest?.('[role="radiogroup"] [role="radio"]');
+    if (!b || !PAS[e.key] || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    const tous = [...b.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]')];
+    const cible = tous[(tous.indexOf(b) + PAS[e.key] + tous.length) % tous.length];
+    cible.click();
+    cible.focus();
+  });
+}
+
 // Historique des prix : mini-courbes ou carte thermique, le choix est gardé sur l'appareil.
 function wireHistView() {
   const group = document.getElementById("hist-view");
@@ -2192,7 +2210,7 @@ function wireHistView() {
   const apply = (v) => {
     document.getElementById("hist-spark").hidden = v !== "spark";
     document.getElementById("hist-heat").hidden = v !== "heat";
-    group.querySelectorAll("[data-hist-view]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.histView === v)));
+    cocherRadio(group.querySelectorAll("[data-hist-view]"), b => b.dataset.histView === v);
     if (v === "heat") {   // arrive sur le dernier relevé : le nom du composant reste figé à gauche
       const defile = document.querySelector("#hist-heat .table-scroll");
       if (defile) defile.scrollLeft = defile.scrollWidth;
@@ -2412,7 +2430,7 @@ function wireTheme() {
     else root.dataset.theme = id;
 
     document.getElementById("theme-icon").innerHTML = theme.icone;
-    document.querySelectorAll("[data-theme-choice]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.themeChoice === id)));
+    cocherRadio(document.querySelectorAll("[data-theme-choice]"), b => b.dataset.themeChoice === id);
     btn.setAttribute("aria-label", `Thème : ${theme.nom}. Passer au thème ${suivant.nom}`);
     if (annoncer) document.getElementById("theme-status").textContent = `Thème ${theme.nom}`;
     courant = id;
@@ -2437,6 +2455,7 @@ function wireTheme() {
   btn.addEventListener("click", () => {
     choisir(THEMES[(THEMES.findIndex(t => t.id === courant) + 1) % THEMES.length].id);
   });
+  wireRadios();
   document.querySelectorAll("[data-theme-choice]").forEach(b => b.addEventListener("click", () => choisir(b.dataset.themeChoice)));
 
   appliquer(courant);
