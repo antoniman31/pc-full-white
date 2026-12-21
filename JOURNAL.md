@@ -273,3 +273,9 @@ La page prend tout l'écran (`viewport-fit=cover`) et réserve ce que le systèm
 Défaut trouvé par le nouveau test et corrigé : téléphone en paysage, « Réglages » tombait sous le bord de l'écran (400 à 464 px pour 412 px de haut). Sous 500 px de haut, le rail se resserre, et il défile s'il manque encore de la place.
 
 Test : `tests/zones-sures.spec.mjs`, encoches simulées par Chromium, vu échouer sur l'ancien code. Le vrai rendu reste à regarder sur le S26.
+
+### Boutons radio au clavier — 21/12/2026
+
+Thème et vue de l'historique : les flèches passent d'un choix à l'autre et l'appliquent, Tab n'entre que sur le choix coché (motif « radio group » de l'ARIA). Avant, un lecteur d'écran annonçait des boutons radio qui n'en avaient pas les touches.
+
+Test : `a11y.spec.mjs`, « les boutons radio répondent aux flèches… », vu échouer sur l'ancien code.
