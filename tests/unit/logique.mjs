@@ -3,7 +3,7 @@
 // fichier et exécutés dans un contexte vide. Lancer : node --test tests/unit/logique.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const src = readFileSync(new URL("../../site/app.js", import.meta.url), "utf-8");
@@ -231,4 +231,13 @@ test("aucune date affichée sans le fuseau de Paris, aucun jour lu dans le fusea
   assert.deepEqual(src.match(/\.get(?:FullYear|Month|Date|Day|Hours|Minutes)\(\)/g) ?? [], []);
   const formats = src.split("\n").filter((l) => /Intl\.DateTimeFormat\(|toLocale(?:Date|Time)String\(|new Date\([^)]*\)\.toLocaleString\(/.test(l) && !l.includes("Europe/Paris"));
   assert.deepEqual(formats, []);
+});
+
+test("la version est remplie à la publication : Jekyll allumé, en-tête vide, extensions coupées", () => {
+  // Un .nojekyll remis ou un en-tête perdu, et la page dirait « version inconnue » pour toujours sans que rien d'autre ne casse.
+  const racine = new URL("../../", import.meta.url);
+  assert.equal(existsSync(new URL(".nojekyll", racine)), false);
+  assert.match(readFileSync(new URL("site/version.json", racine), "utf-8"), /^---\n---\n.*site\.github\.build_revision.*site\.time/);
+  const conf = readFileSync(new URL("_config.yml", racine), "utf-8");
+  for (const ext of ["optional_front_matter", "readme_index", "relative_links"]) assert.match(conf, new RegExp(`^${ext}:\\n  enabled: false$`, "m"));
 });

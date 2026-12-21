@@ -251,3 +251,9 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 Audit du 21/12/2026 : « aujourd'hui » (date d'achat, noms des exports, âge des prix) suivait le fuseau de l'appareil, l'heure du dernier relevé aussi, et la branche d'envoi portait l'heure UTC. Tout passe par `todayISO`, `horodatageParis` et `joursDepuis` (heure de Paris, jours de calendrier) dans `site/app.js`. L'âge du relevé compte désormais des jours de calendrier : un relevé d'hier soir est « hier » dès le matin.
 
 Tests : 3 de plus dans `tests/unit/logique.mjs` (changements d'heure du 28/03 et du 31/10/2027, aucune date formatée sans le fuseau), vus échouer sur l'ancien code ; joués aussi en New York et Tokyo.
+
+### Version publiée sans interroger GitHub — 21/12/2026
+
+La page allait chercher la version dans l'API de GitHub, au clic sur « Voir la version » ; la règle commune « Interface » dit « aucune requête réseau ». GitHub Pages remplit maintenant `site/version.json` à la publication (commit et date), la page le lit chez elle et l'affiche d'office : le bouton disparaît. Pour cela `.nojekyll` est retiré et `_config.yml` coupe les trois extensions de GitHub qui transformeraient les `.md` en pages.
+
+Vérifié par une construction Jekyll locale : `version.json` rempli, tous les autres fichiers publiés identiques ; seuls `.claude`, `.github`, `.gitignore` et `_config.yml` ne sont plus en ligne. Les extensions coupées n'étaient pas installées localement : leur coupure suit la documentation, à confirmer sur le site publié. En local, sans Jekyll, la page dit « version inconnue ».

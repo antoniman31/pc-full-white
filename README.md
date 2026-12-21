@@ -156,6 +156,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 1. **Settings → Pages**, source **Deploy from a branch**.
 2. Branche `main`, dossier `/ (root)` : `index.html` à la racine redirige vers `site/`.
 3. Sauvegarder ; l'adresse apparaît après 1 à 2 minutes.
+4. Ne pas remettre de `.nojekyll` : c'est Jekyll qui remplit `site/version.json` (commit et date affichés dans Réglages › À propos).
 
 ## Crédits
 
