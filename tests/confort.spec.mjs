@@ -162,9 +162,7 @@ test("le message d'annulation reste affiché jusqu'à sa fermeture", async ({ pa
 
 test("texte agrandi à 200 % : pas de défilement horizontal sur la page", async ({ page }) => {
   await page.addInitScript(() => {
-    const s = document.createElement("style");
-    s.textContent = "html { font-size: 200% !important; }";
-    document.addEventListener("DOMContentLoaded", () => document.head.appendChild(s));
+    document.addEventListener("DOMContentLoaded", () => document.documentElement.style.setProperty("font-size", "200%", "important"));   // la CSP refuse une balise <style>
   });
   for (const onglet of ["budget", "pc", "achats"]) {
     await ouvrir(page, onglet);

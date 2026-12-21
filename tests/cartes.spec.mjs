@@ -89,6 +89,6 @@ test("deux colonnes sur grand écran, une seule sur téléphone", async ({ page 
 test("aucun débordement horizontal à 360 px, texte agrandi à 200 %", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await ouvrir(page);
-  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await page.evaluate(() => document.documentElement.style.setProperty("font-size", "200%", "important"));   // la CSP refuse une balise <style>
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

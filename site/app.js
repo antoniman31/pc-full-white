@@ -909,7 +909,7 @@ function renderReleveRun() {
       <button type="button" class="${mode === "releve" ? "buy-save" : "local-btn"}" data-releve="${mode}"${lance ? " disabled" : ""}>${ICO(m.icon)} ${m.label}</button>`).join("")}
     </div>
     ${conf ? `<div class="releve-confirm" role="group" aria-label="Confirmer le lancement">
-      <p class="section-note" style="margin:0 0 8px;">${esc(conf.label)} : ${esc(conf.effet)}.${r.confirm === "releve" ? ` Il utilise des recherches SerpApi (forfait de 250 par mois${searches ? ` ; ${searches.used} utilisées au dernier relevé` : ""}).` : ""}</p>
+      <p class="section-note mt-0 mb-8">${esc(conf.label)} : ${esc(conf.effet)}.${r.confirm === "releve" ? ` Il utilise des recherches SerpApi (forfait de 250 par mois${searches ? ` ; ${searches.used} utilisées au dernier relevé` : ""}).` : ""}</p>
       <div class="local-actions">
         <button type="button" class="buy-save" id="releve-go">Lancer</button>
         <button type="button" class="local-btn" id="releve-no">Annuler</button>
@@ -1017,12 +1017,12 @@ function syncHTML() {
     <div class="sync-block">
       <h2 class="section-title sub">${ICO("upload")} Envoyer vers le dépôt</h2>
       ${sy.token ? `
-        <p class="section-note" style="margin:0 0 8px;">Token enregistré dans ce navigateur.</p>
+        <p class="section-note mt-0 mb-8">Token enregistré dans ce navigateur.</p>
         <div class="local-actions">
           <button type="button" class="buy-save" id="gh-send"${overlayCount() ? "" : " disabled"}>${sent && sy.prState === "open" ? "Mettre à jour la PR" : "Envoyer"}</button>
           <button type="button" class="local-btn" id="gh-forget">Oublier le token</button>
         </div>` : `
-        <p class="section-note" style="margin:0 0 8px;">Token GitHub limité à ce dépôt (Contents, Pull requests, Actions), 90 jours max. Gardé dans ce navigateur seulement.</p>
+        <p class="section-note mt-0 mb-8">Token GitHub limité à ce dépôt (Contents, Pull requests, Actions), 90 jours max. Gardé dans ce navigateur seulement.</p>
         <form class="buy-field" id="gh-form">
           <label for="gh-token">Token GitHub</label>
           <input id="gh-token" type="password" autocomplete="off" spellcheck="false" required>
@@ -1103,10 +1103,10 @@ function renderLocalPanel() {
   const deleted = Object.entries(state.overlay.items).filter(([, o]) => o.deleted)
     .map(([id]) => ({ id, name: findBaseItem(id)?.name || id }));
   el.innerHTML = `
-    <div class="card card-pad" style="margin-bottom:24px;">${syncHTML()}</div>
+    <div class="card card-pad mb-24">${syncHTML()}</div>
     <div class="card card-pad local-card">
       <h2 class="section-title sub">${ICO("editnote")} Mes changements sur cet appareil</h2>
-      <p class="section-note" style="margin:6px 0 12px;">${n
+      <p class="section-note mt-6 mb-12">${n
         ? `${n} changement${n > 1 ? "s" : ""} ici : ils s'affichent avec le budget recalculé, mais ne sont enregistrés que dans ce navigateur. Exporte-les de temps en temps.`
         : "Coche, modifie, ajoute ou supprime un article : le budget se recalcule. Tout reste dans ce navigateur."}</p>
       ${deleted.length ? `<ul class="plain-list local-deleted" aria-label="Articles supprimés ici">${deleted.map(x => `
@@ -1371,7 +1371,7 @@ function renderHero() {
   ];
   const scale = Math.max(limit, b.remaining_to_buy, 1) * 1.06;
   const bar = document.getElementById("seg-bar");
-  bar.innerHTML = segs.filter(x => x.amount > 0).map(x => `<span class="seg ${x.cls}" style="width:${((x.amount / scale) * 100).toFixed(2)}%"></span>`).join("");
+  poser(bar, segs.filter(x => x.amount > 0).map(x => `<span class="seg ${x.cls}" data-largeur="${((x.amount / scale) * 100).toFixed(2)}"></span>`).join(""));
   bar.setAttribute("aria-label", `Reste à acheter ${fmtEUR(b.remaining_to_buy)} sur une limite de ${fmtEUR(limit)} : ${segs.map(x => `${x.name} ${fmtEUR(x.amount)}`).join(", ")}`);
   const lim = document.getElementById("seg-limit");
   lim.style.left = `${((limit / scale) * 100).toFixed(2)}%`;
@@ -1395,7 +1395,7 @@ function renderHero() {
       <div class="risk-item has-ico">
         ${rowIcon("rule")}
         <div class="risk-body">
-          <div class="risk-title" style="margin-bottom:4px;">${esc(r.rule)}</div>
+          <div class="risk-title mb-4">${esc(r.rule)}</div>
           <div class="risk-mitigation">${esc(r.detail)}</div>
         </div>
       </div>`).join("");
@@ -1448,7 +1448,7 @@ function renderPC() {
 
 
   const list = document.getElementById("pc-components-list");
-  list.innerHTML = addBlockHTML("pc_components", true) + cardGroupsHTML(d.pc_components, d.budget_summary.pc_total);
+  poser(list, addBlockHTML("pc_components", true) + cardGroupsHTML(d.pc_components, d.budget_summary.pc_total));
 
   // Airflow (avec PWM/ARGB)
   const airflow = document.getElementById("airflow-table-body");
@@ -1479,11 +1479,11 @@ function renderPC() {
   const stock = document.getElementById("stockage-table-body");
   stock.innerHTML = d.stockage.map(s => `
     <tr>
-      <td style="font-family:var(--font-body);font-weight:600;">${esc(s.disque)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.type)}</td>
+      <td>${esc(s.disque)}</td>
+      <td class="td-texte">${esc(s.type)}</td>
       <td>${esc(s.capacite)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.usage)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.smart)}</td>
+      <td class="td-texte">${esc(s.usage)}</td>
+      <td class="td-texte">${esc(s.smart)}</td>
     </tr>`).join("");
 
   // RGB
@@ -1499,7 +1499,7 @@ function renderPC() {
 
   const rgbNotes = document.getElementById("rgb-notes");
   if (rgbNotes && d.rgb_notes) {
-    rgbNotes.innerHTML = d.rgb_notes.map(n => `<p class="section-note" style="margin:4px 0;">${esc(n)}</p>`).join("");
+    rgbNotes.innerHTML = d.rgb_notes.map(n => `<p class="section-note mt-4 mb-4">${esc(n)}</p>`).join("");
   }
 
   // Fonctionnalités SignalRGB
@@ -1507,6 +1507,13 @@ function renderPC() {
   if (featuresList && d.signalrgb_features) {
     featuresList.innerHTML = d.signalrgb_features.map(f => `<li>${esc(f)}</li>`).join("");
   }
+}
+
+// Écrit un rendu, puis pose les largeurs calculées. La politique de sécurité refuse tout style="…" écrit dans le HTML, pas une
+// propriété posée par le script : une largeur se note data-largeur="42" (en %) et passe par ici.
+function poser(el, html) {
+  el.innerHTML = html;
+  for (const e of el.querySelectorAll("[data-largeur]")) e.style.width = `${Number(e.dataset.largeur)}%`;
 }
 
 // Liens d'achat relevés par le scraper (offers), du moins cher au plus cher. Ouvrent le
@@ -1519,7 +1526,7 @@ function offersHTML(item) {
   const lien = (o, i) => {
     const prix = typeof o.price === "number" ? o.price : null;
     const best = i === 0 && prix !== null, ecart = prix !== null && meilleur !== null && !best ? prix - meilleur : 0;
-    const barre = prix !== null && meilleur !== null && !best ? `<span class="offer-bar" aria-hidden="true"><i style="width:${Math.max(40, Math.round(meilleur / prix * 100))}%"></i></span>` : "";
+    const barre = prix !== null && meilleur !== null && !best ? `<span class="offer-bar" aria-hidden="true"><i data-largeur="${Math.max(40, Math.round(meilleur / prix * 100))}"></i></span>` : "";
     return `
     <a class="offer-link${best ? " offer-best" : ""}" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
       <span class="offer-shop">${best ? '<span class="offer-tag">Meilleur prix</span>' : ""}${esc(o.retailer)}${barre}</span>
@@ -1744,7 +1751,7 @@ function cardGroupsHTML(items, leftTotal) {
   const group = (title, list, total) => list.length ? `
     <div class="group-head"><h3 class="group-title">${ICO(/^À acheter/.test(title) ? "cart" : "inventory")} ${title} (${list.length})</h3><span class="group-total">${fmtEURsmart(total)}</span></div>
     <div class="card item-cards">${list.map(cardHTML).join("")}</div>` : "";
-  const masques = state.onlyToBuy && done.length ? `<p class="section-note" style="margin:10px 0 0;">${done.length} article${done.length > 1 ? "s" : ""} acheté${done.length > 1 ? "s" : ""} masqué${done.length > 1 ? "s" : ""} (filtre « À acheter seulement »).</p>` : "";
+  const masques = state.onlyToBuy && done.length ? `<p class="section-note mt-10 mb-0">${done.length} article${done.length > 1 ? "s" : ""} acheté${done.length > 1 ? "s" : ""} masqué${done.length > 1 ? "s" : ""} (filtre « À acheter seulement »).</p>` : "";
   return group("À acheter", todo, leftTotal ?? sumLeft(items)) + (state.onlyToBuy ? masques : group("Acheté ou en main", done, sumBought(items)));
 }
 
@@ -1754,8 +1761,8 @@ function cardGroupsHTML(items, leftTotal) {
 function renderScreensAndPeriph() {
   const d = state.data;
   setText("screens-note", d.screens_note);
-  document.getElementById("screens-list").innerHTML = addBlockHTML("screens", true) + cardGroupsHTML(d.screens);
-  document.getElementById("periph-list").innerHTML = addBlockHTML("peripherals") + cardGroupsHTML(d.peripherals);
+  poser(document.getElementById("screens-list"), addBlockHTML("screens", true) + cardGroupsHTML(d.screens));
+  poser(document.getElementById("periph-list"), addBlockHTML("peripherals") + cardGroupsHTML(d.peripherals));
 }
 
 // ---------------------------------------------------------------
@@ -1763,8 +1770,8 @@ function renderScreensAndPeriph() {
 // ---------------------------------------------------------------
 function renderMobilier() {
   const d = state.data;
-  document.getElementById("mobilier-list").innerHTML = addBlockHTML("mobilier", true) + cardGroupsHTML(d.mobilier);
-  document.getElementById("outils-bureau-list").innerHTML = addBlockHTML("outils_bureau") + cardGroupsHTML(d.outils_bureau);
+  poser(document.getElementById("mobilier-list"), addBlockHTML("mobilier", true) + cardGroupsHTML(d.mobilier));
+  poser(document.getElementById("outils-bureau-list"), addBlockHTML("outils_bureau") + cardGroupsHTML(d.outils_bureau));
 }
 
 // ---------------------------------------------------------------
@@ -2030,9 +2037,9 @@ function renderHistory() {
   const recapTotal = recap.reduce((s, r) => s + r.price, 0);
   document.getElementById("recap-title").textContent = `Reste à acheter (${fmtEUR(recapTotal)})`;
   const rows = [...recap].sort((x, y) => y.price - x.price), maxRow = rows[0]?.price || 1;
-  document.getElementById("recap-body").innerHTML = rows.map(r =>
-    `<div class="recap-row" role="listitem"><span class="recap-label">${rowIcon(recapIcon(r), "sm")}<span>${esc(r.label)}</span></span><span class="recap-amt">${fmtEURsmart(r.price)}</span><span class="recap-meter" aria-hidden="true"><span class="recap-fill${/2027/.test(r.when) ? " y2027" : ""}" style="width:${Math.max((r.price / maxRow) * 100, 2).toFixed(1)}%"></span></span><span class="recap-when">${esc(r.when)}</span></div>`).join("")
-    + `<div class="recap-total" role="listitem"><span>Total</span><span>${fmtEUR(recapTotal)}</span></div>`;
+  poser(document.getElementById("recap-body"), rows.map(r =>
+    `<div class="recap-row" role="listitem"><span class="recap-label">${rowIcon(recapIcon(r), "sm")}<span>${esc(r.label)}</span></span><span class="recap-amt">${fmtEURsmart(r.price)}</span><span class="recap-meter" aria-hidden="true"><span class="recap-fill${/2027/.test(r.when) ? " y2027" : ""}" data-largeur="${Math.max((r.price / maxRow) * 100, 2).toFixed(1)}"></span></span><span class="recap-when">${esc(r.when)}</span></div>`).join("")
+    + `<div class="recap-total" role="listitem"><span>Total</span><span>${fmtEUR(recapTotal)}</span></div>`);
 
   document.getElementById("bought-title").textContent = `Déjà acheté (${fmtEUR(b.already_bought)}) — prix figés`;
   document.getElementById("bought-list").innerHTML = allItems(d).filter(p => p.status === "bought").map(p =>
@@ -2085,7 +2092,7 @@ function renderHistory() {
     const sens = lastP.budget_total > first.budget_total ? "en hausse" : (lastP.budget_total < first.budget_total ? "en baisse" : "stable");
     const alt = `Évolution du budget total, ${sens} : de ${fmtEUR(first.budget_total)} (${first.label}) à ${fmtEUR(lastP.budget_total)} (${lastP.label}). Limite de la prime : ${fmtEUR(limit)}.`;
     svgWrap.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;" role="group" aria-label="${esc(alt)}">
+      <svg viewBox="0 0 ${w} ${h}" class="courbe" role="group" aria-label="${esc(alt)}">
         <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--am31-blue)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--am31-blue)" stop-opacity="0"/></linearGradient></defs>
         ${grid}
         <line x1="${L}" x2="${w - R}" y1="${Y(limit).toFixed(1)}" y2="${Y(limit).toFixed(1)}" stroke="var(--risk-red)" stroke-width="1.6" stroke-dasharray="5 4"/>

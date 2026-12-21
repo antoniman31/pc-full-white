@@ -287,9 +287,7 @@ for (const largeur of [360, 412]) {
       await page.setViewportSize({ width: largeur, height: 900 });
       await page.addInitScript((e) => {
         document.addEventListener("DOMContentLoaded", () => {
-          const s = document.createElement("style");
-          s.textContent = `html { font-size: ${e}% !important; }`;
-          document.head.appendChild(s);
+          document.documentElement.style.setProperty("font-size", `${e}%`, "important");   // la CSP refuse une balise <style>
         });
       }, echelle);
       const fautifs = [];
@@ -324,9 +322,7 @@ test("barre de destinations : tient en largeur même avec le texte à 200 %, san
   await page.setViewportSize({ width: 360, height: 780 });
   await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
-      const s = document.createElement("style");
-      s.textContent = "html { font-size: 200% !important; }";
-      document.head.appendChild(s);
+      document.documentElement.style.setProperty("font-size", "200%", "important");   // la CSP refuse une balise <style>
     });
   });
   await ouvrir(page, "budget");
