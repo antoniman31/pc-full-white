@@ -35,6 +35,7 @@ Dernière mise à jour de cette section : 21/10/2026.
   AntoniMan31/Claude Code » et la version publiée (commit et jour), lue dans `site/version.json` que GitHub Pages remplit
   (21/12/2026, plus de requête vers GitHub). À vérifier sur le site publié : la ligne n'affiche pas « version inconnue ».
 - [x] **Couleurs en jetons** (24/11/2026) : plus aucune couleur en dur dans `style.css`, gardé par `tests/unit/couleurs.mjs`.
+- [x] **Espacements en jetons** (21/12/2026) : `--esp-N` jusqu'à 32 px, gardé par `tests/unit/couleurs.mjs`.
 - [x] **Swipe entre onglets** : `onglets.spec.mjs` échoue en local sur le Chromium du conteneur cloud, mais passe en CI (vérifié sur #90, 24/11/2026) : rien à corriger dans le site.
 - [x] **Messages d'erreur GitHub** (24/11/2026) : forme « constat : action ». À vérifier : coller un token périmé dans Réglages.
 - [x] **Garde-fou du scraper** : `update-prices.yml` lance `check_prices.py` avant d'ouvrir
