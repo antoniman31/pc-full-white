@@ -1,0 +1,8 @@
+# GitHub Pages publie ce dépôt par Jekyll, pour une seule raison : remplir site/version.json (commit et date de publication).
+# Les trois extensions que GitHub allume d'office sont coupées : elles transformeraient les .md en pages. Tout le reste est copié tel quel.
+optional_front_matter:
+  enabled: false
+readme_index:
+  enabled: false
+relative_links:
+  enabled: false

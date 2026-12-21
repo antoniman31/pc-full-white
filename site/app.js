@@ -776,23 +776,21 @@ const b64 = (text) => {
   return btoa(bin);
 };
 
-// Le site est publié depuis main sans étape de build : rien n'écrit le commit dans la page au déploiement. La version
-// est donc le dernier commit qui touche site/, demandé à l'API publique sans token (le dépôt est public). Comme le reste
-// du site, aucune requête vers GitHub ne part avant un clic (choix d'Antoni) : elle part au bouton « Voir la version ».
-// La réponse est une entrée non fiable : on ne garde qu'un identifiant hexadécimal et une date.
+// GitHub Pages publie le dépôt par Jekyll, qui remplit site/version.json à chaque publication : commit publié et date du build (voir
+// _config.yml). Rien n'est demandé à GitHub, donc plus de bouton « Voir la version ». Servi sans Jekyll (en local), le fichier n'est pas
+// rempli : « version inconnue ». C'est une entrée non fiable : on ne garde qu'un identifiant hexadécimal et une date.
 async function chargerVersion() {
   const el = document.getElementById("mention-version");
   if (!el) return;
   try {
-    const liste = await gh("/commits?path=site&per_page=1", "GET", undefined, "");
-    const c = Array.isArray(liste) ? liste[0] : null;
-    const sha = c && typeof c.sha === "string" && /^[0-9a-f]{7,40}$/.test(c.sha) ? c.sha.slice(0, 7) : "";
-    const date = c?.commit?.committer && typeof c.commit.committer.date === "string" ? c.commit.committer.date : "";
-    el.textContent = versionTexte(sha, date);
+    const res = await fetch("version.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const v = await res.json();
+    const sha = v && typeof v.commit === "string" && /^[0-9a-f]{7,40}$/.test(v.commit) ? v.commit.slice(0, 7) : "";
+    el.textContent = versionTexte(sha, v && typeof v.date === "string" ? v.date : "");
   } catch {
     el.textContent = versionTexte("", "");
   }
-  el.hidden = false;
 }
 
 async function gh(path, method = "GET", body, token = state.sync.token) {
@@ -2320,8 +2318,7 @@ function wireTabs() {
 function wirePrint() {
   const btn = document.getElementById("print-btn");
   if (btn) btn.addEventListener("click", () => window.print());
-  const version = document.getElementById("version-btn");
-  if (version) version.addEventListener("click", chargerVersion);
+  chargerVersion();
   const logo = document.getElementById("logo-am31");
   if (logo) {
     let dernier = 0;

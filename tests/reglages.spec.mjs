@@ -24,35 +24,27 @@ test("Réglages est le dernier onglet et regroupe les réglages", async ({ page 
   await expect(panneau.locator("#print-btn")).toBeVisible();
 });
 
-// Règle commune « Interface » (25/11/2026) : Réglages se termine par la mention et la version publiée. Le site est publié
-// depuis main sans build : la version est le dernier commit de site/, lue sur l'API publique de GitHub, sans token, et
-// seulement au bouton « Voir la version » (aucune requête vers GitHub avant un clic, choix d'Antoni).
-test("À propos : mention affichée, version lue sur GitHub au clic seulement, sans token", async ({ page }) => {
-  const demandes = [];
-  await page.route("https://api.github.com/**", (route) => {
-    demandes.push({ url: route.request().url(), auth: route.request().headers().authorization });
-    return route.fulfill({ status: 200, json: [{ sha: "a1b2c3d4e5f6", commit: { committer: { date: "2026-12-31T23:30:00Z" } } }] });
-  });
-  await page.addInitScript(() => localStorage.setItem("pcfw-token-v1", "jeton-de-test"));
+// Règle commune « Interface » : Réglages se termine par la mention et la version publiée. Jekyll remplit site/version.json à la
+// publication ; la page ne demande donc rien à GitHub (audit du 21/12/2026).
+test("À propos : mention et version lues dans version.json, à l'heure de Paris, sans requête vers GitHub", async ({ page }) => {
+  const versGitHub = [];
+  await page.route("https://api.github.com/**", (route) => { versGitHub.push(route.request().url()); return route.fulfill({ status: 200, json: [] }); });
+  await page.route("**/version.json", (route) => route.fulfill({ status: 200, json: { commit: "a1b2c3d4e5f6", date: "2026-12-31T23:30:00+00:00" } }));
   await ouvrir(page);
   await ouvrirOnglet(page, "reglages");
   await expect(page.locator(".signature__texte")).toHaveText("Fait par AntoniMan31/Claude Code");
-  await expect(page.locator("#mention-version")).toBeHidden();
-  expect(demandes.filter((d) => d.url.includes("/commits?"))).toHaveLength(0);
-  await page.locator("#version-btn").click();
   await expect(page.locator("#mention-version")).toHaveText("version a1b2c3d · 01/01/2027");
-  const lues = demandes.filter((d) => d.url.includes("/commits?"));
-  expect(lues).toHaveLength(1);
-  expect(lues[0].url).toContain("path=site");
-  expect(lues[0].auth).toBeUndefined();
+  expect(versGitHub).toEqual([]);
 });
 
-test("À propos : « version inconnue » si GitHub ne répond pas", async ({ page }) => {
-  await page.route("https://api.github.com/**", (route) => route.fulfill({ status: 503, json: {} }));
-  await ouvrir(page);
-  await ouvrirOnglet(page, "reglages");
-  await page.locator("#version-btn").click();
-  await expect(page.locator("#mention-version")).toHaveText("version inconnue");
+test("À propos : « version inconnue » si le fichier manque ou n'est pas rempli", async ({ page }) => {
+  for (const reponse of [{ status: 404, body: "" }, { status: 200, body: '---\n---\n{"commit":"{{ site.github.build_revision }}"}' }]) {
+    await page.unroute("**/version.json");
+    await page.route("**/version.json", (route) => route.fulfill(reponse));
+    await ouvrir(page);
+    await ouvrirOnglet(page, "reglages");
+    await expect(page.locator("#mention-version")).toHaveText("version inconnue");
+  }
 });
 
 // Le logo AM.31 : un vrai bouton de 48 px ; un double clic alterne la couleur du site et le bleu d'origine, un seul appui ne change rien,
