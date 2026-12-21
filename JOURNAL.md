@@ -287,3 +287,7 @@ Marges, espacements intérieurs et écarts de `style.css` passent par 21 jetons 
 Rendu : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs (190 474 éléments), quatre passes. Deux sans écart ; deux avec un écart de quelques pixels, chacun à un seul endroit et absent des autres passes (courbe de l'historique, volets du budget en cours d'ouverture) : mesure prise trop tôt, pas un effet des jetons.
 
 Test : `tests/unit/couleurs.mjs` refuse un espacement en dur et un jeton absent ou mal nommé ; vu échouer sur l'ancien code.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.

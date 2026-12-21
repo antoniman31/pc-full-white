@@ -6,6 +6,17 @@ Liste de travail courte, pas un journal. Dernière mise à jour : 10/12/2026.
 Le projet est un suivi de budget et de montage pour un achat en mai-juin 2027 :
 ne pas sur-construire.
 
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **Relire le relevé de prix du 16/12/2026** (PR #118), puis dire « go » ou « ferme ».
+- [ ] **S26, barre du bas et « Réglages »** : en portrait et en paysage, dans Chrome et depuis l'icône installée.
+- [ ] **S26, budget** : les barres sont remplies ; dans Matériel › PC, glisser vers la droite ne change pas d'onglet.
+- [ ] **S26 ou PC, Réglages › À propos** : pas de « version inconnue ».
+- [ ] **PC, clavier** : Réglages › Thème et Historique, avec Tab puis les flèches.
+- [ ] **Avant l'achat (mai-juin 2027)** : longueur du GPU dans le C8, carte mère, RAM et prix à reconfirmer (section suivante).
+
 ## Points ouverts sur la config
 
 - [ ] Carte mère ASUS ROG B850-A GAMING WIFI7 NEO : ~280 € vu sur Amazon (Azerty NL, vendeur tiers, 6 restants) le 21/10. À reconfirmer avant l'achat.
