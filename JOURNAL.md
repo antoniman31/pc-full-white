@@ -245,3 +245,9 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 - Casque, souris, RAM : pas de fiche. SteelSeries n'a pas de tableau sur ses pages, Corsair répond 403, Currys et Newegg bloquent les robots, TechPowerUp demande un test anti-robot (non contourné). Les chiffres des extraits de recherche se contredisent (garantie 1 ou 2 ans, batterie 80 ou 200 h selon la génération) : rien n'est écrit tant qu'Antoni n'a pas collé la fiche.
 - Tests : `test_check_prices_fiche_saisie_a_la_main_avec_ou_sans_adresse` (Python, vu échouer avant) et « une fiche saisie à la main le dit » (navigateur, vu échouer avant).
 
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026 : « aujourd'hui » (date d'achat, noms des exports, âge des prix) suivait le fuseau de l'appareil, l'heure du dernier relevé aussi, et la branche d'envoi portait l'heure UTC. Tout passe par `todayISO`, `horodatageParis` et `joursDepuis` (heure de Paris, jours de calendrier) dans `site/app.js`. L'âge du relevé compte désormais des jours de calendrier : un relevé d'hier soir est « hier » dès le matin.
+
+Tests : 3 de plus dans `tests/unit/logique.mjs` (changements d'heure du 28/03 et du 31/10/2027, aucune date formatée sans le fuseau), vus échouer sur l'ancien code ; joués aussi en New York et Tokyo.
