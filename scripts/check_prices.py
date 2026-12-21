@@ -23,8 +23,38 @@ TOL = 0.011  # centime près
 SECTIONS = ["pc_components", "screens", "peripherals", "mobilier", "outils_bureau"]
 # Lignes à 0 € volontaires (matériel déjà possédé, pièces fournies).
 ZERO_OK = {"hdd", "cornieres"}
+# États de vérification écrits par le relevé sur chaque article suivi (voir scraper/update_prices.py, VERIF_ETAT).
+VERIF_ETATS = {"verifie", "a_confirmer", "sans_reponse", "sans_source"}
 
 erreurs: list[str] = []
+
+
+def fiche_valide(f) -> bool:
+    """Forme de la fiche technique lue par le relevé (scraper/specs.py). Elle vient du web : le site l'affiche telle quelle
+    (échappée), mais une donnée mal formée doit faire échouer le contrôle plutôt que casser une carte."""
+    try:
+        if not isinstance(f, dict) or not f.get("source"):
+            return False
+        # une fiche saisie à la main n'a pas toujours de page à citer ; si elle en donne une, elle est en https
+        if f.get("manuelle") is True:
+            if "url" in f and not str(f["url"]).startswith("https://"):
+                return False
+        elif not str(f.get("url", "")).startswith("https://"):
+            return False
+        date.fromisoformat(f.get("date", ""))
+        groupes = f.get("groupes")
+        if not isinstance(groupes, list) or not groupes:
+            return False
+        for g in groupes:
+            if not isinstance(g, dict) or not isinstance(g.get("titre"), str) or not g["titre"] or not g.get("lignes"):
+                return False
+            for ligne in g["lignes"]:
+                if (not isinstance(ligne, list) or len(ligne) != 2 or not all(isinstance(x, str) and x for x in ligne)
+                        or len(ligne[1]) > 400):
+                    return False
+        return True
+    except (ValueError, TypeError, AttributeError):
+        return False
 
 
 def err(msg: str) -> None:
@@ -76,6 +106,19 @@ def main() -> int:
                 t = it["target_price"]
                 if not isinstance(t, (int, float)) or isinstance(t, bool) or t <= 0:
                     err(f"{sec}/{ident} : target_price doit être un nombre positif ({t!r})")
+            if "verif" in it:
+                v = it["verif"]
+                try:
+                    date.fromisoformat(v.get("date", "")) if isinstance(v, dict) else None
+                    date_ok = isinstance(v, dict)
+                except (ValueError, TypeError):
+                    date_ok = False
+                if not date_ok or v.get("etat") not in VERIF_ETATS or ("raison" in v and not isinstance(v["raison"], str)):
+                    err(f"{sec}/{ident} : verif invalide ({v!r})")
+            if "usage" in it and (not isinstance(it["usage"], str) or not it["usage"].strip() or len(it["usage"]) > 300):
+                err(f"{sec}/{ident} : usage doit être un texte de 300 caractères au plus ({it['usage']!r})")
+            if "fiche" in it and not fiche_valide(it["fiche"]):
+                err(f"{sec}/{ident} : fiche technique invalide (source, adresse https, date ISO, groupes de lignes [libellé, valeur] attendus)")
             for o in it.get("offers", []):
                 prix = o.get("price") if isinstance(o, dict) else None
                 sans_prix = isinstance(o, dict) and "price" in o and prix is None   # lien d'achat seul

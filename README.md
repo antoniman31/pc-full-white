@@ -34,7 +34,7 @@ navigateur ──► « Envoyer » ──► PR site-changes/… ─────
 
 **Thèmes.** Réglages ou icône en haut de page. En Auto, le thème suit le système. L'impression repasse toujours en clair.
 
-**Fraîcheur d'un prix.** Une alerte ambre « à vérifier » apparaît si le prix a plus de 7 jours ou repose sur une seule boutique (IKEA, seul vendeur de ses produits, est exclu de cette règle).
+**Vérification d'un prix.** Sous chaque prix, le site dit ce que le dernier relevé a pu faire : « vérifié le 08/12 », ou une alerte ambre « non confirmé » / « sans réponse » (la raison est dans la carte dépliée), ou « estimation, non suivie » pour un article sans source. Tant qu'un article n'a pas d'état (avant le premier relevé qui l'écrit), la mention se déduit des offres : alerte si le prix a plus de 7 jours ou repose sur une seule boutique (IKEA, seul vendeur de ses produits, est exclu de cette règle).
 
 **Envoyer ses changements.** Achats, prix saisis, produits modifiés, articles ajoutés ou supprimés :
 1. Dans Réglages, colle un **token GitHub fine-grained** limité à ce dépôt : *Contents*, *Pull requests* et *Actions* en écriture, 90 jours maximum. Il reste dans ce navigateur ; « Oublier le token » l'efface.
@@ -61,7 +61,9 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Respect des sites.** Données structurées uniquement (JSON-LD, microdata, Open Graph, via [extruct](https://github.com/scrapinghub/extruct)), jamais « le premier montant de la page ». Identifiant `pc-full-white-price-check`, `robots.txt` respecté, une requête toutes les 3 s par site. Un site qui bloque est signalé, pas contourné.
 
-**Liens d'achat.** Chaque article garde dans `prices.json` (`offers`) les fiches qui ont servi : revendeur, adresse, prix, date. Une fiche momentanément injoignable garde son lien 60 jours.
+**Liens d'achat.** Chaque article garde dans `prices.json` (`offers`) les fiches qui ont servi : revendeur, adresse, prix, date. Une fiche momentanément injoignable garde son lien 60 jours. Materiel.net, illisible depuis GitHub, reste en lien d'achat seulement (`link_only`).
+
+**État de vérification.** À chaque relevé (hors essai et sélection partielle), chaque article suivi reçoit `verif` dans `prices.json` : `{date, etat, raison}`, avec `etat` = `verifie` (prix confirmé par assez de sites), `a_confirmer` (1 source sur 2 requises, variation trop forte…), `sans_reponse` ou `sans_source`. Seul `verifie` compte comme une vérification. Le résumé du relevé commence par la liste des articles non vérifiés et leur raison. Un renommage fait depuis le site (`data/changes.json`) marque l'article « produit modifié » : ses sources ne sont plus lues tant que ce renommage reste dans `changes.json`.
 
 **Google Shopping et Amazon (SerpApi).** Pour les articles que les fiches directes ne confirment pas (Cdiscount, Darty et Fnac interdisent les robots, Materiel.net refuse GitHub, Amazon n'a pas d'API ouverte). Forfait gratuit de 250 recherches par mois ; au plus 40 par passage (25 Shopping, 15 Amazon, Amazon en dernier recours). Une offre vue il y a moins de 14 jours reste valable si le vendeur ne ressort pas aujourd'hui (« mémorisée » dans le rapport). Les produits de référence génériques (`auto: false`) ne sont jamais écrits sans ton accord. Activation : secret de dépôt `SERPAPI_KEY` (*Settings → Secrets and variables → Actions*). Sans lui, le complément est désactivé sans rien casser.
 
@@ -77,6 +79,10 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **Ajouter une source.** Dans `scraper/sources.json`, ajoute `{"retailer": "ldlc", "url": "https://…"}` à `sources` de l'article. Pour vérifier qu'une adresse est lisible, utilise d'abord `sonde`. En local : `pip install -r scraper/requirements.txt`, puis `python3 scraper/update_prices.py --dry-run` (ou `--probe URL`).
 
+**Fiches techniques.** À chaque relevé complet, le script lit aussi la fiche technique de chaque article (une requête de plus) et l'écrit sous `fiche` dans `prices.json`. Quatre sites ont un lecteur : LDLC (en français), Rue du Commerce, PC&Co et mi.com (Xiaomi, en anglais) ; un autre site reste « fiche non lue » ; le site la montre dans un pli « Fiche technique complète ». Une fiche n'est gardée que si sa désignation correspond aux motifs `match` de l'article. Pour un produit vendu par l'un de ces sites, ajoute `"fiche_url"` à son entrée de `sources.json` (pour LDLC, l'adresse est déduite de sa source si elle manque). Une fiche saisie à la main n'est jamais écrasée : celle du disque dur vient de la fiche Seagate, celle du clavier d'Epomaker (revendeur, modèle ANSI), celle des ventilos SIDE de LDLC (variante noire). Les fiches marquées `"manuelle": true` (OS, outils, velcro, clips, bras) ne viennent d'aucune page lue : elles reprennent l'intitulé du produit ou plusieurs fiches de revendeurs, et le site écrit « saisie à la main ». Leur adresse est facultative, mais toujours en https si elle existe. `python3 scraper/update_prices.py --fiches` lit seulement les fiches, sans toucher aux prix. Un article sans fiche s'affiche « Fiche technique non lue ».
+
+Carte ouverte : trois chiffres clés tirés de la fiche, le moins cher en bloc « Meilleur prix » puis les autres magasins comparés (barre et écart en euros), « Mon installation » (champ `usage`, jamais écrasé par le relevé) et une alerte « description à vérifier » quand un chiffre écrit à la main n'est dans aucune ligne de la fiche. Deux colonnes à partir de 840 px.
+
 ## Structure
 
 ```
@@ -90,12 +96,12 @@ pc-full-white/
 │   ├── app.js               # génère tout depuis prices.json
 │   └── fonts/               # polices auto-hébergées
 ├── scraper/                 # relevé : update_prices.py, sources.json, retailers.json,
-│   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes
+│   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes / specs
 ├── scripts/
 │   ├── check_prices.py      # recalcule les totaux, refuse un JSON incohérent
 │   ├── apply_changes.py     # applique changes.json à prices.json
 │   └── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité
-├── tests/                   # Playwright (13 fichiers) ; unit/ : logique pure, sans navigateur
+├── tests/                   # Playwright (15 fichiers) ; unit/ : logique pure, sans navigateur
 ├── docs/                    # archive : anciens PDFs (Sauvegarde, LITE, Workflow)
 ├── .github/workflows/
 │   ├── checks.yml           # données, tests du scraper, tests de logique, accessibilité
@@ -123,14 +129,14 @@ node --test tests/unit/logique.mjs                 # logique du budget, < 1 s (C
 python3 -m unittest discover -s scraper/tests      # scraper, sans réseau (CI)
 python3 scripts/stamp_assets.py                    # après toute modif de app.js, style.css ou du script du <head>
 npm ci && npx playwright install chromium          # la première fois
-npx playwright test                                # ~390 tests, environ 4 minutes
+npx playwright test                                # ~415 tests, environ 4 minutes
 ```
 
 | Tests | Nombre | Rôle |
 |---|---|---|
-| `scraper/tests` (Python) | 142 | extraction, concordance, recalcul des totaux, changements, Shopping |
-| `tests/unit` (Node) | 9 | nettoyage des changements locaux, calcul du budget |
-| `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~390 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
+| `scraper/tests` (Python) | 176 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
+| `tests/unit` (Node) | 21 | nettoyage des changements locaux, calcul du budget |
+| `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 
 **Conventions.**
 - `stamp_assets.py` écrit `?v=<empreinte>` sur `style.css` et `app.js`, et l'empreinte du script du `<head>` dans la politique de sécurité. La CI échoue si tu l'oublies.
@@ -141,7 +147,7 @@ npx playwright test                                # ~390 tests, environ 4 minut
 ## Sécurité
 
 - **Token** : stocké dans le navigateur seulement, limité à ce dépôt, 90 jours maximum. Droits nécessaires : *Contents*, *Pull requests*, *Actions* (écriture).
-- **Politique de sécurité du contenu** (balise `<meta>`) : scripts du site uniquement, connexions limitées au site et à `api.github.com`. Aucune requête vers un tiers : polices auto-hébergées. `frame-ancestors` n'est pas prise en charge dans une balise meta, donc l'affichage dans une iframe n'est pas bloqué.
+- **Politique de sécurité du contenu** (balise `<meta>`) : scripts et styles du site uniquement (ni `<script>` ni `style="…"` ajoutés), connexions limitées au site et à `api.github.com`. Aucune requête vers un tiers : polices auto-hébergées. `frame-ancestors` n'est pas prise en charge dans une balise meta, donc l'affichage dans une iframe n'est pas bloqué.
 - **Branche `main`** : protège-la (PR obligatoire) pour que le token ne puisse rien y pousser directement.
 - **Actions épinglées par SHA**, mises à jour par Dependabot (mensuel).
 
@@ -150,6 +156,7 @@ npx playwright test                                # ~390 tests, environ 4 minut
 1. **Settings → Pages**, source **Deploy from a branch**.
 2. Branche `main`, dossier `/ (root)` : `index.html` à la racine redirige vers `site/`.
 3. Sauvegarder ; l'adresse apparaît après 1 à 2 minutes.
+4. Ne pas remettre de `.nojekyll` : c'est Jekyll qui remplit `site/version.json` (commit et date affichés dans Réglages › À propos).
 
 ## Crédits
 

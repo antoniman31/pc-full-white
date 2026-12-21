@@ -2,20 +2,33 @@
 
 > Anciennement `TODO.md` (renommé le 16/11/2026, règle commune des dépôts). L'histoire et les décisions sont dans `JOURNAL.md`.
 
-Liste de travail courte, pas un journal. Dernière mise à jour : 16/11/2026.
+Liste de travail courte, pas un journal. Dernière mise à jour : 10/12/2026.
 Le projet est un suivi de budget et de montage pour un achat en mai-juin 2027 :
 ne pas sur-construire.
+
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **Relire le relevé de prix du 16/12/2026** (PR #118), puis dire « go » ou « ferme ».
+- [ ] **S26, barre du bas et « Réglages »** : en portrait et en paysage, dans Chrome et depuis l'icône installée.
+- [ ] **S26, budget** : les barres sont remplies ; dans Matériel › PC, glisser vers la droite ne change pas d'onglet.
+- [ ] **S26 ou PC, Réglages › À propos** : pas de « version inconnue ».
+- [ ] **PC, clavier** : Réglages › Thème et Historique, avec Tab puis les flèches.
+- [ ] **Avant l'achat (mai-juin 2027)** : longueur du GPU dans le C8, carte mère, RAM et prix à reconfirmer (section suivante).
 
 ## Points ouverts sur la config
 
 - [ ] Carte mère ASUS ROG B850-A GAMING WIFI7 NEO : ~280 € vu sur Amazon (Azerty NL, vendeur tiers, 6 restants) le 21/10. À reconfirmer avant l'achat.
-- [ ] RAM Corsair Vengeance RGB White CL30 : 669,84 € retenus ; le relevé du 15/11 l'a vue à 780,13 € chez Rue du Commerce (une seule source, non appliqué). En hausse nette (pénurie RAM/NAND) : décider s'il faut l'acheter avant mai plutôt qu'avec le reste.
+- [ ] RAM : remplacée le 10/12/2026 par la CL38 CMH32GX5M2D6000Z38W, 720 € sur Amazon.fr (seule offre vue, « à confirmer » : le relevé veut 2 sources). Antoni cherche d'autres vendeurs ; en ajouter dans `scraper/sources.json` (la fiche doit contenir la référence dans son nom). Vérifier sur la fiche que la référence est bien la version blanche (« W » = blanc d'après Corsair).
 - [ ] GPU Gigabyte Eagle OC ICE SFF : 1 319,99 € (Fnac/Darty, 21/10). Blanche confirmée (fiche PLE). Longueur en mm non trouvée : vérifier qu'elle passe dans le C8.
 - [ ] Veille GPU mensuelle : prix et dispo Eagle ICE ; alternatives ASUS TUF White standard 1 673 € (pas la version BTF, incompatible avec la CM) et Zotac Solid Core OC White (~1 099-1 367 €, en rupture). Plafond 1 479 €.
 - [ ] Enceintes Logitech Z207 : 54,98 € PCComponentes, stock non confirmé. Cordon secteur 1,75 m et jack fournis (test Clubic + avis LDLC, pas de fiche constructeur).
-- [ ] Bras ONKRON G160-W : confirmer le montage grommet Ø10 mm et l'épaisseur de plateau sur la fiche ONKRON AVANT de percer le KARLBY (charge max 6,5 kg par écran).
-- [ ] Stock KARLBY 186 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
-- [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, support otuiaim, type de licence Windows 11 Pro.
+- [ ] Bras ONKRON G160-W : choisir la fixation sur l'UTESPELARE (plateau avec partie en grillage à l'arrière) d'après la fiche ONKRON et l'épaisseur du plateau, AVANT de percer ou de pincer (charge max à confirmer : 8 kg ou 16 kg selon les vendeurs). Scie-cloche et foret ont été retirés du budget : les racheter si un trou est nécessaire.
+- [ ] Stock UTESPELARE 160 cm : vérifier chez IKEA Toulouse Sud avant déplacement.
+- [ ] Multiprise parafoudre : choisir son emplacement sous le plateau (elle était prévue au dos du caisson ALEX).
+- [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, type de licence Windows 11 Pro, velcro (7,77 € saisi, une seule source) et support otuiaim (22,14 € lu sur la fiche Amazon B0CXY4NBK6 le 10/12/2026, à relire avant l'achat : le relevé ne lit pas Amazon).
+- [ ] Prix non vérifiés (décision du 10/12/2026 : vraiment tous) : fait pour le G Pro 27Qi (fiche Pixmania), l'OS et le support MSI (recherche SerpApi). **À faire** : choisir deux produits précis (tournevis magnétique, serre-câbles blancs) à la place de « outils de montage ». **À vérifier au prochain relevé** (lance un « Essai » dans Réglages) : boîtier, ventilos SIDE, lampe, velcro, clips, OS et support MSI ne passent que par les recherches SerpApi, aucune fiche directe lisible n'ayant été trouvée.
 - [x] Relevé automatique le 1er et le 15 (dernier : 15/11, 21 prix vérifiés sur 26 articles couverts, 29 à suivre).
 
 ## Améliorations du site
@@ -30,9 +43,10 @@ Dernière mise à jour de cette section : 21/10/2026.
 - [x] **Polices auto-hébergées** (`site/fonts/`) : plus aucune requête vers un tiers.
 - [x] **Signature AM.31** (25/11/2026, règle commune « Interface ») : Réglages se termine par « À propos », le logo AM.31 (bleu de marque ;
   double clic : bleu d'origine, puis retour), « Fait par
-  AntoniMan31/Claude Code » et un bouton « Voir la version » (dernier commit de `site/` lu sur GitHub, sans token, au clic
-  seulement). À vérifier sur le S26 ou le PC : le bouton, puis la ligne avec le commit et le jour.
+  AntoniMan31/Claude Code » et la version publiée (commit et jour), lue dans `site/version.json` que GitHub Pages remplit
+  (21/12/2026, plus de requête vers GitHub). À vérifier sur le site publié : la ligne n'affiche pas « version inconnue ».
 - [x] **Couleurs en jetons** (24/11/2026) : plus aucune couleur en dur dans `style.css`, gardé par `tests/unit/couleurs.mjs`.
+- [x] **Espacements en jetons** (21/12/2026) : `--esp-N` jusqu'à 32 px, gardé par `tests/unit/couleurs.mjs`.
 - [x] **Swipe entre onglets** : `onglets.spec.mjs` échoue en local sur le Chromium du conteneur cloud, mais passe en CI (vérifié sur #90, 24/11/2026) : rien à corriger dans le site.
 - [x] **Messages d'erreur GitHub** (24/11/2026) : forme « constat : action ». À vérifier : coller un token périmé dans Réglages.
 - [x] **Garde-fou du scraper** : `update-prices.yml` lance `check_prices.py` avant d'ouvrir
@@ -63,6 +77,9 @@ Dernière mise à jour de cette section : 21/10/2026.
 ## Optionnel
 
 - [ ] `LICENSE` : à décider. Un repo public sans licence est « tous droits réservés » par défaut. Reprendre la même que les autres repos publics (ex. gta6-backend, game-library) si on veut en mettre une.
+- [ ] Fiches techniques : 20 articles sur 33 en ont une (13 lues par le relevé ou recopiées d'une fiche officielle, 7 saisies à la main ou d'un produit voisin). Manquent : RAM CL38 (Corsair répond 403), casque, souris, manette, Hagibis, rallonge jack, multiprise, tapis, station JoyGeek, support MSI, bureau, chaise et lampe. À remplir en collant la fiche (casque : les pages SteelSeries n'ont pas de tableau ; souris : confirmer d'abord la version, 2022 Edition à 18 000 DPI), ou en demandant un lecteur pour un autre site. Les ventilos SIDE montrent la fiche de la variante noire : à confirmer pour le blanc.
+- [ ] A24i : le modèle suivi est l'« A24i 2026 » (144 Hz, 6 ms, 300 nits d'après mi.com), mais les sources de prix de `sources.json` (Grosbill, Cybertek, Cdiscount, Darty, Fnac) décrivent l'ancien A24i à 100 Hz. À vérifier : le prix suivi est peut-être celui du mauvais produit.
+- [ ] Cartes : la ligne courte du modèle n'est pas générée depuis la fiche (gabarit par type de produit, utile seulement pour les articles qui ont une fiche). À reprendre si besoin.
 
 ## Décisions prises
 

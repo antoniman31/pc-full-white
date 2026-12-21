@@ -181,10 +181,13 @@ function saveChecklist() {
 // format de data/changes.json (voir scraper/changes.py) : mêmes champs, mêmes limites.
 // >>> logique pure testée par tests/unit/logique.mjs
 const round2 = (n) => Math.round(n * 100) / 100;
-const todayISO = () => {
-  const t = new Date();
-  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-};
+// « Aujourd'hui » est le jour de Paris, pas celui de l'appareil ni le jour UTC (règle commune) : à 23 h 30 UTC, il est déjà demain à Paris.
+const parisParts = (d) => Object.fromEntries(new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hourCycle: "h23", year: "numeric",
+  month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(d).map((p) => [p.type, p.value]));
+const todayISO = (d = new Date()) => { const p = parisParts(d); return `${p.year}-${p.month}-${p.day}`; };
+const horodatageParis = (d = new Date()) => { const p = parisParts(d); return `${p.year}${p.month}${p.day}${p.hour}${p.minute}${p.second}`; };
+// Écart en jours de calendrier : deux dates nues se lisent à minuit UTC, donc sans l'heure perdue ou gagnée aux changements d'heure.
+const joursDepuis = (iso, d = new Date()) => Math.round((Date.parse(todayISO(d)) - Date.parse(iso)) / 86400000);
 const formatISOFR = (iso) => String(iso || "").split("-").reverse().join("/");
 const textOf = (v, n) => String(v ?? "").trim().slice(0, n);
 const priceOK = (v) => typeof v === "number" && Number.isFinite(v) && v > 0 && v < MAX_PRICE;
@@ -773,23 +776,21 @@ const b64 = (text) => {
   return btoa(bin);
 };
 
-// Le site est publié depuis main sans étape de build : rien n'écrit le commit dans la page au déploiement. La version
-// est donc le dernier commit qui touche site/, demandé à l'API publique sans token (le dépôt est public). Comme le reste
-// du site, aucune requête vers GitHub ne part avant un clic (choix d'Antoni) : elle part au bouton « Voir la version ».
-// La réponse est une entrée non fiable : on ne garde qu'un identifiant hexadécimal et une date.
+// GitHub Pages publie le dépôt par Jekyll, qui remplit site/version.json à chaque publication : commit publié et date du build (voir
+// _config.yml). Rien n'est demandé à GitHub, donc plus de bouton « Voir la version ». Servi sans Jekyll (en local), le fichier n'est pas
+// rempli : « version inconnue ». C'est une entrée non fiable : on ne garde qu'un identifiant hexadécimal et une date.
 async function chargerVersion() {
   const el = document.getElementById("mention-version");
   if (!el) return;
   try {
-    const liste = await gh("/commits?path=site&per_page=1", "GET", undefined, "");
-    const c = Array.isArray(liste) ? liste[0] : null;
-    const sha = c && typeof c.sha === "string" && /^[0-9a-f]{7,40}$/.test(c.sha) ? c.sha.slice(0, 7) : "";
-    const date = c?.commit?.committer && typeof c.commit.committer.date === "string" ? c.commit.committer.date : "";
-    el.textContent = versionTexte(sha, date);
+    const res = await fetch("version.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const v = await res.json();
+    const sha = v && typeof v.commit === "string" && /^[0-9a-f]{7,40}$/.test(v.commit) ? v.commit.slice(0, 7) : "";
+    el.textContent = versionTexte(sha, v && typeof v.date === "string" ? v.date : "");
   } catch {
     el.textContent = versionTexte("", "");
   }
-  el.hidden = false;
 }
 
 async function gh(path, method = "GET", body, token = state.sync.token) {
@@ -892,7 +893,7 @@ function releveStatut() {
   if (releveEnCours(run)) return r.busy ? "Relevé en cours chez GitHub…" : "Un relevé est en cours chez GitHub…";
   if (r.msg) return r.msg;
   if (!run) return state.sync.token ? "" : "Enregistre d'abord un token (section « Envoyer vers le dépôt »).";
-  const quand = new Date(run.updated_at || run.created_at).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const quand = new Date(run.updated_at || run.created_at).toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return `Dernier lancement : ${quand}, ${run.conclusion === "success" ? "réussi" : run.conclusion === "cancelled" ? "annulé" : "échoué"}.`;
 }
 
@@ -908,7 +909,7 @@ function renderReleveRun() {
       <button type="button" class="${mode === "releve" ? "buy-save" : "local-btn"}" data-releve="${mode}"${lance ? " disabled" : ""}>${ICO(m.icon)} ${m.label}</button>`).join("")}
     </div>
     ${conf ? `<div class="releve-confirm" role="group" aria-label="Confirmer le lancement">
-      <p class="section-note" style="margin:0 0 8px;">${esc(conf.label)} : ${esc(conf.effet)}.${r.confirm === "releve" ? ` Il utilise des recherches SerpApi (forfait de 250 par mois${searches ? ` ; ${searches.used} utilisées au dernier relevé` : ""}).` : ""}</p>
+      <p class="section-note mt-0 mb-8">${esc(conf.label)} : ${esc(conf.effet)}.${r.confirm === "releve" ? ` Il utilise des recherches SerpApi (forfait de 250 par mois${searches ? ` ; ${searches.used} utilisées au dernier relevé` : ""}).` : ""}</p>
       <div class="local-actions">
         <button type="button" class="buy-save" id="releve-go">Lancer</button>
         <button type="button" class="local-btn" id="releve-no">Annuler</button>
@@ -971,7 +972,7 @@ async function sendChanges() {
     if (reuse) branch = reuse.branch;
     else {
       const base = await gh(`/git/ref/heads/${REPO_BASE}`);
-      branch = `site-changes/${new Date().toISOString().replace(/\D/g, "").slice(0, 14)}`;
+      branch = `site-changes/${horodatageParis()}`;
       await gh("/git/refs", "POST", { ref: `refs/heads/${branch}`, sha: base.object.sha });
     }
     let sha;
@@ -1016,12 +1017,12 @@ function syncHTML() {
     <div class="sync-block">
       <h2 class="section-title sub">${ICO("upload")} Envoyer vers le dépôt</h2>
       ${sy.token ? `
-        <p class="section-note" style="margin:0 0 8px;">Token enregistré dans ce navigateur.</p>
+        <p class="section-note mt-0 mb-8">Token enregistré dans ce navigateur.</p>
         <div class="local-actions">
           <button type="button" class="buy-save" id="gh-send"${overlayCount() ? "" : " disabled"}>${sent && sy.prState === "open" ? "Mettre à jour la PR" : "Envoyer"}</button>
           <button type="button" class="local-btn" id="gh-forget">Oublier le token</button>
         </div>` : `
-        <p class="section-note" style="margin:0 0 8px;">Token GitHub limité à ce dépôt (Contents, Pull requests, Actions), 90 jours max. Gardé dans ce navigateur seulement.</p>
+        <p class="section-note mt-0 mb-8">Token GitHub limité à ce dépôt (Contents, Pull requests, Actions), 90 jours max. Gardé dans ce navigateur seulement.</p>
         <form class="buy-field" id="gh-form">
           <label for="gh-token">Token GitHub</label>
           <input id="gh-token" type="password" autocomplete="off" spellcheck="false" required>
@@ -1102,10 +1103,10 @@ function renderLocalPanel() {
   const deleted = Object.entries(state.overlay.items).filter(([, o]) => o.deleted)
     .map(([id]) => ({ id, name: findBaseItem(id)?.name || id }));
   el.innerHTML = `
-    <div class="card card-pad" style="margin-bottom:24px;">${syncHTML()}</div>
+    <div class="card card-pad mb-24">${syncHTML()}</div>
     <div class="card card-pad local-card">
       <h2 class="section-title sub">${ICO("editnote")} Mes changements sur cet appareil</h2>
-      <p class="section-note" style="margin:6px 0 12px;">${n
+      <p class="section-note mt-6 mb-12">${n
         ? `${n} changement${n > 1 ? "s" : ""} ici : ils s'affichent avec le budget recalculé, mais ne sont enregistrés que dans ce navigateur. Exporte-les de temps en temps.`
         : "Coche, modifie, ajoute ou supprime un article : le budget se recalcule. Tout reste dans ce navigateur."}</p>
       ${deleted.length ? `<ul class="plain-list local-deleted" aria-label="Articles supprimés ici">${deleted.map(x => `
@@ -1341,7 +1342,7 @@ function renderHero() {
   document.getElementById("mini-cur").textContent = fmtEUR(b.remaining_to_buy);
   document.getElementById("mini-margin").textContent = fmtEUR(b.margin_vs_prime);
   const age = document.getElementById("data-age");
-  const jours = Math.floor((Date.now() - new Date(`${d.meta.last_verified}T12:00:00`).getTime()) / 86400000);
+  const jours = joursDepuis(d.meta.last_verified);
   age.textContent = `Prix relevés le ${formatDateFR(d.meta.last_verified)} · ${jours <= 0 ? "aujourd'hui" : jours === 1 ? "hier" : `il y a ${jours} jours`}${jours > 21 ? " : relevé ancien, les prix ont pu bouger" : ""}`;
   age.classList.toggle("stale", jours > 21);
   document.getElementById("stat-bought").textContent = fmtEUR(b.already_bought);
@@ -1370,7 +1371,7 @@ function renderHero() {
   ];
   const scale = Math.max(limit, b.remaining_to_buy, 1) * 1.06;
   const bar = document.getElementById("seg-bar");
-  bar.innerHTML = segs.filter(x => x.amount > 0).map(x => `<span class="seg ${x.cls}" style="width:${((x.amount / scale) * 100).toFixed(2)}%"></span>`).join("");
+  poser(bar, segs.filter(x => x.amount > 0).map(x => `<span class="seg ${x.cls}" data-largeur="${((x.amount / scale) * 100).toFixed(2)}"></span>`).join(""));
   bar.setAttribute("aria-label", `Reste à acheter ${fmtEUR(b.remaining_to_buy)} sur une limite de ${fmtEUR(limit)} : ${segs.map(x => `${x.name} ${fmtEUR(x.amount)}`).join(", ")}`);
   const lim = document.getElementById("seg-limit");
   lim.style.left = `${((limit / scale) * 100).toFixed(2)}%`;
@@ -1394,7 +1395,7 @@ function renderHero() {
       <div class="risk-item has-ico">
         ${rowIcon("rule")}
         <div class="risk-body">
-          <div class="risk-title" style="margin-bottom:4px;">${esc(r.rule)}</div>
+          <div class="risk-title mb-4">${esc(r.rule)}</div>
           <div class="risk-mitigation">${esc(r.detail)}</div>
         </div>
       </div>`).join("");
@@ -1447,7 +1448,7 @@ function renderPC() {
 
 
   const list = document.getElementById("pc-components-list");
-  list.innerHTML = addBlockHTML("pc_components", true) + cardGroupsHTML(d.pc_components, d.budget_summary.pc_total);
+  poser(list, addBlockHTML("pc_components", true) + cardGroupsHTML(d.pc_components, d.budget_summary.pc_total));
 
   // Airflow (avec PWM/ARGB)
   const airflow = document.getElementById("airflow-table-body");
@@ -1478,11 +1479,11 @@ function renderPC() {
   const stock = document.getElementById("stockage-table-body");
   stock.innerHTML = d.stockage.map(s => `
     <tr>
-      <td style="font-family:var(--font-body);font-weight:600;">${esc(s.disque)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.type)}</td>
+      <td>${esc(s.disque)}</td>
+      <td class="td-texte">${esc(s.type)}</td>
       <td>${esc(s.capacite)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.usage)}</td>
-      <td style="font-family:var(--font-body);font-weight:400;">${esc(s.smart)}</td>
+      <td class="td-texte">${esc(s.usage)}</td>
+      <td class="td-texte">${esc(s.smart)}</td>
     </tr>`).join("");
 
   // RGB
@@ -1498,7 +1499,7 @@ function renderPC() {
 
   const rgbNotes = document.getElementById("rgb-notes");
   if (rgbNotes && d.rgb_notes) {
-    rgbNotes.innerHTML = d.rgb_notes.map(n => `<p class="section-note" style="margin:4px 0;">${esc(n)}</p>`).join("");
+    rgbNotes.innerHTML = d.rgb_notes.map(n => `<p class="section-note mt-4 mb-4">${esc(n)}</p>`).join("");
   }
 
   // Fonctionnalités SignalRGB
@@ -1508,21 +1509,39 @@ function renderPC() {
   }
 }
 
+// Écrit un rendu, puis pose les largeurs calculées. La politique de sécurité refuse tout style="…" écrit dans le HTML, pas une
+// propriété posée par le script : une largeur se note data-largeur="42" (en %) et passe par ici.
+function poser(el, html) {
+  el.innerHTML = html;
+  for (const e of el.querySelectorAll("[data-largeur]")) e.style.width = `${Number(e.dataset.largeur)}%`;
+}
+
 // Liens d'achat relevés par le scraper (offers), du moins cher au plus cher. Ouvrent le
 // revendeur dans un nouvel onglet : le texte caché le dit aux lecteurs d'écran.
 function offersHTML(item) {
   const offers = (item.offers || []).filter(o => /^https:\/\//.test(o.url))
     .sort((a, b) => (a.price == null) - (b.price == null) || (a.price || 0) - (b.price || 0));
   if (!offers.length) return "";
-  const links = offers.map(o => `
-    <a class="offer-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
-      <span class="offer-shop">${esc(o.retailer)}</span>
-      <span class="offer-price">${o.price == null ? "prix sur le site" : fmtEURprecise(o.price)}</span>
+  const meilleur = typeof offers[0].price === "number" ? offers[0].price : null;
+  const lien = (o, i) => {
+    const prix = typeof o.price === "number" ? o.price : null;
+    const best = i === 0 && prix !== null, ecart = prix !== null && meilleur !== null && !best ? prix - meilleur : 0;
+    const barre = prix !== null && meilleur !== null && !best ? `<span class="offer-bar" aria-hidden="true"><i data-largeur="${Math.max(40, Math.round(meilleur / prix * 100))}"></i></span>` : "";
+    return `
+    <a class="offer-link${best ? " offer-best" : ""}" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="offer-shop">${best ? '<span class="offer-tag">Meilleur prix</span>' : ""}${esc(o.retailer)}${barre}</span>
+      <span class="offer-price">${prix === null ? "prix sur le site" : fmtEURprecise(prix)}</span>
+      <span class="offer-delta">${ecart > 0 ? `+${Math.round(ecart)} €<span class="sr-only"> de plus que le moins cher</span>` : ""}</span>
       <span class="offer-seen">${o.seen ? "vu le " + esc(o.seen.split("-").reverse().join("/")) : ""}</span>
       <span aria-hidden="true">${ICO("out")}</span>
       <span class="sr-only">, s'ouvre dans un nouvel onglet</span>
-    </a>`).join("");
-  return `<div class="item-offers"><p class="item-section-title">Où acheter (${offers.length})<span class="sr-only"> : ${esc(item.name)}</span></p><div class="offer-list">${links}</div></div>`;
+    </a>`;
+  };
+  // Trois offres visibles ; les suivantes derrière un bouton natif (<details>), sans script.
+  const visibles = offers.slice(0, 3).map((o, i) => lien(o, i)).join("");
+  const autres = offers.length > 3
+    ? `<details class="offer-more"><summary>Voir les ${offers.length - 3} autres</summary>${offers.slice(3).map((o, i) => lien(o, i + 3)).join("")}</details>` : "";
+  return `<div class="item-offers"><p class="item-section-title">Où acheter (${offers.length})<span class="sr-only"> : ${esc(item.name)}</span></p><div class="offer-list">${visibles}${autres}</div></div>`;
 }
 
 // Les articles se présentent en cartes repliables : une ligne (nom, modèle abrégé, prix), puis,
@@ -1547,16 +1566,40 @@ function freshnessOf(item) {
   const offers = (item.offers || []).filter(o => typeof o.price === "number" && /^\d{4}-\d{2}-\d{2}$/.test(String(o.seen)) && /^https:\/\//.test(String(o.url)));
   if (!offers.length) return null;
   const best = offers.reduce((a, b) => (b.price < a.price ? b : a));
-  const days = Math.max(0, Math.round((Date.parse(todayISO()) - Date.parse(best.seen)) / 86400000));
+  const days = Math.max(0, joursDepuis(best.seen));
   const shops = new Set(offers.map(o => shopName(o.retailer).toLowerCase()));
   const vieux = days > FRESH_DAYS, seul = shops.size === 1 && !shops.has("ikea");
   return { date: formatISOFR(best.seen).slice(0, 5), days, vieux, seul, fragile: vieux || seul };
 }
+// État de vérification écrit par le relevé sur chaque article suivi (item.verif) : il prime sur la déduction par les offres.
+// La donnée vient d'un fichier : un état inconnu ou une date mal formée est ignoré (on retombe sur les offres).
+const VERIF_ETATS = new Set(["verifie", "a_confirmer", "sans_reponse", "sans_source"]);
+function verifOf(item) {
+  const v = item.verif;
+  if (item.local || item.status === "bought" || item.status === "owned_external" || !(item.price > 0) || !v || typeof v !== "object") return null;
+  if (!VERIF_ETATS.has(v.etat) || !/^\d{4}-\d{2}-\d{2}$/.test(String(v.date))) return null;
+  return { etat: v.etat, date: formatISOFR(v.date).slice(0, 5), raison: typeof v.raison === "string" ? v.raison.slice(0, 140) : "" };
+}
 function freshnessHTML(item) {
+  const v = verifOf(item);
+  if (v) {
+    const texte = { verifie: `vérifié le ${v.date}`, a_confirmer: `non confirmé le ${v.date}`, sans_reponse: `sans réponse le ${v.date}`, sans_source: "estimation, non suivie" }[v.etat];
+    const alerte = v.etat === "a_confirmer" || v.etat === "sans_reponse";
+    return `<span class="item-fresh${alerte ? " warn" : ""}">${alerte ? ICO("alert") + " " : ""}${texte}${alerte ? '<span class="sr-only"> : prix à vérifier</span>' : ""}</span>`;
+  }
   const f = freshnessOf(item);
   if (!f) return "";
   const quand = f.vieux ? `il y a ${f.days} j` : `relevé le ${f.date}`;
   return `<span class="item-fresh${f.fragile ? " warn" : ""}">${f.fragile ? ICO("alert") + " " : ""}${quand}${f.seul ? " · 1 source" : ""}${f.fragile ? '<span class="sr-only"> : prix à vérifier</span>' : ""}</span>`;
+}
+
+// Dans la carte dépliée : ce que le dernier relevé a dit de ce prix, avec la raison quand il n'a pas pu le confirmer.
+function verifNoteHTML(item) {
+  const v = verifOf(item);
+  if (!v || v.etat === "verifie") return "";
+  const texte = v.etat === "sans_source" ? "Aucune source configurée : prix estimé, non suivi par le relevé."
+    : `Dernier relevé (${v.date}) : ${v.etat === "a_confirmer" ? "prix non confirmé" : "aucune réponse exploitable"}${v.raison ? ` — ${v.raison}` : ""}.`;
+  return `<p class="item-note item-verif">${esc(texte)}</p>`;
 }
 
 function priceText(item) {
@@ -1570,6 +1613,92 @@ function specsHTML(item) {
   const rows = Object.entries(item.specs).map(([k, v]) =>
     `<div class="spec-row"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`).join("");
   return `<p class="item-section-title">Caractéristiques<span class="sr-only"> : ${esc(item.name)}</span></p><div class="spec-grid">${rows}</div>`;
+}
+
+// >>> logique pure testée par tests/unit/logique.mjs
+// Trois chiffres clés par type de produit, lus dans la fiche technique (libellés LDLC). Une tuile absente de la fiche est
+// simplement omise ; moins de deux tuiles, on n'en montre aucune (les pastilles de la ligne courte restent).
+const TUILES = {
+  cpu: [{ u: "cœurs / threads", k: [/^nombre de core/i, /^nombre de threads/i], sep: " / " }, { u: "boost", k: [/^fréquence en mode turbo/i] }, { u: "TDP", k: [/^tdp$/i] }],
+  ssd: [{ u: "capacité", k: [/^capacité$/i] }, { u: "lecture", k: [/^vitesse en lecture/i] }, { u: "écriture", k: [/^vitesse en écriture/i] }],
+  gpu: [{ u: "mémoire", k: [/^taille mémoire vidéo/i] }, { u: "boost", k: [/^fréquence boostée/i] }, { u: "consommation", k: [/^consommation/i] }],
+  boitier: [{ u: "GPU max", k: [/^longueur max\. carte graphique/i] }, { u: "ventirad max", k: [/^hauteur max\. ventilateur cpu/i] }, { u: "alim max", k: [/^longueur max\. alimentation/i] }],
+  alim: [{ u: "puissance", k: [/^puissance$/i] }, { u: "modularité", k: [/^modularité/i] }, { u: "certification", k: [/^norme\(s\) 80 plus/i] }],
+  aio: [{ u: "radiateur", k: [/^compatibilité radiateur aio/i], re: /\d+\s*mm/ }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }],
+};
+TUILES.cm = [{ u: "chipset", k: [/^carte mère chipset/i] }, { u: "socket", k: [/^socket de processeur/i] }, { u: "slots M.2", k: [/^nombre d'emplacements m\.2/i] }];
+TUILES.hdd = [{ u: "capacité", k: [/^capacité$/i] }, { u: "cache", k: [/^cache$/i] }, { u: "rotation", k: [/^vitesse de rotation/i] }];
+TUILES.gpro27qi = TUILES.a24i = [{ u: "fréquence", k: [/^refresh rate/i] }, { u: "résolution", k: [/^resolution/i] }, { u: "réponse", k: [/^response time/i] }];
+TUILES.ventilos_bottom = TUILES.ventilo_rear = TUILES.ventilos_side = [{ u: "diamètre", k: [/^diamètre ventilateur/i] }, { u: "vitesse max", k: [/^vitesse de rotation maxi/i] }, { u: "débit", k: [/^débit d'air maxi/i] }];
+function tuilesDeFiche(id, fiche) {
+  if (!fiche || !Array.isArray(fiche.groupes) || !TUILES[id]) return [];
+  const lignes = fiche.groupes.flatMap(g => Array.isArray(g.lignes) ? g.lignes : []);
+  const out = [];
+  for (const t of TUILES[id]) {
+    const vals = t.k.map(re => { const l = lignes.find(([k]) => re.test(k)); const v = l ? String(l[1]) : ""; return t.re ? ((v.match(t.re) || [""])[0]) : v; });
+    if (vals.every(Boolean)) out.push({ n: vals.join(t.sep || ""), u: t.u });
+  }
+  return out.length >= 2 ? out : [];
+}
+// Nombres suivis d'une unité (« 7 450 Mo/s », « 140mm », « 5.2 GHz ») : de quoi comparer une description écrite à la main à la fiche.
+const UNITES_FICHE = "mo/s|go/s|mt/s|gbps|ghz|mhz|khz|hz|mm|cm|ms|rpm|cfm|kg|go|to|mo|mbit|w|g";
+function nombresUnites(texte) {
+  const re = new RegExp(`(\\d{1,3}(?:[ \\u00a0]\\d{3})+|\\d+)(?:[.,](\\d+))?\\s*(${UNITES_FICHE})(?![a-z/])`, "gi");
+  const out = new Map();
+  for (const m of String(texte).matchAll(re)) {
+    // « 15,0 mm » et « 15 mm » sont le même chiffre ; un BIOS de « 512 Mbit » est un BIOS de 64 Mo (8 bits par octet).
+    const dec = m[2] && /[1-9]/.test(m[2]) ? "." + m[2].replace(/0+$/, "") : "";
+    let n = `${m[1].replace(/[ \u00a0]/g, "")}${dec}`, u = m[3].toLowerCase();
+    if (u === "mbit") { n = String(Number(n) / 8); u = "mo"; }
+    out.set(`${n} ${u}`, m[0].trim());
+  }
+  return out;
+}
+// Chiffres de la description (modèle, caractéristiques) qui ne figurent dans aucune ligne de la fiche : à vérifier.
+function ecartsFiche(item) {
+  if (!item || !item.fiche || !Array.isArray(item.fiche.groupes)) return [];
+  const fiche = nombresUnites(item.fiche.groupes.flatMap(g => g.lignes || []).map(([k, v]) => `${k} ${v}`).join(" · "));
+  const ecrit = nombresUnites([item.model || "", ...Object.values(item.specs || {})].join(" · "));
+  return [...ecrit].filter(([cle]) => !fiche.has(cle)).map(([, brut]) => brut);
+}
+// <<< fin logique pure
+
+// Fiche technique complète lue par le relevé (scraper/specs.py), repliée par défaut : elle compte souvent 20 à 50 lignes. Elle vient
+// du web, donc chaque texte est échappé et l'adresse n'est reprise que si elle est en https. Sans fiche, la carte le dit au lieu de se taire.
+function ficheHTML(item) {
+  if (item.local) return "";      // article modifié ou ajouté ici : la fiche lue par le relevé n'est plus celle de ce produit
+  const f = item.fiche;
+  const https = u => typeof u === "string" && u.startsWith("https://");
+  if (!f || !Array.isArray(f.groupes) || !f.groupes.length) {
+    const offre = (item.offers || []).find(o => https(o.url) && !o.url.includes("google."));
+    const lien = offre ? ` <a href="${esc(offre.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la page du produit chez ${esc(offre.retailer)}<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
+    return `<p class="item-hint fiche-absente">Fiche technique non lue.${lien}</p>`;
+  }
+  const total = f.groupes.reduce((n, g) => n + g.lignes.length, 0);
+  const groupes = f.groupes.map(g => `<p class="fiche-grp">${esc(g.titre)}</p><div class="spec-grid">${g.lignes.map(([k, v]) =>
+    `<div class="spec-row"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`).join("")}</div>`).join("");
+  const origine = https(f.url) ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la fiche<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a>` : "";
+  // fiche saisie à la main (pas de page lisible par le relevé) : on le dit, pour ne pas la faire passer pour une lecture
+  const mention = f.manuelle === true
+    ? `Fiche saisie à la main le ${esc(formatDateFR(f.date))}, d'après ${esc(f.source)}.`
+    : `Fiche ${esc(f.source)} lue le ${esc(formatDateFR(f.date))}.`;
+  return `<details class="fiche"><summary>Fiche technique complète · ${total} lignes</summary><div class="fiche-in">${groupes}`
+    + `<p class="item-hint">${mention} ${origine}</p></div></details>`;
+}
+
+function tuilesHTML(item) {
+  if (item.local) return "";
+  const t = tuilesDeFiche(item.id, item.fiche);
+  return t.length ? `<div class="tuiles">${t.map(x => `<div class="tuile"><span class="tuile-n">${esc(x.n)}</span><span class="tuile-u">${esc(x.u)}</span></div>`).join("")}</div>` : "";
+}
+function ecartHTML(item) {
+  if (item.local) return "";
+  const e = ecartsFiche(item).slice(0, 3);
+  return e.length ? `<p class="item-ecart">${ICO("alert")} Description à vérifier : ${e.map(x => `« ${esc(x)} »`).join(", ")} ${e.length > 1 ? "n'apparaissent" : "n'apparaît"} dans aucune ligne de la fiche.</p>` : "";
+}
+function usageHTML(item) {
+  return typeof item.usage === "string" && item.usage.trim()
+    ? `<p class="item-section-title">Mon installation<span class="sr-only"> : ${esc(item.name)}</span></p><p class="item-usage">${esc(item.usage)}</p>` : "";
 }
 
 // Variation depuis le dernier relevé précédent, pour les articles qui ont leur propre ligne dans
@@ -1590,6 +1719,7 @@ function cardHTML(item) {
   item = { icon: item.specs && item.role ? "🖥️" : "📦", ...item };   // les écrans n'ont pas d'icône dans les données
   const bought = item.status === "bought", owned = item.status === "owned_external";
   const f = factsOf(item);
+  const tuiles = tuilesHTML(item);        // trois chiffres clés tirés de la fiche : ils remplacent alors les pastilles du modèle
   const open = state.open.has(item.id) || state.editing === item.id || state.editingItem === item.id;
   return `
     <details class="item-card${bought || owned ? " is-done" : ""}" data-card="${esc(item.id)}"${open ? " open" : ""}>
@@ -1603,9 +1733,13 @@ function cardHTML(item) {
         <span class="chev" aria-hidden="true">${ICO("expand")}</span>
       </summary>
       <div class="item-body">
-        ${f.chips.length ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
+        ${f.chips.length && !tuiles ? `<div class="item-chips">${f.chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}
         ${f.note ? `<p class="item-note">${esc(f.note)}</p>` : ""}
-        ${specsHTML(item)}${offersHTML(item)}${buyHTML(item)}
+        ${verifNoteHTML(item)}
+        <div class="item-cols">
+          <div class="item-col-a">${tuiles}${offersHTML(item)}${buyHTML(item)}</div>
+          <div class="item-col-b">${specsHTML(item)}${ecartHTML(item)}${ficheHTML(item)}${usageHTML(item)}</div>
+        </div>
       </div>
     </details>`;
 }
@@ -1617,7 +1751,7 @@ function cardGroupsHTML(items, leftTotal) {
   const group = (title, list, total) => list.length ? `
     <div class="group-head"><h3 class="group-title">${ICO(/^À acheter/.test(title) ? "cart" : "inventory")} ${title} (${list.length})</h3><span class="group-total">${fmtEURsmart(total)}</span></div>
     <div class="card item-cards">${list.map(cardHTML).join("")}</div>` : "";
-  const masques = state.onlyToBuy && done.length ? `<p class="section-note" style="margin:10px 0 0;">${done.length} article${done.length > 1 ? "s" : ""} acheté${done.length > 1 ? "s" : ""} masqué${done.length > 1 ? "s" : ""} (filtre « À acheter seulement »).</p>` : "";
+  const masques = state.onlyToBuy && done.length ? `<p class="section-note mt-10 mb-0">${done.length} article${done.length > 1 ? "s" : ""} acheté${done.length > 1 ? "s" : ""} masqué${done.length > 1 ? "s" : ""} (filtre « À acheter seulement »).</p>` : "";
   return group("À acheter", todo, leftTotal ?? sumLeft(items)) + (state.onlyToBuy ? masques : group("Acheté ou en main", done, sumBought(items)));
 }
 
@@ -1627,8 +1761,8 @@ function cardGroupsHTML(items, leftTotal) {
 function renderScreensAndPeriph() {
   const d = state.data;
   setText("screens-note", d.screens_note);
-  document.getElementById("screens-list").innerHTML = addBlockHTML("screens", true) + cardGroupsHTML(d.screens);
-  document.getElementById("periph-list").innerHTML = addBlockHTML("peripherals") + cardGroupsHTML(d.peripherals);
+  poser(document.getElementById("screens-list"), addBlockHTML("screens", true) + cardGroupsHTML(d.screens));
+  poser(document.getElementById("periph-list"), addBlockHTML("peripherals") + cardGroupsHTML(d.peripherals));
 }
 
 // ---------------------------------------------------------------
@@ -1636,8 +1770,8 @@ function renderScreensAndPeriph() {
 // ---------------------------------------------------------------
 function renderMobilier() {
   const d = state.data;
-  document.getElementById("mobilier-list").innerHTML = addBlockHTML("mobilier", true) + cardGroupsHTML(d.mobilier);
-  document.getElementById("outils-bureau-list").innerHTML = addBlockHTML("outils_bureau") + cardGroupsHTML(d.outils_bureau);
+  poser(document.getElementById("mobilier-list"), addBlockHTML("mobilier", true) + cardGroupsHTML(d.mobilier));
+  poser(document.getElementById("outils-bureau-list"), addBlockHTML("outils_bureau") + cardGroupsHTML(d.outils_bureau));
 }
 
 // ---------------------------------------------------------------
@@ -1903,9 +2037,9 @@ function renderHistory() {
   const recapTotal = recap.reduce((s, r) => s + r.price, 0);
   document.getElementById("recap-title").textContent = `Reste à acheter (${fmtEUR(recapTotal)})`;
   const rows = [...recap].sort((x, y) => y.price - x.price), maxRow = rows[0]?.price || 1;
-  document.getElementById("recap-body").innerHTML = rows.map(r =>
-    `<div class="recap-row" role="listitem"><span class="recap-label">${rowIcon(recapIcon(r), "sm")}<span>${esc(r.label)}</span></span><span class="recap-amt">${fmtEURsmart(r.price)}</span><span class="recap-meter" aria-hidden="true"><span class="recap-fill${/2027/.test(r.when) ? " y2027" : ""}" style="width:${Math.max((r.price / maxRow) * 100, 2).toFixed(1)}%"></span></span><span class="recap-when">${esc(r.when)}</span></div>`).join("")
-    + `<div class="recap-total" role="listitem"><span>Total</span><span>${fmtEUR(recapTotal)}</span></div>`;
+  poser(document.getElementById("recap-body"), rows.map(r =>
+    `<div class="recap-row" role="listitem"><span class="recap-label">${rowIcon(recapIcon(r), "sm")}<span>${esc(r.label)}</span></span><span class="recap-amt">${fmtEURsmart(r.price)}</span><span class="recap-meter" aria-hidden="true"><span class="recap-fill${/2027/.test(r.when) ? " y2027" : ""}" data-largeur="${Math.max((r.price / maxRow) * 100, 2).toFixed(1)}"></span></span><span class="recap-when">${esc(r.when)}</span></div>`).join("")
+    + `<div class="recap-total" role="listitem"><span>Total</span><span>${fmtEUR(recapTotal)}</span></div>`);
 
   document.getElementById("bought-title").textContent = `Déjà acheté (${fmtEUR(b.already_bought)}) — prix figés`;
   document.getElementById("bought-list").innerHTML = allItems(d).filter(p => p.status === "bought").map(p =>
@@ -1958,7 +2092,7 @@ function renderHistory() {
     const sens = lastP.budget_total > first.budget_total ? "en hausse" : (lastP.budget_total < first.budget_total ? "en baisse" : "stable");
     const alt = `Évolution du budget total, ${sens} : de ${fmtEUR(first.budget_total)} (${first.label}) à ${fmtEUR(lastP.budget_total)} (${lastP.label}). Limite de la prime : ${fmtEUR(limit)}.`;
     svgWrap.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;" role="group" aria-label="${esc(alt)}">
+      <svg viewBox="0 0 ${w} ${h}" class="courbe" role="group" aria-label="${esc(alt)}">
         <defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--am31-blue)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--am31-blue)" stop-opacity="0"/></linearGradient></defs>
         ${grid}
         <line x1="${L}" x2="${w - R}" y1="${Y(limit).toFixed(1)}" y2="${Y(limit).toFixed(1)}" stroke="var(--risk-red)" stroke-width="1.6" stroke-dasharray="5 4"/>
@@ -2049,6 +2183,24 @@ function wireSwipe(getTabs) {
   document.addEventListener("touchcancel", () => { start = null; }, { passive: true });
 }
 
+// Boutons radio au clavier : Tab entre sur le choix coché, les flèches passent d'un choix à l'autre et l'appliquent
+// (motif « radio group » de l'ARIA). Sans cela, un lecteur d'écran annonçait des boutons radio qui n'en avaient pas les touches.
+function cocherRadio(boutons, estCoche) {
+  boutons.forEach(b => { b.setAttribute("aria-checked", String(estCoche(b))); b.tabIndex = estCoche(b) ? 0 : -1; });
+}
+function wireRadios() {
+  const PAS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+  document.addEventListener("keydown", (e) => {
+    const b = e.target.closest?.('[role="radiogroup"] [role="radio"]');
+    if (!b || !PAS[e.key] || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    const tous = [...b.closest('[role="radiogroup"]').querySelectorAll('[role="radio"]')];
+    const cible = tous[(tous.indexOf(b) + PAS[e.key] + tous.length) % tous.length];
+    cible.click();
+    cible.focus();
+  });
+}
+
 // Historique des prix : mini-courbes ou carte thermique, le choix est gardé sur l'appareil.
 function wireHistView() {
   const group = document.getElementById("hist-view");
@@ -2058,7 +2210,7 @@ function wireHistView() {
   const apply = (v) => {
     document.getElementById("hist-spark").hidden = v !== "spark";
     document.getElementById("hist-heat").hidden = v !== "heat";
-    group.querySelectorAll("[data-hist-view]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.histView === v)));
+    cocherRadio(group.querySelectorAll("[data-hist-view]"), b => b.dataset.histView === v);
     if (v === "heat") {   // arrive sur le dernier relevé : le nom du composant reste figé à gauche
       const defile = document.querySelector("#hist-heat .table-scroll");
       if (defile) defile.scrollLeft = defile.scrollWidth;
@@ -2191,8 +2343,7 @@ function wireTabs() {
 function wirePrint() {
   const btn = document.getElementById("print-btn");
   if (btn) btn.addEventListener("click", () => window.print());
-  const version = document.getElementById("version-btn");
-  if (version) version.addEventListener("click", chargerVersion);
+  chargerVersion();
   const logo = document.getElementById("logo-am31");
   if (logo) {
     let dernier = 0;
@@ -2279,7 +2430,7 @@ function wireTheme() {
     else root.dataset.theme = id;
 
     document.getElementById("theme-icon").innerHTML = theme.icone;
-    document.querySelectorAll("[data-theme-choice]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.themeChoice === id)));
+    cocherRadio(document.querySelectorAll("[data-theme-choice]"), b => b.dataset.themeChoice === id);
     btn.setAttribute("aria-label", `Thème : ${theme.nom}. Passer au thème ${suivant.nom}`);
     if (annoncer) document.getElementById("theme-status").textContent = `Thème ${theme.nom}`;
     courant = id;
@@ -2304,6 +2455,7 @@ function wireTheme() {
   btn.addEventListener("click", () => {
     choisir(THEMES[(THEMES.findIndex(t => t.id === courant) + 1) % THEMES.length].id);
   });
+  wireRadios();
   document.querySelectorAll("[data-theme-choice]").forEach(b => b.addEventListener("click", () => choisir(b.dataset.themeChoice)));
 
   appliquer(courant);

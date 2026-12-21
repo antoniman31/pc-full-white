@@ -20,8 +20,13 @@ test("la politique est posée, et le site marche sans aucune violation sur les 9
   const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
   expect(csp).toContain("script-src 'self' 'sha256-");
   expect(csp).not.toMatch(/script-src[^;]*unsafe-(inline|eval)/);   // la seule protection qui compte : pas de script en ligne arbitraire
+  expect(csp, "aucun style en ligne non plus").not.toContain("unsafe-inline");
   for (const onglet of ["budget", "pc", "periph", "mobilier", "achats", "historique", "workflow", "risques", "reglages"]) await ouvrirOnglet(page, onglet);
   expect(await page.evaluate(() => window.__csp), "violations de la politique").toEqual([]);
+  // Les largeurs calculées (barres du budget, du récapitulatif, des offres) passent par le script : aucune ne reste oubliée à zéro.
+  const largeurs = await page.locator("[data-largeur]").evaluateAll((els) => els.map((e) => [e.dataset.largeur, e.style.width]));
+  expect(largeurs.length).toBeGreaterThan(5);
+  for (const [voulue, posee] of largeurs) expect(parseFloat(posee)).toBeCloseTo(Number(voulue), 1);
   // Le script du <head> (thème avant le premier rendu) est bien autorisé par son empreinte.
   await page.addInitScript(() => localStorage.setItem("pcfw-theme", "dark"));
   await page.reload();

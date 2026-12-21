@@ -199,6 +199,19 @@ class Offres(unittest.TestCase):
         find_item(d, "cpu")["offers"] = [{"retailer": "X", "url": "https://x", "price": 5, "seen": "2026-11-01"}]
         self.assertEqual(check(d)[0], 0)
 
+    def test_check_prices_fiche_saisie_a_la_main_avec_ou_sans_adresse(self):
+        """Une fiche saisie à la main n'a pas toujours de page à citer ; si elle en cite une, elle reste en https."""
+        base = {"source": "l'intitulé du produit", "date": "2026-12-10",
+                "groupes": [{"titre": "Produit", "lignes": [["Marque", "3M"]]}]}
+        for fiche, attendu in ((dict(base, manuelle=True), 0),
+                               (dict(base, manuelle=True, url="https://exemple.fr/p"), 0),
+                               (dict(base, manuelle=True, url="http://exemple.fr/p"), 1),
+                               (dict(base), 1),                                # lue par le relevé : l'adresse est obligatoire
+                               (dict(base, manuelle="oui"), 1)):               # seul `true` ouvre l'exception
+            d = load_data()
+            find_item(d, "cpu")["fiche"] = fiche
+            self.assertEqual(check(d)[0], attendu, fiche)
+
 
 if __name__ == "__main__":
     unittest.main()

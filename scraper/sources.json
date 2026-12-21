@@ -1,5 +1,5 @@
 {
-  "_doc": "Sources de prix du relevé. Un article = une requête de recherche (`query`), des mots que le nom de la fiche DOIT contenir (`match`), des mots qui l'écartent (`exclude`) et une quantité (`qty`, pour les lots vendus à l'unité). Dans `match` / `exclude`, « a|b » = a OU b ; les accents et la ponctuation sont ignorés. `sources` se remplit à la main ou par `update_prices.py --discover`. `min_sources` : nombre de sites concordants requis pour écrire un prix (2 par défaut ; 1 pour IKEA, seul vendeur de ses produits). Les articles absents de ce fichier (acheté, estimation générique, Amazon) sont listés « sans source » dans le rapport. `link_only: true` sur une source : le site est fermé aux robots (Cdiscount, Darty, Fnac…), l'adresse n'est pas lue, elle sert seulement de lien d'achat, sans prix. `query` sert aussi à Google Shopping (SerpApi) quand les fiches directes ne suffisent pas ; `auto: false` = produit de référence à valider, le prix est seulement proposé ; `reference` = produit validé par Antoni. Carte mère : la référence d'Antoni est la ROG STRIX B850-A GAMING WIFI7 NEO (90MB1P10-M0EAY0), distincte de la B850-A GAMING WIFI (90MB1J50) : `neo` est obligatoire dans le nom.",
+  "_doc": "Sources de prix du relevé. Un article = une requête de recherche (`query`), des mots que le nom de la fiche DOIT contenir (`match`), des mots qui l'écartent (`exclude`) et une quantité (`qty`, pour les lots vendus à l'unité). Dans `match` / `exclude`, « a|b » = a OU b ; les accents et la ponctuation sont ignorés. `sources` se remplit à la main ou par `update_prices.py --discover`. `min_sources` : nombre de sites concordants requis pour écrire un prix (2 par défaut ; 1 pour IKEA, seul vendeur de ses produits). Les articles absents de ce fichier (acheté, estimation générique, Amazon) sont listés « sans source » dans le rapport. `link_only: true` sur une source : le site est fermé aux robots (Cdiscount, Darty, Fnac…) ou illisible depuis GitHub (Materiel.net), l'adresse n'est pas lue, elle sert seulement de lien d'achat, sans prix. `query` sert aussi à Google Shopping (SerpApi) quand les fiches directes ne suffisent pas ; `auto: false` = produit de référence à valider, le prix est seulement proposé ; `reference` = produit validé par Antoni. Carte mère : la référence d'Antoni est la ROG STRIX B850-A GAMING WIFI7 NEO (90MB1P10-M0EAY0), distincte de la B850-A GAMING WIFI (90MB1J50) : `neo` est obligatoire dans le nom.",
   "defaults": {
     "min_sources": 2,
     "agree": 0.15,
@@ -29,7 +29,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202410210084.html"
+          "url": "https://www.materiel.net/produit/202410210084.html",
+          "link_only": true
         },
         {
           "retailer": "grosbill",
@@ -61,17 +62,13 @@
           "url": "https://www.amazon.fr/ASUS-dalimentation-Emplacement-emplacements-Realtek/dp/B0GKGT264T",
           "link_only": true
         }
-      ]
+      ],
+      "fiche_url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html"
     },
     "ram": {
-      "query": "Corsair Vengeance RGB 32 Go DDR5 6000 CL30 blanc",
+      "query": "CMH32GX5M2D6000Z38W",
       "match": [
-        "vengeance",
-        "rgb",
-        "6000",
-        "32",
-        "c30|cl30|cl 30",
-        "blanc|white"
+        "cmh32gx5m2d6000z38w|z38w"
       ],
       "exclude": [
         "64|96|48",
@@ -81,37 +78,7 @@
         "occasion|coin des affaires"
       ],
       "qty": 1,
-      "sources": [
-        {
-          "retailer": "ldlc",
-          "url": "https://www.ldlc.com/en/product/PB00564684.html"
-        },
-        {
-          "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202308070053.html"
-        },
-        {
-          "retailer": "pccomponents",
-          "url": "https://www.pccomponentes.fr/memoire-ram-corsair-vengeance-rgb-cmh32gx5m2b6000c30w-module-de-memoire-32-go-2-x-16-go-ddr5-6000-mhz"
-        },
-        {
-          "retailer": "pccomponents",
-          "url": "https://www.pccomponentes.fr/memoire-ram-corsair-vengeance-rgb-ddr5-blanc-6000-mhz-32-go-2-x-16-go-cl30-double-intel-xmp-3-0-et-amd-expo"
-        },
-        {
-          "retailer": "rueducommerce",
-          "url": "https://www.rueducommerce.fr/p/r24074098366.html"
-        },
-        {
-          "retailer": "alternate",
-          "url": "https://www.alternate.fr/Corsair/32-Go-DDR5-6000-Kit-M%C3%A9moire-vive/html/product/100008811"
-        },
-        {
-          "retailer": "amazon",
-          "url": "https://www.amazon.fr/CORSAIR-Vengeance-6000MHz-Informatique-Compatible/dp/B0CD7WZRHF",
-          "link_only": true
-        }
-      ]
+      "sources": []
     },
     "ssd": {
       "query": "Samsung 990 PRO 2 To NVMe",
@@ -131,7 +98,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202208170009.html"
+          "url": "https://www.materiel.net/produit/202208170009.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -157,7 +125,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202502100015.html"
+          "url": "https://www.materiel.net/produit/202502100015.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -203,7 +172,8 @@
           "link_only": true
         }
       ],
-      "min_sources": 1
+      "min_sources": 1,
+      "fiche_url": "https://www.ldlc.com/fiche/PB00661921.html"
     },
     "alim": {
       "query": "Corsair RM850e blanc",
@@ -227,7 +197,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202504100019.html"
+          "url": "https://www.materiel.net/produit/202504100019.html",
+          "link_only": true
         },
         {
           "retailer": "cybertek",
@@ -258,7 +229,8 @@
         },
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202504020033.html"
+          "url": "https://www.materiel.net/produit/202504020033.html",
+          "link_only": true
         },
         {
           "retailer": "topachat",
@@ -304,7 +276,8 @@
       "sources": [
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202511060037.html"
+          "url": "https://www.materiel.net/produit/202511060037.html",
+          "link_only": true
         },
         {
           "retailer": "ldlc",
@@ -331,7 +304,8 @@
       "sources": [
         {
           "retailer": "materiel",
-          "url": "https://www.materiel.net/produit/202507240019.html"
+          "url": "https://www.materiel.net/produit/202507240019.html",
+          "link_only": true
         },
         {
           "retailer": "ldlc",
@@ -355,8 +329,16 @@
           "retailer": "cdiscount",
           "url": "https://www.cdiscount.com/informatique/ecrans-informatiques/xiaomi-monitor-gaming-g-pro/f-10732-aaczm78275.html",
           "link_only": true
+        },
+        {
+          "retailer": "pixmania",
+          "url": "https://www.pixmania.com/fr/fr/moniteur-de-jeu-mini-led-xiaomi-g-pro-27qi-2026-ela6394eu-655676.html",
+          "name": "Moniteur de jeu mini LED Xiaomi G PRO 27QI 2026 ela6394eu",
+          "seen": "2026-12-10",
+          "price": 327.26
         }
-      ]
+      ],
+      "fiche_url": "https://www.mi.com/global/product/xiaomi-mini-led-gaming-monitor-g-pro-27qi/specs/"
     },
     "a24i": {
       "query": "Xiaomi Monitor A24i 23,8",
@@ -389,7 +371,8 @@
           "retailer": "cybertek",
           "url": "https://www.cybertek.fr/ecran-pc/xiaomi-monitor-a24i-23-8-fhd-100hz-ips-6ms-150893.aspx"
         }
-      ]
+      ],
+      "fiche_url": "https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/"
     },
     "bras_onkron": {
       "query": "ONKRON G160 support double écran blanc",
@@ -454,7 +437,8 @@
           "link_only": true
         }
       ],
-      "min_sources": 1
+      "min_sources": 1,
+      "fiche_url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995"
     },
     "lampe": {
       "query": "Xiaomi Mi LED Desk Lamp 1S",
@@ -482,42 +466,16 @@
         }
       ]
     },
-    "karlby": {
+    "bureau": {
       "match": [
-        "karlby"
+        "utespelare"
       ],
       "min_sources": 1,
       "discover": false,
       "sources": [
         {
           "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-70335189/"
-        }
-      ]
-    },
-    "alex1": {
-      "match": [
-        "alex"
-      ],
-      "min_sources": 1,
-      "discover": false,
-      "sources": [
-        {
-          "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-50563752/"
-        }
-      ]
-    },
-    "alex2": {
-      "match": [
-        "alex"
-      ],
-      "min_sources": 1,
-      "discover": false,
-      "sources": [
-        {
-          "retailer": "ikea",
-          "url": "https://www.ikea.com/fr/fr/p/-79628017/"
+          "url": "https://www.ikea.com/fr/fr/p/-10571532/"
         }
       ]
     },
@@ -534,63 +492,21 @@
         }
       ]
     },
-    "foret": {
-      "match": [
-        "dexter",
-        "10|10mm"
-      ],
-      "min_sources": 2,
-      "discover": false,
-      "qty": 1,
-      "sources": [
-        {
-          "retailer": "leroymerlin",
-          "url": "https://www.leroymerlin.fr/v3/p/produits/foret-bois-diam-10-mm-dexter-e1401645288"
-        }
-      ],
-      "query": "Dexter foret hélicoïdal bois 10 mm 85 mm",
-      "exclude": [
-        "250|160|155|pro|set|kit|coffret"
-      ],
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
-    "scie_cloche": {
-      "sources": [],
-      "query": "Wolfcraft 5484000 scie cloche bimétal 60 mm",
-      "match": [
-        "wolfcraft",
-        "60|60mm"
-      ],
-      "exclude": [
-        "kit|coffret|set|jeu|lot",
-        "50|65|68|diamant"
-      ],
-      "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
-    "passe_cable": {
-      "sources": [],
-      "query": "LouMaxx passe-câbles bureau blanc lot de 2 60 mm",
-      "match": [
-        "loumaxx",
-        "blanc|white"
-      ],
-      "exclude": [
-        "8|huit|noir|black"
-      ],
-      "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
-    },
     "velcro": {
       "sources": [],
-      "query": "AIRUEEK scratch serre-câble 10 m x 20 mm",
+      "query": "Velcro One-Wrap bande blanche 10 mm 5 m",
       "match": [
-        "airueek",
-        "10 m|10m|10 metres"
+        "one.?wrap",
+        "10 ?mm",
+        "5 ?m"
       ],
-      "exclude": [],
+      "exclude": [
+        "noir|black",
+        "20 ?mm",
+        "25 ?m|10 ?m\\b"
+      ],
       "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
+      "reference": "Velcro One-Wrap blanc 10 mm × 5 m, confirmé par Antoni le 10/12/2026 (remplace l'AIRUEEK du 21/10/2026)."
     },
     "clips_3m": {
       "sources": [],
@@ -605,18 +521,34 @@
       "qty": 1,
       "reference": "Produit de référence validé par Antoni le 21/10/2026."
     },
-    "visserie": {
-      "sources": [],
-      "query": "Essdrive vis bois tête fraisée 4x30 200 pièces",
+    "os": {
       "match": [
-        "essdrive",
-        "4x30|4 0x30|4 x 30"
+        "windows 11",
+        "pro"
       ],
       "exclude": [
-        "inox"
+        "famille|home",
+        "mise a jour|upgrade",
+        "serveur|server",
+        "education|enterprise|entreprise",
+        "licence 2|lot de|x2|2x"
       ],
       "qty": 1,
-      "reference": "Produit de référence validé par Antoni le 21/10/2026."
+      "min_sources": 2,
+      "discover": false,
+      "query": "Windows 11 Pro licence OEM 64 bits",
+      "sources": []
+    },
+    "support_msi": {
+      "match": [
+        "otuiaim"
+      ],
+      "exclude": [],
+      "qty": 1,
+      "min_sources": 1,
+      "discover": false,
+      "query": "otuiaim support rangement sous bureau acier 3 pièces",
+      "sources": []
     }
   }
 }
