@@ -1031,11 +1031,10 @@ body.has-send-bar .toast { bottom: 84px; }
 .buy-edit.tonal { background: var(--primary-container); border-color: transparent; }
 .buy-edit.text-btn { border-color: transparent; padding: 0 var(--esp-12); }
 .buy-cancel { border-color: transparent; padding: 0 var(--esp-16); }   /* texte : action secondaire */
-.segmented { display: inline-flex; flex-wrap: nowrap; gap: 0; max-width: 100%; }
+.segmented { display: flex; flex-wrap: nowrap; gap: var(--esp-8); max-width: 100%; }
 .segmented .local-btn.seg { padding: 0 var(--esp-14); min-width: 0; white-space: nowrap; }
-.segmented .local-btn.seg { border-radius: 0; margin-left: calc(-1 * var(--esp-1)); }
-.segmented .local-btn.seg:first-child { border-radius: var(--shape-full) 0 0 var(--shape-full); margin-left: 0; }
-.segmented .local-btn.seg:last-child { border-radius: 0 var(--shape-full) var(--shape-full) 0; }
+.segmented .local-btn.seg { flex: 1 1 0; background: var(--primary-container); border-color: transparent; }   /* trois pastilles séparées, de même largeur, au lieu d'un bloc soudé */
+.segmented .local-btn.seg[aria-checked="true"] { background: var(--primary); color: var(--on-accent); }
 .segmented .local-btn.seg[aria-checked="true"]::before { content: ""; width: 18px; height: 18px; margin-right: var(--esp-6); background: currentColor; -webkit-mask: var(--m-check) center / contain no-repeat; mask: var(--m-check) center / contain no-repeat; }
 @media (max-width: 599px) {
   .timeline-detail { display: none; }

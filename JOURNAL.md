@@ -337,3 +337,8 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Historique n'a pas changé : ses graphiques et son tableau de chaleur portent déjà leurs propres couleurs, les remettre à plat aurait demandé de la logique, hors périmètre d'un lot de style.
 - Un débordement à 320 px, vu échouer, venait des lignes de grille qui refusaient de descendre sous leur contenu : `grid-template-columns: minmax(0, 1fr)` sur les quatre conteneurs en grille (Matériel, Achats, Workflow, Risques).
 
+### Refonte « bento », lot 5 : Réglages — 23/12/2026
+
+- Réglages avait déjà pris le style des cartes par les jetons du lot 1. Reste le sélecteur de thème (et celui de l'affichage de l'historique) : trois pastilles séparées de même largeur au lieu d'un bloc soudé ; la pastille choisie en accent plein.
+- Fin de la refonte : les cinq lots sont fusionnés. Non fait volontairement : la maquette desktop (déduite au code, au choix d'Antoni), l'écran Historique (graphiques) et les badges en lettres (icônes Material gardées).
+
