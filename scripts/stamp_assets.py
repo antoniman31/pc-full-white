@@ -8,6 +8,9 @@ l'empreinte du fichier : il change quand le fichier change, et seulement alors.
     python3 scripts/stamp_assets.py            écrit les numéros dans index.html
     python3 scripts/stamp_assets.py --check    échoue si index.html n'est pas à jour (CI)
 
+Il écrit aussi, dans site/sw.js, la liste des fichiers que l'application garde pour s'ouvrir hors ligne et une empreinte
+de l'ensemble : quand un fichier change, le cache de l'ancienne version est jeté et refait.
+
 La politique de sécurité du contenu (balise <meta http-equiv="Content-Security-Policy">) n'autorise que les
 scripts du site et le petit script du <head> (thème posé avant le premier rendu), désigné par son empreinte
 SHA-256. Modifier ce script change son empreinte : ce programme la remet à jour dans la politique.
@@ -15,6 +18,7 @@ SHA-256. Modifier ce script change son empreinte : ce programme la remet à jour
 
 import base64
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -26,8 +30,37 @@ ASSETS = {
 }
 
 
+SW_BLOCK = re.compile(r"(// >>> généré par scripts/stamp_assets\.py\n).*?(// <<< fin généré)", re.S)
+# gardé hors ligne en plus de style.css et app.js ; les dossiers sont lus tels quels (tout fichier du dossier compte)
+SW_FICHIERS = ["manifest.webmanifest", "favicon.svg", "airflow-antec-c8.webp"]
+SW_DOSSIERS = {"icons": ".png", "fonts": ".woff2", "logo": ".png"}
+
+
 def digest(name: str) -> str:
     return hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:10]
+
+
+def precache(stamped_html: str) -> list[str]:
+    """Adresses relatives à site/, dans l'ordre : la page, puis les fichiers numérotés, puis le reste."""
+    urls = ["./", f"style.css?v={digest('style.css')}", f"app.js?v={digest('app.js')}", *SW_FICHIERS]
+    for dossier, ext in SW_DOSSIERS.items():
+        urls += sorted(f"{dossier}/{f.name}" for f in (SITE / dossier).iterdir() if f.suffix == ext)
+    return urls
+
+
+def sw_stamped(sw: str, stamped_html: str) -> str:
+    """Remplace le bloc généré de sw.js. L'empreinte couvre la page et chaque fichier gardé : un seul octet de
+    différence change le nom du cache, donc l'ancien est jeté à l'activation."""
+    urls = precache(stamped_html)
+    empreintes = [hashlib.sha256(stamped_html.encode("utf-8")).hexdigest()[:10]]
+    empreintes += [digest(u.split("?")[0]) for u in urls[1:]]
+    version = hashlib.sha256(("\n".join(f"{u}:{e}" for u, e in zip(urls, empreintes))).encode()).hexdigest()[:10]
+    liste = ",\n".join(f"  {json.dumps(u)}" for u in urls)
+    bloc = f"\\g<1>const VERSION = {json.dumps(version)};\nconst PRECACHE = [\n{liste},\n];\n\\g<2>"
+    new, n = SW_BLOCK.subn(bloc, sw)
+    if n != 1:
+        raise SystemExit("sw.js : le bloc « généré par scripts/stamp_assets.py » doit apparaître une seule fois")
+    return new
 
 
 def inline_script_hash(html: str) -> str:
@@ -50,18 +83,20 @@ def stamped(html: str) -> str:
 
 
 def main(argv: list[str]) -> int:
-    index = SITE / "index.html"
-    html = index.read_text(encoding="utf-8")
-    new = stamped(html)
+    index, sw_fichier = SITE / "index.html", SITE / "sw.js"
+    html, sw = index.read_text(encoding="utf-8"), sw_fichier.read_text(encoding="utf-8")
+    new_html = stamped(html)
+    new_sw = sw_stamped(sw, new_html)
     if "--check" in argv:
-        if new != html:
-            print("site/index.html n'est pas à jour : lance `python3 scripts/stamp_assets.py` et commite le résultat.")
+        if new_html != html or new_sw != sw:
+            print("site/index.html ou site/sw.js n'est pas à jour : lance `python3 scripts/stamp_assets.py` et commite le résultat.")
             return 1
-        print("OK : numéros de version de style.css et app.js à jour.")
+        print("OK : numéros de version de style.css et app.js, et liste de sw.js, à jour.")
         return 0
-    if new != html:
-        index.write_text(new, encoding="utf-8")
-        print("site/index.html mis à jour.")
+    if new_html != html or new_sw != sw:
+        index.write_text(new_html, encoding="utf-8")
+        sw_fichier.write_text(new_sw, encoding="utf-8")
+        print("site/index.html et site/sw.js mis à jour.")
     else:
         print("Déjà à jour.")
     return 0

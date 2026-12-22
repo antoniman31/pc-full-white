@@ -5,6 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+Lh8lndmGnOsJkwuDn2KVQWHCNmwzkAsvDnRYdwcrzs='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>PC Full White — AntoniMan31</title>
 <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light dark">
@@ -21,7 +23,7 @@
     if (pcfwTheme === "light" || pcfwTheme === "dark") document.documentElement.dataset.theme = pcfwTheme;
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=fd95a8d9e1">
+<link rel="stylesheet" href="style.css?v=4cfd609aa1">
 </head>
 <body>
 <svg class="reserve-icones" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -128,6 +130,10 @@
 <main class="shell" id="contenu" tabindex="-1">
   <h1 class="sr-only">PC Full White : suivi du budget et du montage</h1>
   <div class="sr-only" id="buy-live" role="status" aria-live="polite"></div>
+  <div class="hors-ligne" id="hors-ligne" role="status" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+    <p id="hors-ligne-texte"></p>
+  </div>
   <div class="load-error" id="load-error" role="alert" hidden>
     <p><strong>Impossible de charger les prix.</strong> Vérifie ta connexion, puis réessaie. Tes achats saisis sur cet appareil ne sont pas perdus.</p>
     <button type="button" class="buy-save" id="load-retry">Réessayer</button>
@@ -377,6 +383,12 @@
       <div class="releve-run" id="releve-run"></div>
     </div>
 
+    <div class="card card-pad mb-24" id="pwa-card">
+      <h2 class="section-title sub"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg> Application</h2>
+      <p class="section-note mt-6 mb-12" id="pwa-etat" aria-live="polite"></p>
+      <button type="button" id="pwa-install" class="local-btn" hidden>Installer l'application</button>
+    </div>
+
     <div class="card card-pad mb-24">
       <h2 class="section-title sub"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Exporter le budget</h2>
       <p class="section-note mt-6 mb-12">Tous les articles au format CSV, pour un tableur.</p>
@@ -428,6 +440,6 @@
 
 <div id="send-bar" class="send-bar" hidden></div>
 
-<script src="app.js?v=05907e8b39"></script>
+<script src="app.js?v=a705c64f87"></script>
 </body>
 </html>

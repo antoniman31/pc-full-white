@@ -26,6 +26,7 @@ navigateur ──► « Envoyer » ──► PR site-changes/… ─────
 - **Historique** : courbes par composant, carte thermique, budget total dans le temps.
 - **Workflow de montage** : 141 étapes à cocher, enregistrées sur l'appareil.
 - **Envoi des changements** vers le dépôt par Pull Request, et **lancement d'un relevé** depuis Réglages.
+- **Application installable** : s'installe sur le S26 ou le PC, s'ouvre en plein écran et, sans réseau, affiche la page avec les derniers prix lus et un bandeau qui le dit.
 - **Trois thèmes** (Auto, Clair, Sombre noir pur pour OLED), impression en clair, export CSV.
 
 ## Utiliser le site
@@ -35,6 +36,8 @@ navigateur ──► « Envoyer » ──► PR site-changes/… ─────
 **Thèmes.** Réglages ou icône en haut de page. En Auto, le thème suit le système. L'impression repasse toujours en clair.
 
 **Vérification d'un prix.** Sous chaque prix, le site dit ce que le dernier relevé a pu faire : « vérifié le 08/12 », ou une alerte ambre « non confirmé » / « sans réponse » (la raison est dans la carte dépliée), ou « estimation, non suivie » pour un article sans source. Tant qu'un article n'a pas d'état (avant le premier relevé qui l'écrit), la mention se déduit des offres : alerte si le prix a plus de 7 jours ou repose sur une seule boutique (IKEA, seul vendeur de ses produits, est exclu de cette règle).
+
+**Installer l'application.** Réglages › Application : le bouton « Installer » n'apparaît que quand le navigateur propose l'installation (Chrome sur Android et sur PC) ; sinon, menu ⋮ › « Installer l'application ». Le premier chargement doit se faire en ligne. Sans réseau, la page et les prix viennent du cache de `sw.js` et un bandeau donne la date des prix ; dès que le réseau revient, ce sont les prix du serveur qui s'affichent. L'envoi des changements et le lancement d'un relevé (API GitHub) exigent le réseau.
 
 **Envoyer ses changements.** Achats, prix saisis, produits modifiés, articles ajoutés ou supprimés :
 1. Dans Réglages, colle un **token GitHub fine-grained** limité à ce dépôt : *Contents*, *Pull requests* et *Actions* en écriture, 90 jours maximum. Il reste dans ce navigateur ; « Oublier le token » l'efface.
@@ -94,13 +97,17 @@ pc-full-white/
 │   ├── index.html           # page unique, sprite d'icônes, politique de sécurité
 │   ├── style.css            # design system Full White (Material 3)
 │   ├── app.js               # génère tout depuis prices.json
+│   ├── sw.js                # service worker : page et prix gardés pour l'ouverture sans réseau
+│   ├── manifest.webmanifest # nom, couleurs et icônes de l'application installée
+│   ├── icons/               # icônes PNG (ventilo ARGB), refaites par scripts/icones_pwa.mjs
 │   └── fonts/               # polices auto-hébergées
 ├── scraper/                 # relevé : update_prices.py, sources.json, retailers.json,
 │   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes / specs
 ├── scripts/
 │   ├── check_prices.py      # recalcule les totaux, refuse un JSON incohérent
 │   ├── apply_changes.py     # applique changes.json à prices.json
-│   └── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité
+│   ├── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité + liste de sw.js
+│   └── icones_pwa.mjs       # redessine les icônes de l'application (à lancer seulement si le dessin change)
 ├── tests/                   # Playwright (15 fichiers) ; unit/ : logique pure, sans navigateur
 ├── docs/                    # archive : anciens PDFs (Sauvegarde, LITE, Workflow)
 ├── .github/workflows/
@@ -139,7 +146,8 @@ npx playwright test                                # ~415 tests, environ 4 minut
 | `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 
 **Conventions.**
-- `stamp_assets.py` écrit `?v=<empreinte>` sur `style.css` et `app.js`, et l'empreinte du script du `<head>` dans la politique de sécurité. La CI échoue si tu l'oublies.
+- `stamp_assets.py` écrit `?v=<empreinte>` sur `style.css` et `app.js`, l'empreinte du script du `<head>` dans la politique de sécurité, et dans `sw.js` la liste des fichiers gardés hors ligne avec une empreinte de l'ensemble (elle nomme le cache : un fichier modifié fait jeter l'ancien). La CI échoue si tu l'oublies.
+- Les tests tournent avec les service workers bloqués (`playwright.config.mjs`), pour que le cache ne remplace pas les réponses simulées ; seul `tests/pwa.spec.mjs` les active.
 - Seuils d'écran autorisés : 599, 600, 839, 840, 1199, 1200 px (un test le vérifie). Texte courant 12 px minimum.
 - Les couleurs sont des tokens CSS avec `light-dark()` ; les données gardent des emojis (`prices.json`), traduits en pictogrammes par `EMOJI_ICON` dans `app.js`.
 - La logique testée sans navigateur est repérée par `// >>> logique pure` et `// <<< fin logique pure` dans `app.js`.
