@@ -94,7 +94,7 @@ Dans `JOURNAL.md`, avec leur date.
 ## Refonte « bento » (23/12/2026)
 
 - [x] Lot 1 : jetons de couleurs et de formes (clair et sombre).
-- [ ] Lot 2 : Budget (carte héros, tuiles teintées).
+- [x] Lot 2 : Budget (carte héros, tuiles teintées).
 - [ ] Lot 3 : Matériel et fiches techniques.
 - [ ] Lot 4 : Achats et Suivi (Historique, Workflow, Risques).
 - [ ] Lot 5 : Réglages.

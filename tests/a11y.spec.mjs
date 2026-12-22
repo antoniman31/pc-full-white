@@ -569,13 +569,15 @@ test.describe("thème sombre : fond de page noir pur pour écran OLED, cartes te
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect.poll(() => fond(page)).toBe("rgb(0, 0, 0)");
     // Depuis la refonte bento, une carte n'est plus noire : elle se détache du fond par sa teinte (--paper) et son contour.
-    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(17, 18, 28)");
+    expect(await page.locator(".fold > summary").first().evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(17, 18, 28)");
+    // La carte héros du Budget est l'accent plein (--primary en sombre : #9db1ff), pas une carte ordinaire.
+    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(157, 177, 255)");
     expect(await page.locator('meta[name="theme-color"]').getAttribute("content")).toBe("rgb(0, 0, 0)");
   });
 
   test("les cartes restent délimitées par un contour visible", async ({ page }) => {
     await attendreRendu(page);
-    const bord = await page.locator(".progress-card").evaluate(el => getComputedStyle(el).borderTopColor);
+    const bord = await page.locator(".fold > summary").first().evaluate(el => getComputedStyle(el).borderTopColor);
     expect(bord).not.toBe("rgb(0, 0, 0)");
   });
 
