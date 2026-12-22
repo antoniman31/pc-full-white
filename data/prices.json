@@ -660,6 +660,77 @@
         "date": "2026-12-16",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
+      },
+      "fiche": {
+        "source": "fiche d'un revendeur (1fodiscount) : pas de page Corsair trouvée pour ce modèle",
+        "manuelle": true,
+        "url": "https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-corsair-vengeance_16304.pdf",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Référence",
+                "CMH32GX5M2D6000Z38W"
+              ],
+              [
+                "Gamme",
+                "Corsair Vengeance RGB, blanc"
+              ],
+              [
+                "Capacité",
+                "32 Go (2 × 16 Go)"
+              ],
+              [
+                "Type",
+                "DDR5"
+              ]
+            ]
+          },
+          {
+            "titre": "Performances",
+            "lignes": [
+              [
+                "Vitesse",
+                "6000 MT/s"
+              ],
+              [
+                "Latences",
+                "CL38-48-48-96"
+              ],
+              [
+                "Tension",
+                "1,35 V"
+              ],
+              [
+                "Profils",
+                "AMD EXPO et Intel XMP"
+              ]
+            ]
+          },
+          {
+            "titre": "Boîtier et logiciel",
+            "lignes": [
+              [
+                "Dissipateur",
+                "Aluminium"
+              ],
+              [
+                "Éclairage",
+                "RGB, commandé par iCUE"
+              ],
+              [
+                "Compatibilité",
+                "Cartes AMD séries 600 et 800, Intel séries 600, 700 et 800"
+              ],
+              [
+                "À vérifier",
+                "Fiche d'un tiers, pas de Corsair : confirmer sur la boîte, notamment EXPO et la couleur"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -2843,7 +2914,70 @@
         "Écosystème": "SteelSeries GG / Sonar (EQ, préréglages) · pas de bridge SignalRGB"
       },
       "bought_date": "2026-10-21",
-      "vendor": "Fnac"
+      "vendor": "Fnac",
+      "fiche": {
+        "source": "SteelSeries (page Arctis Nova 1, intitulée « Black » : le blanc 1P n'a pas sa page)",
+        "manuelle": true,
+        "url": "https://steelseries.com/gaming-headsets/arctis-nova-1p",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Modèle",
+                "Arctis Nova 1P White (page lue : Arctis Nova 1 Black)"
+              ],
+              [
+                "Connexion",
+                "Filaire, jack 3,5 mm"
+              ],
+              [
+                "Compatibilité",
+                "PC, Mac, Chromebook, PS4/PS5, Xbox, Switch et consoles portables, mobile, VR"
+              ],
+              [
+                "Poids",
+                "253 g dans le texte, 236 g dans une légende d'image : la page donne les deux"
+              ]
+            ]
+          },
+          {
+            "titre": "Micro et commandes",
+            "lignes": [
+              [
+                "Micro",
+                "ClearCast Gen 2, entièrement rétractable, antibruit"
+              ],
+              [
+                "Commandes",
+                "Volume et coupure du micro intégrés"
+              ]
+            ]
+          },
+          {
+            "titre": "Confort et logiciel",
+            "lignes": [
+              [
+                "Arceau",
+                "Réglage en 4 points"
+              ],
+              [
+                "Coussinets",
+                "AirWeave Memory Foam ; oreillettes pivotantes"
+              ],
+              [
+                "Logiciel",
+                "SteelSeries GG / Sonar (X-Ray Hearing), Engine"
+              ],
+              [
+                "Non donné par la page",
+                "Impédance, sensibilité, réponse en fréquence, taille des pilotes, longueur du câble"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "rallonge_jack",
@@ -3113,7 +3247,86 @@
       "name": "Souris Aerox 3 Wireless Ghost",
       "price": 50,
       "status": "bought",
-      "note": "68g · blanc translucide · 2.4GHz + BT"
+      "note": "68g · blanc translucide · 2.4GHz + BT",
+      "fiche": {
+        "source": "SteelSeries (page Aerox 3 Wireless, édition Onyx noire : la Ghost blanche n'a pas sa page)",
+        "manuelle": true,
+        "url": "https://steelseries.com/gaming-mice/aerox-3",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Modèle",
+                "Aerox 3 Wireless (page lue : édition Onyx ; la tienne est la Ghost, blanche)"
+              ],
+              [
+                "Poids",
+                "68 g"
+              ],
+              [
+                "Longueur",
+                "120,55 mm"
+              ],
+              [
+                "Largeur maximale",
+                "67,03 mm"
+              ],
+              [
+                "Largeur au niveau de la molette",
+                "57,91 mm"
+              ]
+            ]
+          },
+          {
+            "titre": "Capteur et boutons",
+            "lignes": [
+              [
+                "Capteur",
+                "TrueMove Air, optique, 18 000 DPI, 400 IPS, 40 G"
+              ],
+              [
+                "Interrupteurs",
+                "Golden Micro IP54, 80 millions de clics"
+              ],
+              [
+                "Étanchéité",
+                "IP54 (AquaBarrier)"
+              ],
+              [
+                "Patins",
+                "PTFE 100 % « Virgin Grade »"
+              ],
+              [
+                "Éclairage",
+                "RGB, 3 zones"
+              ]
+            ]
+          },
+          {
+            "titre": "Connexion et batterie",
+            "lignes": [
+              [
+                "Sans fil",
+                "2,4 GHz (Quantum 2.0) et Bluetooth 5.0"
+              ],
+              [
+                "Filaire",
+                "USB-C vers USB"
+              ],
+              [
+                "Autonomie",
+                "200 h annoncées (mode de connexion non précisé sur la page)"
+              ],
+              [
+                "À vérifier",
+                "Capteur et autonomie en 2,4 GHz varient selon l'édition (2022 ou Gen 2) : lire la boîte"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "manette",
@@ -3121,7 +3334,62 @@
       "name": "Manette Xbox Design Lab",
       "price": 75,
       "status": "bought",
-      "note": "Blanc/bleu · Xbox + BT + USB-C"
+      "note": "Blanc/bleu · Xbox + BT + USB-C",
+      "fiche": {
+        "source": "Microsoft (page de la manette sans fil Xbox standard : le Xbox Design Lab n'a pas sa fiche)",
+        "manuelle": true,
+        "url": "https://www.xbox.com/fr-FR/accessories/controllers/xbox-wireless-controller",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Connexion",
+            "lignes": [
+              [
+                "Consoles",
+                "Technologie sans fil Xbox"
+              ],
+              [
+                "PC, tablettes, mobiles",
+                "Bluetooth (Windows 10/11, iOS, Android)"
+              ],
+              [
+                "Compatible avec",
+                "Xbox Series X, Xbox Series S, Xbox One, Windows 10/11, Android et iOS"
+              ],
+              [
+                "Casque",
+                "Prise jack 3,5 mm pour casque stéréo"
+              ]
+            ]
+          },
+          {
+            "titre": "Alimentation",
+            "lignes": [
+              [
+                "Batterie",
+                "Piles AA, jusqu'à 40 h d'autonomie (varie selon l'usage)"
+              ],
+              [
+                "USB-C",
+                "Un câble USB-C compatible, vendu séparément, est requis pour l'application Accessoires Xbox sous Windows"
+              ],
+              [
+                "Port d'extension",
+                "Toutes les versions de la manette n'en ont pas"
+              ]
+            ]
+          },
+          {
+            "titre": "Non donné par la page",
+            "lignes": [
+              [
+                "Poids et dimensions",
+                "Non indiqués ; la page décrit la manette standard, pas les couleurs du Design Lab"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "playmat",
@@ -3167,6 +3435,110 @@
       "verif": {
         "date": "2026-12-16",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "IKEA France (fiche produit)",
+        "url": "https://www.ikea.com/fr/fr/p/-10571532/",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Nom",
+                "UTESPELARE Bureau gamer, décor frêne/gris, 160x80 cm"
+              ],
+              [
+                "Référence",
+                "105.715.32"
+              ],
+              [
+                "Fabricant",
+                "IKEA of Sweden AB"
+              ],
+              [
+                "Designer",
+                "Jon Karlsson"
+              ]
+            ]
+          },
+          {
+            "titre": "Dimensions",
+            "lignes": [
+              [
+                "Largeur",
+                "160 cm"
+              ],
+              [
+                "Profondeur",
+                "80 cm"
+              ],
+              [
+                "Hauteur",
+                "68 à 78 cm (réglage manuel des pieds, 6 niveaux)"
+              ],
+              [
+                "Charge maximale",
+                "50 kg"
+              ]
+            ]
+          },
+          {
+            "titre": "Matériaux",
+            "lignes": [
+              [
+                "Plateau",
+                "Panneau de particules, feuille de mélamine, polycarbonate/plastique ABS"
+              ],
+              [
+                "Filet et cadre",
+                "Acier, revêtement époxy/polyester (poudre)"
+              ],
+              [
+                "Gaine de câbles",
+                "100 % polyester (100 % recyclé)"
+              ],
+              [
+                "Embout",
+                "Polypropylène"
+              ]
+            ]
+          },
+          {
+            "titre": "Aménagement",
+            "lignes": [
+              [
+                "Plateau",
+                "Réversible : côté découpe face à soi pour soulager avant-bras et poignets, ou côté découpe en passe-câbles"
+              ],
+              [
+                "Filet à l'arrière",
+                "Laisse circuler l'air ; peut supporter un bras pour écran PC"
+              ],
+              [
+                "Câbles",
+                "Passe-câbles sous le plateau"
+              ],
+              [
+                "Norme",
+                "Testé selon EN 527-2 (stabilité, durabilité, sécurité)"
+              ]
+            ]
+          },
+          {
+            "titre": "Emballage",
+            "lignes": [
+              [
+                "Colis",
+                "1 colis : 61 × 9 × 165 cm"
+              ],
+              [
+                "Poids",
+                "30,50 kg"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -3187,6 +3559,143 @@
       "verif": {
         "date": "2026-12-16",
         "etat": "verifie"
+      },
+      "fiche": {
+        "source": "IKEA France (fiche produit)",
+        "url": "https://www.ikea.com/fr/fr/p/-90571528/",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Nom",
+                "MATCHSPEL Chaise gaming, Bomstad gris clair"
+              ],
+              [
+                "Référence",
+                "905.715.28"
+              ],
+              [
+                "Fabricant",
+                "IKEA of Sweden AB"
+              ],
+              [
+                "Designer",
+                "Jon Karlsson"
+              ]
+            ]
+          },
+          {
+            "titre": "Dimensions",
+            "lignes": [
+              [
+                "Largeur",
+                "66 cm"
+              ],
+              [
+                "Profondeur",
+                "66 cm"
+              ],
+              [
+                "Hauteur",
+                "120 à 132 cm"
+              ],
+              [
+                "Assise (largeur × profondeur)",
+                "54 × 48 cm"
+              ],
+              [
+                "Hauteur d'assise",
+                "47 à 59 cm"
+              ],
+              [
+                "Testé pour",
+                "110 kg"
+              ]
+            ]
+          },
+          {
+            "titre": "Réglages",
+            "lignes": [
+              [
+                "Hauteur d'assise",
+                "Réglable"
+              ],
+              [
+                "Appui-tête",
+                "Réglable"
+              ],
+              [
+                "Accoudoirs",
+                "Réglables en largeur et en hauteur (2D)"
+              ],
+              [
+                "Dossier",
+                "Soutien lombaire, résistance automatique selon le poids, inclinaison synchronisée verrouillable en 4 positions"
+              ],
+              [
+                "Sécurité",
+                "Roulettes verrouillées quand personne n'est assis"
+              ]
+            ]
+          },
+          {
+            "titre": "Matériaux",
+            "lignes": [
+              [
+                "Dossier",
+                "Filet 100 % polyester ; support en acier, revêtement époxy/polyester (poudre)"
+              ],
+              [
+                "Assise",
+                "Mousse polyuréthane 25 et 35 kg/m3 ; revêtement 52 % polyester, 30 % polyuréthane, 18 % coton ; structure en placage bois lamellé-collé"
+              ],
+              [
+                "Appui-tête",
+                "Polypropylène renforcé"
+              ],
+              [
+                "Embase",
+                "Étoile en aluminium, revêtement époxy/polyester (poudre)"
+              ],
+              [
+                "Tissu",
+                "100 % polyester (au moins 90 % recyclé)"
+              ]
+            ]
+          },
+          {
+            "titre": "Entretien",
+            "lignes": [
+              [
+                "Structure",
+                "Eau savonneuse, essuyer avec un chiffon propre"
+              ],
+              [
+                "Revêtement fixe",
+                "Passer l'aspirateur ; nettoyer avec un chiffon humidifié"
+              ]
+            ]
+          },
+          {
+            "titre": "Emballage et normes",
+            "lignes": [
+              [
+                "Colis",
+                "1 colis : 60 × 23 × 91 cm"
+              ],
+              [
+                "Poids",
+                "18,18 kg"
+              ],
+              [
+                "Normes",
+                "Testée selon EN 1335 et ANSI/BIFMA X5.1"
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -3224,6 +3733,73 @@
         "date": "2026-12-16",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
+      },
+      "fiche": {
+        "source": "Xiaomi (pages produit mi.com, versions globale et espagnole ; fermées aux robots, lues par recherche)",
+        "manuelle": true,
+        "url": "https://www.mi.com/global/product/mi-led-desk-lamp-1s/",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Éclairage",
+            "lignes": [
+              [
+                "Flux lumineux",
+                "Jusqu'à 520 lm"
+              ],
+              [
+                "Éclairement central",
+                "1 250 lux"
+              ],
+              [
+                "Température de couleur",
+                "2 600 à 5 000 K"
+              ],
+              [
+                "Indice de rendu des couleurs",
+                "Ra 90"
+              ],
+              [
+                "Durée de vie",
+                "Environ 25 000 h"
+              ]
+            ]
+          },
+          {
+            "titre": "Alimentation et connexion",
+            "lignes": [
+              [
+                "Puissance",
+                "9 W (lampe et driver LED)"
+              ],
+              [
+                "Alimentation",
+                "220 à 240 V, 50/60 Hz"
+              ],
+              [
+                "Wi-Fi",
+                "802.11 b/g/n, 2,4 GHz"
+              ],
+              [
+                "Application",
+                "Android 4.4 ou iOS 9.0 et plus ; l'application Mi Home n'est pas citée par ces pages"
+              ]
+            ]
+          },
+          {
+            "titre": "Commandes",
+            "lignes": [
+              [
+                "Assistants",
+                "Apple HomeKit et Siri, Google Assistant, Alexa"
+              ],
+              [
+                "Sur la lampe",
+                "Molette de réglage de la luminosité et de la température de couleur"
+              ]
+            ]
+          }
+        ]
       }
     }
   ],
