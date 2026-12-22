@@ -419,3 +419,7 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Antoni ne veut pas de fiche pour ce qui est déjà acheté (Hagibis, rallonge, multiprise, tapis, JoyGeek) : il ne reste que le support MSI.
 - Cinq fiches ajoutées aux produits hors budget, saisies à la main avec la source dite dans chacune : onduleur APC BR1500G-FR, webcam Insta360 Link 2C, Divoom Timebox-Evo, Kensington VeriMark Desktop 2.0 et Flexbar. Elles viennent de recherches (revendeurs et presse autant que constructeurs), pas de pages lues en entier.
 
+### Support MSI laissé sans fiche — 22/12/2026
+
+- Antoni laisse le support de rangement MSI Pulse 17 sans fiche technique : la ligne de `RESTE-A-FAIRE.md` sur les fiches est cochée. Les points « à confirmer » qu'elle liste restent à lire au moment de l'achat ou sur les boîtes.
+
