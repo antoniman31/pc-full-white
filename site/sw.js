@@ -6,10 +6,10 @@
 // modifier à la main, la CI le vérifie.
 
 // >>> généré par scripts/stamp_assets.py
-const VERSION = "3a75d64d11";
+const VERSION = "f12295ad68";
 const PRECACHE = [
   "./",
-  "style.css?v=53e803f68f",
+  "style.css?v=9d1accc625",
   "app.js?v=a705c64f87",
   "manifest.webmanifest",
   "favicon.svg",
