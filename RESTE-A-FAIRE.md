@@ -61,8 +61,8 @@ Dernière mise à jour de cette section : 21/10/2026.
   prix **vérifié** passe dessous. Seul le GPU en a un (le plafond de 1 479 € de la veille GPU) :
   ajoute les tiens à la main dans `prices.json`.
 - [x] **Actions épinglées par SHA** + Dependabot mensuel (`.github/dependabot.yml`).
-- [x] ~~**PWA installable et hors ligne**~~ : abandonnée (16/11/2026, choix d'Antoni). Le site
-  se consulte en ligne ; l'installer n'apporterait rien avant l'achat.
+- [x] **PWA installable et hors ligne** : abandonnée le 16/11/2026, **reprise le 22/12/2026 à la demande d'Antoni** (icône : le ventilo
+  ARGB, anneau au spectre RGB). Manifeste, `sw.js`, bandeau hors ligne, carte « Application » dans Réglages.
 - [x] **Export / import des cases du workflow** (16/11/2026) : les cases cochées voyagent dans
   le fichier « Exporter » de Réglages, avec les changements. À l'import elles s'ajoutent à
   celles de l'appareil sans jamais en décocher ; un fichier d'avant reste valable.
@@ -84,3 +84,11 @@ Dernière mise à jour de cette section : 21/10/2026.
 ## Décisions prises
 
 Dans `JOURNAL.md`, avec leur date.
+
+## À vérifier sur le S26 ou le PC (PWA, 22/12/2026)
+
+- [ ] Après publication, ouvre le site en ligne une fois, puis Réglages › Application : la carte dit « Disponible sans réseau : oui, avec les prix du … ».
+- [ ] Chrome propose l'installation (bouton « Installer l'application » dans Réglages, ou menu ⋮) ; l'icône du ventilo apparaît sur l'écran d'accueil, ronde ou carrée sans être rognée.
+- [ ] Mode avion, puis ouvre l'application : la page s'affiche avec le bandeau « Hors ligne : les prix affichés datent du … ». Réseau remis : le bandeau disparaît après rechargement.
+- [ ] L'écran de lancement est noir ; en thème clair, note si le flash sombre te gêne (le manifeste ne peut fixer qu'une couleur).
+

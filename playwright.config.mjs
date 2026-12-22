@@ -16,6 +16,9 @@ export default defineConfig({
     // porte sur l'état final — et ça vérifie au passage la règle
     // prefers-reduced-motion.
     reducedMotion: "reduce",
+    // sw.js garde la page et les prix en cache : un test qui simule le réseau (page.route) verrait alors des
+    // réponses du cache à la place des siennes. Seul tests/pwa.spec.mjs le réactive, pour tester sw.js lui-même.
+    serviceWorkers: "block",
   },
   // Servi depuis la racine du dépôt, pas depuis site/ : app.js lit
   // ../data/prices.json, qui est hors de site/. C'est aussi ainsi que

@@ -291,3 +291,13 @@ Test : `tests/unit/couleurs.mjs` refuse un espacement en dur et un jeton absent 
 ### Liste « À faire par Antoni » — 21/12/2026
 
 Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
+
+### PWA installable et ouverte sans réseau — 22/12/2026
+
+- Antoni revient sur l'abandon du 16/11 (« l'installer n'apporterait rien avant l'achat ») : manifeste, icônes, service worker, bandeau hors ligne et carte « Application » dans Réglages.
+- Icône : le ventilo ARGB (variante D3 de la maquette, anneau au spectre RGB complet), dessinée par `scripts/icones_pwa.mjs` en trois PNG (192 et 512 « any » à coins arrondis et transparents, 512 « maskable » plein cadre à 90 % pour rester dans la zone sûre) plus l'icône d'iOS. Fond de lancement noir : le manifeste ne fixe qu'une couleur, un flash sombre est possible en thème clair.
+- `sw.js` : réseau d'abord pour la page et pour `data/prices.json` (3 s de patience, puis le cache sert pendant que le réseau finit en arrière-plan), cache d'abord pour les fichiers numérotés. Il ne touche jamais une requête vers un autre site (API GitHub). Les prix ont leur propre cache, jamais vidé par une mise à jour : c'est ce qui reste hors ligne. Une réponse servie du cache porte l'en-tête `x-pcfw-cache` : la page affiche alors le bandeau et la date des prix, au lieu de les faire passer pour ceux du jour.
+- `stamp_assets.py` écrit dans `sw.js` la liste des fichiers gardés et une empreinte de l'ensemble (nom du cache) ; `--check` en CI échoue si c'est périmé.
+- Tests : `tests/pwa.spec.mjs` (5), avec les service workers autorisés ; tous les autres tournent avec les service workers bloqués. Les trois tests qui touchent le comportement de la page (hors ligne, API GitHub, bouton Installer) ont été vus échouer sur l'ancien `app.js`.
+- Non testé : l'invite d'installation de Chrome (elle n'existe pas dans le navigateur de test ; seule la logique du bouton est simulée) et l'ouverture réelle sur le S26.
+

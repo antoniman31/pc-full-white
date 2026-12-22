@@ -975,6 +975,11 @@ body.has-send-bar { padding-bottom: 80px; }
 .load-error { margin: var(--esp-16) 0; padding: var(--esp-16); border: 1px solid var(--risk-red-line); background: var(--risk-red-pale); border-radius: var(--shape-m); }
 .load-error p { margin: 0 0 var(--esp-12); }
 .load-error[hidden] { display: none; }
+/* Bandeau « hors ligne » : pas une erreur (le site marche), donc la teinte d'information et non celle du risque. */
+.hors-ligne { display: flex; align-items: flex-start; gap: var(--esp-8); margin: var(--esp-16) 0; padding: var(--esp-12) var(--esp-16); border: 1px solid var(--outline-variant); background: var(--primary-container); border-radius: var(--shape-m); }
+.hors-ligne p { margin: 0; }
+.hors-ligne .ico { flex: none; margin-top: var(--esp-2); }
+.hors-ligne[hidden], .local-btn[hidden] { display: none; }
 body.is-loading .progress-amount .cur, body.is-loading .stat-tile .v { color: transparent; background: linear-gradient(90deg, var(--outline-variant) 25%, var(--surface-dim) 50%, var(--outline-variant) 75%) 0 0 / 200% 100%; border-radius: var(--shape-s); animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 35; display: flex; align-items: center; gap: var(--esp-4); width: max-content; max-width: min(calc(100vw - 32px), 560px); padding: var(--esp-4) var(--esp-4) var(--esp-4) var(--esp-16); border-radius: var(--shape-xs); background: var(--on-surface); color: var(--surface); box-shadow: var(--elev-2); font-size: var(--type-body-m); }
@@ -1007,7 +1012,7 @@ body.has-send-bar .toast { bottom: 84px; }
 .add-block .buy-form { margin-top: var(--esp-8); }
 .buy-edit[aria-pressed="true"] { background: var(--primary-container); border-color: var(--primary); }
 .buy-edit[aria-pressed="true"]::before { content: ""; width: 18px; height: 18px; margin-right: var(--esp-6); background: currentColor; -webkit-mask: var(--m-check) center / contain no-repeat; mask: var(--m-check) center / contain no-repeat; }
-@media print { .toast, .mini-summary, .load-error { display: none; } .fold > summary::after { content: none; } }
+@media print { .toast, .mini-summary, .load-error, .hors-ligne { display: none; } .fold > summary::after { content: none; } }
 
 /* Hiérarchie des boutons (Material 3) : plein > tonal > contour > texte ; puce de filtre ; boutons segmentés. */
 .buy-edit.tonal { background: var(--primary-container); border-color: transparent; }

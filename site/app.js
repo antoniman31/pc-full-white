@@ -51,6 +51,7 @@ const rowIcon = (nom, cls = "") => `<span class="row-ico ${cls}" aria-hidden="tr
 
 const state = {
   data: null,       // ce qui s'affiche : prices.json + les achats saisis sur cet appareil
+  depuisCache: false, // ces prix viennent du cache de sw.js (hors ligne) et non du serveur
   base: null,       // prices.json tel que publié
   overlay: { version: 1, items: Object.create(null), added: [] }, // changements saisis ici (voir cleanOverlay)
   editing: null,    // id de l'article dont le formulaire d'achat est ouvert
@@ -112,11 +113,13 @@ async function loadPrices() {
   try {
     const res = await fetch("../data/prices.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    state.depuisCache = res.headers.get("x-pcfw-cache") === "1";     // en-tête posé par sw.js sur une réponse du cache
     return await res.json();
   } catch (e) {
     // fallback : chemin relatif alternatif si servi depuis /site directement
     const res2 = await fetch("data/prices.json", { cache: "no-store" });
     if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+    state.depuisCache = res2.headers.get("x-pcfw-cache") === "1";
     return await res2.json();
   }
 }
@@ -143,6 +146,7 @@ async function boot() {
   }
   state.data = buildView(state.base, state.overlay);
   renderAll();
+  majHorsLigne();
   document.body.classList.remove("is-loading");
   if (booted) return;
   booted = true;
@@ -2461,4 +2465,70 @@ function wireTheme() {
   appliquer(courant);
 }
 
+// ---------------------------------------------------------------
+// Application installable et ouverte sans réseau (manifest.webmanifest, sw.js)
+// ---------------------------------------------------------------
+const PWA_DONNEES = "pcfw-donnees";   // même nom que dans sw.js : le cache où il garde les derniers prix
+const pwa = { invite: null, pret: false, dateCache: "", erreur: "" };
+
+// Bandeau : visible quand les prix viennent du cache ou que le navigateur se dit hors ligne.
+function majHorsLigne() {
+  const bandeau = document.getElementById("hors-ligne");
+  if (!bandeau || !state.base) return;
+  const hors = state.depuisCache || navigator.onLine === false;
+  bandeau.hidden = !hors;
+  if (hors) {
+    document.getElementById("hors-ligne-texte").textContent =
+      `Hors ligne : les prix affichés datent du ${formatDateFR(state.base.meta.last_verified)}. Ils se mettent à jour dès que le réseau revient.`;
+  }
+}
+
+function majApplication() {
+  const etat = document.getElementById("pwa-etat"), bouton = document.getElementById("pwa-install");
+  if (!etat || !bouton) return;
+  const installee = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  bouton.hidden = !pwa.invite || installee;
+  let texte;
+  if (!("serviceWorker" in navigator)) texte = "Ce navigateur ne sait pas ouvrir le site sans réseau.";
+  else if (pwa.erreur) texte = `L'ouverture sans réseau n'a pas pu se préparer (${pwa.erreur}). Recharge la page en ligne.`;
+  else if (!pwa.pret) texte = "Préparation de l'ouverture sans réseau…";
+  else texte = `Disponible sans réseau : oui, avec les prix du ${formatDateFR(pwa.dateCache)}.`;
+  etat.textContent = installee ? `Application installée. ${texte}` : texte;
+}
+
+// Ce que sw.js a vraiment gardé : on lit la date dans la copie du cache plutôt que de supposer qu'elle existe.
+async function lireCachePrix() {
+  const cache = await caches.open(PWA_DONNEES);
+  const copie = await cache.match(new URL("../data/prices.json", location.href));
+  const iso = copie ? (await copie.json())?.meta?.last_verified : "";
+  pwa.pret = typeof iso === "string" && /^\d{4}-\d{2}-\d{2}/.test(iso);
+  pwa.dateCache = pwa.pret ? iso : "";
+}
+
+function wireApplication() {
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();                       // le bouton de Réglages remplace la bannière du navigateur
+    pwa.invite = e;
+    majApplication();
+  });
+  window.addEventListener("appinstalled", () => { pwa.invite = null; majApplication(); });
+  document.getElementById("pwa-install").addEventListener("click", async () => {
+    const invite = pwa.invite;
+    if (!invite) return;
+    pwa.invite = null;                        // une invite ne sert qu'une fois
+    majApplication();
+    try { await invite.prompt(); await invite.userChoice; } catch { /* refus ou invite déjà utilisée : rien à corriger */ }
+  });
+  window.addEventListener("offline", majHorsLigne);
+  window.addEventListener("online", () => { if (state.depuisCache) boot(); else majHorsLigne(); });
+  majApplication();
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then(lireCachePrix)
+    .catch((e) => { pwa.erreur = e?.name || "erreur inconnue"; })
+    .finally(majApplication);
+}
+
+wireApplication();
 boot();
