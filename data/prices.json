@@ -14,7 +14,7 @@
     "last_run": {
       "date": "2026-12-16",
       "tracked": 23,
-      "verified": 18,
+      "verified": 17,
       "updated": 5,
       "searches": {
         "used": 13,
@@ -24,12 +24,12 @@
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5212.13,
-    "total_complete": 5633.31,
-    "margin_vs_prime": -12.13,
+    "remaining_to_buy": 5226.01,
+    "total_complete": 5647.19,
+    "margin_vs_prime": -26.01,
     "pc_total": 4270.24,
     "pc_margin": -495.24,
-    "mobilier_2026_total": 455.64,
+    "mobilier_2026_total": 469.52,
     "periph_2027_remaining": 4756.49
   },
   "pc_components": [
@@ -2622,12 +2622,6 @@
           "seen": "2026-12-08"
         },
         {
-          "retailer": "xiaomihomekenya.co.ke (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=productid:14902902443839570578,headlineOfferDocid:14902902443839570578,imageDocid:4089028035716252173,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 113.21,
-          "seen": "2026-12-08"
-        },
-        {
           "retailer": "DropReference (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=productid:5902404945649373046,headlineOfferDocid:5902404945649373046,imageDocid:4650658471639445045,rds:PC_12421892333285511351%7CPROD_PC_12421892333285511351,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 116,
@@ -3200,26 +3194,14 @@
       "icon": "💡",
       "name": "Lampe",
       "model": "Xiaomi Mi LED Desk Lamp 1S blanc · Ra 90 · HomeKit",
-      "price": 42.88,
+      "price": 56.76,
       "status": "to_buy",
       "note": "prix à reconfirmer",
       "offers": [
         {
-          "retailer": "xiaomihomekenya.co.ke (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=productid:18376458133464327078,headlineOfferDocid:18376458133464327078,imageDocid:17805383093057521162,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 42.88,
-          "seen": "2026-12-16"
-        },
-        {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:4067941824628577543,imageDocid:11137104577691948988,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,gpcid:1729153417917890984,mid:576462912436108612,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 56.76,
-          "seen": "2026-12-16"
-        },
-        {
-          "retailer": "Microless.com (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:12151132649336965901,productid:12190857535732354287,headlineOfferDocid:4065491420212194189,imageDocid:16024030947187098487,gpcid:1445396118821247272,mid:576462581481054562,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 67.98,
           "seen": "2026-12-16"
         },
         {
@@ -3240,7 +3222,8 @@
       ],
       "verif": {
         "date": "2026-12-16",
-        "etat": "verifie"
+        "etat": "a_confirmer",
+        "raison": "1 source valide sur 2 requises"
       }
     }
   ],
@@ -3819,7 +3802,7 @@
       "date": "2026-12-16",
       "label": "16/12",
       "pc_total": 4270,
-      "budget_total": 5633
+      "budget_total": 5647
     }
   ],
   "price_history_components": [
@@ -4108,7 +4091,7 @@
     {
       "label": "Lampe Xiaomi Mi LED Desk Lamp 1S blanc",
       "when": "Phase 0 · 2026",
-      "price": 42.88,
+      "price": 56.76,
       "refs": [
         "lampe"
       ]
