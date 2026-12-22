@@ -209,7 +209,7 @@ test("les éléments interactifs réagissent au survol par une couche d'état", 
 
 // --- Lot 3 : thème sombre ------------------------------------------------------
 const fond = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const CLAIR = "rgb(247, 249, 252)";   // --paper-off en clair
+const CLAIR = "rgb(243, 241, 251)";   // --paper-off en clair (refonte bento, 23/12/2026)
 const SOMBRE = "rgb(0, 0, 0)";        // noir pur (écran OLED) en sombre
 
 test.describe("thème sombre (préférence système)", () => {
@@ -559,16 +559,17 @@ test("les règles utilisent les rôles de surface Material 3, pas les anciens no
   expect(anciens, anciens.slice(0, 10).join(", ")).toEqual([]);
 });
 
-test.describe("thème sombre : noir pur pour écran OLED", () => {
+test.describe("thème sombre : fond de page noir pur pour écran OLED, cartes teintées", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => { try { localStorage.setItem("pcfw-theme", "dark"); } catch { /* ignoré */ } });
   });
 
-  test("le fond de page et des cartes est noir pur, la barre du navigateur aussi", async ({ page }) => {
+  test("le fond de page est noir pur, la barre du navigateur aussi, les cartes sont teintées", async ({ page }) => {
     await attendreRendu(page);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect.poll(() => fond(page)).toBe("rgb(0, 0, 0)");
-    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(0, 0, 0)");
+    // Depuis la refonte bento, une carte n'est plus noire : elle se détache du fond par sa teinte (--paper) et son contour.
+    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(17, 18, 28)");
     expect(await page.locator('meta[name="theme-color"]').getAttribute("content")).toBe("rgb(0, 0, 0)");
   });
 

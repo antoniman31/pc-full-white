@@ -100,13 +100,14 @@ test("tous les boutons visibles ont la forme pilule, 48 px de haut", async ({ pa
   expect(fautifs, fautifs.join("\n")).toEqual([]);
 });
 
-test("les cartes ont toutes le même arrondi (12 px) et la même marge intérieure", async ({ page }) => {
+// 24 px = --shape-m depuis la refonte bento (23/12/2026) ; avant, 12 px. Le contrôle reste : aucune carte ne s'écarte des autres.
+test("les cartes ont toutes le même arrondi (24 px) et la même marge intérieure", async ({ page }) => {
   const fautifs = [];
   for (const onglet of ["budget", "pc", "achats", "risques", "reglages"]) {
     await ouvrir(page, onglet);
     const r = await page.locator(".card, .progress-card, .stat-tile, .timeline-card, .since-visit, .crit-banner").evaluateAll((els) =>
       els.filter((e) => e.getBoundingClientRect().width > 0).map((e) => [e.className.split(" ")[0], getComputedStyle(e).borderTopLeftRadius]));
-    for (const [cls, rayon] of r) if (rayon !== "12px") fautifs.push(`${onglet} .${cls} : ${rayon}`);
+    for (const [cls, rayon] of r) if (rayon !== "24px") fautifs.push(`${onglet} .${cls} : ${rayon}`);
   }
   expect(fautifs, fautifs.join("\n")).toEqual([]);
   await page.setViewportSize({ width: 412, height: 900 });
