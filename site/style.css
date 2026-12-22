@@ -425,6 +425,17 @@ a { color: inherit; }
   border-radius: var(--shape-m);
 }
 .card-pad { padding: var(--card-pad); }
+/* Même langage que la carte du budget sur toutes les grandes cartes : liseré d'accent de 3 px en haut. Les conteneurs de
+   lignes (liste de risques, de produits, de boutiques) n'ont pas .card-pad : ils gardent leur filet seul, un liseré sur
+   chaque ligne ferait un sapin. */
+.card.card-pad, .phase-card, .since-visit, .crit-banner { position: relative; overflow: hidden; }
+.card.card-pad::before, .phase-card::before, .since-visit::before, .crit-banner::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--primary); }
+.crit-banner::before { background: var(--risk-red); }   /* un point critique garde le rouge */
+/* Première carte de l'onglet : filet bleu et dégradé discret, comme le héros du budget. */
+#panel-reglages > .card.card-pad:first-child, #panel-historique .grid-2 > .card.card-pad:first-child, #phase-list > .phase-card:first-child {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, var(--primary-container), var(--surface) 60%);
+}
 
 .item-icon { font-size: var(--icon-size); flex-shrink: 0; width: 22px; text-align: center; }
 .item-main { min-width: 0; display: grid; }
@@ -1093,7 +1104,8 @@ body.has-send-bar .toast { bottom: calc(140px + var(--bas-barre)); }
 @media print { .destinations { display: none; } body { padding: 0 !important; } }
 
 /* Titres de sous-sections et cellules mono : tailles de l'échelle, pas de style en ligne */
-.section-title.sub { font-size: var(--type-title-m); }
+.section-title.sub, .sub-title { display: flex; align-items: center; gap: var(--esp-8); font-family: var(--font-body); font-size: var(--type-label-m); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+.section-title.sub::before, .sub-title::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: var(--primary); flex: none; }   /* barre d'accent devant les titres de section, comme « À acheter » */
 .cell-mono { font-family: var(--font-mono); font-size: var(--type-body-s); }
 .tag { white-space: nowrap; flex-shrink: 0; }
 @media (max-width: 599px) { .timeline { margin-top: var(--esp-12); } }
