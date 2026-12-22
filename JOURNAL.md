@@ -324,3 +324,10 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Arrondi de la carte héros : 24 px comme les autres cartes (28 px dans la maquette), pour que le test de cohérence des arrondis continue de tenir sans exception.
 - Tests : le contrôle du thème sombre vérifie maintenant une carte ordinaire (`rgb(17, 18, 28)`) et la carte héros (accent `rgb(157, 177, 255)`). Un débordement à 840 px (tuiles sorties de la carte) corrigé par `min-width: 0` sur les tuiles.
 
+### Refonte « bento », lot 3 : Matériel et fiches — 23/12/2026
+
+- Chaque produit devient sa propre carte arrondie (au lieu d'un bloc rayé), avec un espace entre les cartes ; le conteneur `.item-cards` reste une `.card` transparente pour que la règle « toutes les cartes ont le même arrondi » tienne sans exception.
+- Icône de ligne passée de 36 à 48 px, dans un carré teinté (violet, vert une fois acheté) ; les icônes Material restent (choix d'Antoni), pas d'abréviations en lettres.
+- La fiche technique repliable s'affiche sur sa teinte violette. Contrastes vérifiés par axe-core sur tous les onglets.
+- Un échec isolé de `finitions.spec.mjs:36` (première colonne figée du tableau d'historique) sous charge de la suite complète ; il passe deux fois de suite seul et l'écran n'est pas touché par ce lot : relance, pas de cause trouvée à ce stade, à surveiller.
+
