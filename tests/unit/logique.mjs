@@ -3,14 +3,14 @@
 // fichier et exécutés dans un contexte vide. Lancer : node --test tests/unit/logique.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const src = readFileSync(new URL("../../site/app.js", import.meta.url), "utf-8");
 const blocs = [...src.matchAll(/\/\/ >>> logique pure[^\n]*\n([\s\S]*?)\n\/\/ <<< fin logique pure/g)].map((m) => m[1]);
 assert.ok(blocs.length >= 4, `blocs de logique pure trouvés : ${blocs.length}`);
 const L = vm.runInNewContext(
-  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic, tuilesDeFiche, nombresUnites, ecartsFiche })",
+  blocs.join("\n") + "\n({ round2, priceOK, priceOf, isLeft, sumLeft, sumBought, cleanOverlay, cleanChecklist, recomputeBudget, recomputeRecap, ITEM_SECTIONS, ghError, versionTexte, estDoubleClic, todayISO, horodatageParis, joursDepuis, tuilesDeFiche, nombresUnites, ecartsFiche })",
   {},
 );
 const BASE = JSON.parse(readFileSync(new URL("../../scraper/tests/fixtures/prices_baseline.json", import.meta.url), "utf-8"));
@@ -208,4 +208,36 @@ test("tuilesDeFiche : carte mère, disque dur et écrans Xiaomi (libellés fran�
   assert.deepEqual(json(L.tuilesDeFiche("cm", f([["Carte mère chipset", "AMD B850"], ["Socket de processeur (réceptable de processeur)", "Emplacement AM5"], ["Nombre d'emplacements M.2 (M)", "4"]]))).map(x => x.n), ["AMD B850", "Emplacement AM5", "4"]);
   assert.deepEqual(json(L.tuilesDeFiche("hdd", f([["Capacité", "5 To"], ["Cache", "128 Mo"], ["Vitesse de rotation", "5400 tr/min"]]))).map(x => x.n), ["5 To", "128 Mo", "5400 tr/min"]);
   for (const id of ["a24i", "gpro27qi"]) assert.deepEqual(json(L.tuilesDeFiche(id, f([["Refresh rate", "144Hz"], ["Resolution", "1920x1080"], ["Response time", "6ms"]]))).map(x => x.n), ["144Hz", "1920x1080", "6ms"]);
+});
+
+test("aujourd'hui est le jour de Paris, y compris les nuits de changement d'heure", () => {
+  assert.equal(L.todayISO(new Date("2026-12-31T23:30:00Z")), "2027-01-01");   // hiver, UTC+1
+  assert.equal(L.todayISO(new Date("2027-07-14T22:30:00Z")), "2027-07-15");   // été, UTC+2
+  assert.equal(L.todayISO(new Date("2027-03-27T22:59:00Z")), "2027-03-27");   // veille du passage à l'heure d'été
+  assert.equal(L.todayISO(new Date("2027-03-28T22:00:00Z")), "2027-03-29");
+  assert.equal(L.todayISO(new Date("2027-10-30T22:00:00Z")), "2027-10-31");   // nuit du retour à l'heure d'hiver
+  assert.equal(L.todayISO(new Date("2027-10-31T22:59:00Z")), "2027-10-31");
+  assert.equal(L.horodatageParis(new Date("2027-03-28T01:00:00Z")), "20270328030000");   // 2 h n'existe pas ce matin-là
+  assert.equal(L.horodatageParis(new Date("2026-12-31T23:00:00Z")), "20270101000000");   // minuit s'écrit 00, jamais 24
+});
+
+test("joursDepuis compte des jours de calendrier, sans dériver aux changements d'heure", () => {
+  assert.equal(L.joursDepuis("2027-03-27", new Date("2027-03-28T22:30:00Z")), 2);
+  assert.equal(L.joursDepuis("2027-10-30", new Date("2027-10-31T22:30:00Z")), 1);
+  assert.equal(L.joursDepuis("2026-12-31", new Date("2026-12-31T23:30:00Z")), 1);
+});
+
+test("aucune date affichée sans le fuseau de Paris, aucun jour lu dans le fuseau de l'appareil", () => {
+  assert.deepEqual(src.match(/\.get(?:FullYear|Month|Date|Day|Hours|Minutes)\(\)/g) ?? [], []);
+  const formats = src.split("\n").filter((l) => /Intl\.DateTimeFormat\(|toLocale(?:Date|Time)String\(|new Date\([^)]*\)\.toLocaleString\(/.test(l) && !l.includes("Europe/Paris"));
+  assert.deepEqual(formats, []);
+});
+
+test("la version est remplie à la publication : Jekyll allumé, en-tête vide, extensions coupées", () => {
+  // Un .nojekyll remis ou un en-tête perdu, et la page dirait « version inconnue » pour toujours sans que rien d'autre ne casse.
+  const racine = new URL("../../", import.meta.url);
+  assert.equal(existsSync(new URL(".nojekyll", racine)), false);
+  assert.match(readFileSync(new URL("site/version.json", racine), "utf-8"), /^---\n---\n.*site\.github\.build_revision.*site\.time/);
+  const conf = readFileSync(new URL("_config.yml", racine), "utf-8");
+  for (const ext of ["optional_front_matter", "readme_index", "relative_links"]) assert.match(conf, new RegExp(`^${ext}:\\n  enabled: false$`, "m"));
 });

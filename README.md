@@ -147,7 +147,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 ## Sécurité
 
 - **Token** : stocké dans le navigateur seulement, limité à ce dépôt, 90 jours maximum. Droits nécessaires : *Contents*, *Pull requests*, *Actions* (écriture).
-- **Politique de sécurité du contenu** (balise `<meta>`) : scripts du site uniquement, connexions limitées au site et à `api.github.com`. Aucune requête vers un tiers : polices auto-hébergées. `frame-ancestors` n'est pas prise en charge dans une balise meta, donc l'affichage dans une iframe n'est pas bloqué.
+- **Politique de sécurité du contenu** (balise `<meta>`) : scripts et styles du site uniquement (ni `<script>` ni `style="…"` ajoutés), connexions limitées au site et à `api.github.com`. Aucune requête vers un tiers : polices auto-hébergées. `frame-ancestors` n'est pas prise en charge dans une balise meta, donc l'affichage dans une iframe n'est pas bloqué.
 - **Branche `main`** : protège-la (PR obligatoire) pour que le token ne puisse rien y pousser directement.
 - **Actions épinglées par SHA**, mises à jour par Dependabot (mensuel).
 
@@ -156,6 +156,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 1. **Settings → Pages**, source **Deploy from a branch**.
 2. Branche `main`, dossier `/ (root)` : `index.html` à la racine redirige vers `site/`.
 3. Sauvegarder ; l'adresse apparaît après 1 à 2 minutes.
+4. Ne pas remettre de `.nojekyll` : c'est Jekyll qui remplit `site/version.json` (commit et date affichés dans Réglages › À propos).
 
 ## Crédits
 

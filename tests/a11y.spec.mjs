@@ -618,3 +618,23 @@ test("la bordure de focus ne change pas la forme des boutons", async ({ page }) 
   await tab.focus();
   expect(await tab.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe(avant);
 });
+
+test("les boutons radio répondent aux flèches et Tab n'entre que sur le choix coché", async ({ page }) => {
+  await page.goto("/site/");
+  await expect(page.locator("#progress-cur")).not.toHaveText("—", { timeout: 10_000 });
+  for (const [onglet, groupe] of [["reglages", '[role="radiogroup"][aria-label="Thème"]'], ["historique", "#hist-view"]]) {
+    await ouvrirOnglet(page, onglet);
+    const radios = page.locator(`${groupe} [role="radio"]`);
+    const n = await radios.count();
+    const etat = () => radios.evaluateAll(l => l.map(b => [b.getAttribute("aria-checked") === "true", b.tabIndex === 0, b === document.activeElement]));
+    await page.locator(`${groupe} [aria-checked="true"]`).focus();
+    const depart = (await etat()).findIndex(e => e[0]);
+    for (const [touche, pas] of [["ArrowRight", 1], ["ArrowDown", 1], ["ArrowLeft", -1], ["ArrowUp", -1], ["ArrowLeft", -1]]) {
+      const avant = (await etat()).findIndex(e => e[2]);
+      await page.keyboard.press(touche);
+      const attendu = (avant + pas + n) % n;
+      expect(await etat(), `${onglet}, ${touche}`).toEqual(Array.from({ length: n }, (_, i) => Array(3).fill(i === attendu)));
+    }
+    expect(depart).toBeGreaterThanOrEqual(0);
+  }
+});

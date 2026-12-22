@@ -245,3 +245,49 @@ Maquette choisie par Antoni : le meilleur de B (chiffres clés, sections repliab
 - Casque, souris, RAM : pas de fiche. SteelSeries n'a pas de tableau sur ses pages, Corsair répond 403, Currys et Newegg bloquent les robots, TechPowerUp demande un test anti-robot (non contourné). Les chiffres des extraits de recherche se contredisent (garantie 1 ou 2 ans, batterie 80 ou 200 h selon la génération) : rien n'est écrit tant qu'Antoni n'a pas collé la fiche.
 - Tests : `test_check_prices_fiche_saisie_a_la_main_avec_ou_sans_adresse` (Python, vu échouer avant) et « une fiche saisie à la main le dit » (navigateur, vu échouer avant).
 
+
+### Heure de Paris partout — 21/12/2026
+
+Audit du 21/12/2026 : « aujourd'hui » (date d'achat, noms des exports, âge des prix) suivait le fuseau de l'appareil, l'heure du dernier relevé aussi, et la branche d'envoi portait l'heure UTC. Tout passe par `todayISO`, `horodatageParis` et `joursDepuis` (heure de Paris, jours de calendrier) dans `site/app.js`. L'âge du relevé compte désormais des jours de calendrier : un relevé d'hier soir est « hier » dès le matin.
+
+Tests : 3 de plus dans `tests/unit/logique.mjs` (changements d'heure du 28/03 et du 31/10/2027, aucune date formatée sans le fuseau), vus échouer sur l'ancien code ; joués aussi en New York et Tokyo.
+
+### Version publiée sans interroger GitHub — 21/12/2026
+
+La page allait chercher la version dans l'API de GitHub, au clic sur « Voir la version » ; la règle commune « Interface » dit « aucune requête réseau ». GitHub Pages remplit maintenant `site/version.json` à la publication (commit et date), la page le lit chez elle et l'affiche d'office : le bouton disparaît. Pour cela `.nojekyll` est retiré et `_config.yml` coupe les trois extensions de GitHub qui transformeraient les `.md` en pages.
+
+Vérifié par une construction Jekyll locale : `version.json` rempli, tous les autres fichiers publiés identiques ; seuls `.claude`, `.github`, `.gitignore` et `_config.yml` ne sont plus en ligne. Les extensions coupées n'étaient pas installées localement : leur coupure suit la documentation, à confirmer sur le site publié. En local, sans Jekyll, la page dit « version inconnue ».
+
+### Plus aucun style en ligne — 21/12/2026
+
+La politique de sécurité autorisait encore `style-src 'unsafe-inline'`. Tous les `style="…"` d'`index.html` et de `app.js` sont passés en classes de `site/style.css`, et les largeurs calculées (barres) sont posées par le script (`data-largeur`, fonction `poser`). La politique est maintenant `style-src 'self'`.
+
+Rendu identique : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs, 190 474 éléments, aucun écart. `csp.spec.mjs` exige l'absence d'`unsafe-inline` et vérifie que chaque barre a sa largeur ; vu échouer sur l'ancien code. Les tests à texte agrandi posent la taille par le script : la politique refuse leur balise `<style>`.
+
+Relevé au passage : avec le Chromium complet (pas celui, sans fenêtre, de la CI), le test « aux deux bouts du groupe, rien ne se passe » échoue, sur l'ancien code aussi : le glissement vers la droite revient à l'onglet précédent de l'historique, sans doute par le « Retour » au glissement du navigateur. À regarder sur le S26.
+
+### Bord à bord et rail en paysage — 21/12/2026
+
+La page prend tout l'écran (`viewport-fit=cover`) et réserve ce que le système recouvre : caméra sur les côtés en paysage, barre de gestes en bas. Quatre jetons `--sur-haut`, `--sur-droite`, `--sur-bas`, `--sur-gauche` et `--bas-barre` servent à la barre du haut, à la navigation, à la barre d'envoi, au message et au schéma plein écran. Sans encoche, le rendu ne change pas (comparaison des styles calculés).
+
+Défaut trouvé par le nouveau test et corrigé : téléphone en paysage, « Réglages » tombait sous le bord de l'écran (400 à 464 px pour 412 px de haut). Sous 500 px de haut, le rail se resserre, et il défile s'il manque encore de la place.
+
+Test : `tests/zones-sures.spec.mjs`, encoches simulées par Chromium, vu échouer sur l'ancien code. Le vrai rendu reste à regarder sur le S26.
+
+### Boutons radio au clavier — 21/12/2026
+
+Thème et vue de l'historique : les flèches passent d'un choix à l'autre et l'appliquent, Tab n'entre que sur le choix coché (motif « radio group » de l'ARIA). Avant, un lecteur d'écran annonçait des boutons radio qui n'en avaient pas les touches.
+
+Test : `a11y.spec.mjs`, « les boutons radio répondent aux flèches… », vu échouer sur l'ancien code.
+
+### Espacements en jetons — 21/12/2026
+
+Marges, espacements intérieurs et écarts de `style.css` passent par 21 jetons `--esp-N` (336 valeurs remplacées). Au-delà de 32 px, ce sont des réserves de mise en page propres à un endroit (barres, rail) : elles restent écrites sur place.
+
+Rendu : style calculé de chaque élément comparé avant et après sur les 9 écrans et 3 largeurs (190 474 éléments), quatre passes. Deux sans écart ; deux avec un écart de quelques pixels, chacun à un seul endroit et absent des autres passes (courbe de l'historique, volets du budget en cours d'ouverture) : mesure prise trop tôt, pas un effet des jetons.
+
+Test : `tests/unit/couleurs.mjs` refuse un espacement en dur et un jeton absent ou mal nommé ; vu échouer sur l'ancien code.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.

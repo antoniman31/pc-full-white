@@ -6,6 +6,17 @@ Liste de travail courte, pas un journal. Dernière mise à jour : 10/12/2026.
 Le projet est un suivi de budget et de montage pour un achat en mai-juin 2027 :
 ne pas sur-construire.
 
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **Relire le relevé de prix du 16/12/2026** (PR #118), puis dire « go » ou « ferme ».
+- [ ] **S26, barre du bas et « Réglages »** : en portrait et en paysage, dans Chrome et depuis l'icône installée.
+- [ ] **S26, budget** : les barres sont remplies ; dans Matériel › PC, glisser vers la droite ne change pas d'onglet.
+- [ ] **S26 ou PC, Réglages › À propos** : pas de « version inconnue ».
+- [ ] **PC, clavier** : Réglages › Thème et Historique, avec Tab puis les flèches.
+- [ ] **Avant l'achat (mai-juin 2027)** : longueur du GPU dans le C8, carte mère, RAM et prix à reconfirmer (section suivante).
+
 ## Points ouverts sur la config
 
 - [ ] Carte mère ASUS ROG B850-A GAMING WIFI7 NEO : ~280 € vu sur Amazon (Azerty NL, vendeur tiers, 6 restants) le 21/10. À reconfirmer avant l'achat.
@@ -32,9 +43,10 @@ Dernière mise à jour de cette section : 21/10/2026.
 - [x] **Polices auto-hébergées** (`site/fonts/`) : plus aucune requête vers un tiers.
 - [x] **Signature AM.31** (25/11/2026, règle commune « Interface ») : Réglages se termine par « À propos », le logo AM.31 (bleu de marque ;
   double clic : bleu d'origine, puis retour), « Fait par
-  AntoniMan31/Claude Code » et un bouton « Voir la version » (dernier commit de `site/` lu sur GitHub, sans token, au clic
-  seulement). À vérifier sur le S26 ou le PC : le bouton, puis la ligne avec le commit et le jour.
+  AntoniMan31/Claude Code » et la version publiée (commit et jour), lue dans `site/version.json` que GitHub Pages remplit
+  (21/12/2026, plus de requête vers GitHub). À vérifier sur le site publié : la ligne n'affiche pas « version inconnue ».
 - [x] **Couleurs en jetons** (24/11/2026) : plus aucune couleur en dur dans `style.css`, gardé par `tests/unit/couleurs.mjs`.
+- [x] **Espacements en jetons** (21/12/2026) : `--esp-N` jusqu'à 32 px, gardé par `tests/unit/couleurs.mjs`.
 - [x] **Swipe entre onglets** : `onglets.spec.mjs` échoue en local sur le Chromium du conteneur cloud, mais passe en CI (vérifié sur #90, 24/11/2026) : rien à corriger dans le site.
 - [x] **Messages d'erreur GitHub** (24/11/2026) : forme « constat : action ». À vérifier : coller un token périmé dans Réglages.
 - [x] **Garde-fou du scraper** : `update-prices.yml` lance `check_prices.py` avant d'ouvrir
