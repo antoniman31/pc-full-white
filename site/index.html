@@ -23,7 +23,7 @@
     if (pcfwTheme === "light" || pcfwTheme === "dark") document.documentElement.dataset.theme = pcfwTheme;
   } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=9d1accc625">
+<link rel="stylesheet" href="style.css?v=f64eb47020">
 </head>
 <body>
 <svg class="reserve-icones" width="0" height="0" aria-hidden="true" focusable="false"><defs>
@@ -196,9 +196,11 @@
   <!-- ============ PANEL: PC ============ -->
   <section class="section" data-panel="pc" id="panel-pc"
          role="tabpanel" aria-labelledby="tab-pc" tabindex="-1">
-    <p class="tab-summary" id="summary-pc"></p>
-    <div class="section-head">
-      <h2 class="section-title"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg> Composants PC</h2>
+    <div class="tab-hero">
+      <h2 class="tab-hero-title"><svg class="ico" aria-hidden="true"><use href="#i-cpu"/></svg> Composants PC</h2>
+      <div class="tab-hero-amount" id="hero-pc"></div>
+      <p class="tab-hero-sub" id="summary-pc"></p>
+      <div class="tab-hero-bar" aria-hidden="true"><i id="hero-bar-pc"></i></div>
     </div>
     <div id="pc-components-list"></div>
 
@@ -252,7 +254,12 @@
   <!-- ============ PANEL: PÉRIPHÉRIQUES ============ -->
   <section class="section" data-panel="periph" id="panel-periph"
          role="tabpanel" aria-labelledby="tab-periph" tabindex="-1">
-    <p class="tab-summary" id="summary-periph"></p>
+    <div class="tab-hero">
+      <h2 class="tab-hero-title"><svg class="ico" aria-hidden="true"><use href="#i-headphones"/></svg> Écrans et périphériques</h2>
+      <div class="tab-hero-amount" id="hero-periph"></div>
+      <p class="tab-hero-sub" id="summary-periph"></p>
+      <div class="tab-hero-bar" aria-hidden="true"><i id="hero-bar-periph"></i></div>
+    </div>
     <div class="section-head"><h2 class="section-title"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg> Écrans</h2></div>
     <div id="screens-list"></div>
     <p class="section-note mt-moins-4 mb-0" id="screens-note"></p>
@@ -264,9 +271,11 @@
   <!-- ============ PANEL: MOBILIER ============ -->
   <section class="section" data-panel="mobilier" id="panel-mobilier"
          role="tabpanel" aria-labelledby="tab-mobilier" tabindex="-1">
-    <p class="tab-summary" id="summary-mobilier"></p>
-    <div class="section-head">
-      <h2 class="section-title"><svg class="ico" aria-hidden="true"><use href="#i-desk"/></svg> Bureau IKEA & Mobilier</h2>
+    <div class="tab-hero">
+      <h2 class="tab-hero-title"><svg class="ico" aria-hidden="true"><use href="#i-desk"/></svg> Bureau IKEA &amp; Mobilier</h2>
+      <div class="tab-hero-amount" id="hero-mobilier"></div>
+      <p class="tab-hero-sub" id="summary-mobilier"></p>
+      <div class="tab-hero-bar" aria-hidden="true"><i id="hero-bar-mobilier"></i></div>
     </div>
     <div id="mobilier-list"></div>
 
@@ -277,9 +286,12 @@
   <!-- ============ PANEL: ACHATS PAR BOUTIQUE ============ -->
   <section class="section" data-panel="achats" id="panel-achats"
          role="tabpanel" aria-labelledby="tab-achats" tabindex="-1">
-    <p class="tab-summary" id="summary-achats"></p>
-    <div class="section-head"><h2 class="section-title"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg> Achats par boutique</h2></div>
-    <p class="section-note mt-moins-8 mb-14">Chaque article est rangé chez la boutique la moins chère : tu groupes tes commandes.</p>
+    <div class="tab-hero">
+      <h2 class="tab-hero-title"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg> Achats par boutique</h2>
+      <div class="tab-hero-amount" id="hero-achats"></div>
+      <p class="tab-hero-sub" id="summary-achats"></p>
+      <p class="tab-hero-note">Chaque article est rangé chez la boutique la moins chère : tu groupes tes commandes.</p>
+    </div>
     <div id="achats-list"></div>
     <p class="section-note mt-14" id="achats-note"></p>
   </section>
@@ -440,6 +452,6 @@
 
 <div id="send-bar" class="send-bar" hidden></div>
 
-<script src="app.js?v=a705c64f87"></script>
+<script src="app.js?v=2aeb00883c"></script>
 </body>
 </html>

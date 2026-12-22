@@ -363,7 +363,7 @@ a { color: inherit; }
   margin-bottom: var(--esp-24);
 }
 
-.progress-card {
+.progress-card, .tab-hero {
   background: linear-gradient(180deg, var(--primary-container), var(--surface) 60%);   /* carte héros : une carte comme les autres, mise en avant par son filet bleu et un dégradé discret */
   color: var(--on-surface);
   border: 1px solid var(--primary);
@@ -372,7 +372,7 @@ a { color: inherit; }
   position: relative;
   overflow: hidden;
 }
-.progress-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--am31-blue)); }   /* liseré d'accent en haut du héros */
+.progress-card::before, .tab-hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary), var(--am31-blue)); }   /* liseré d'accent en haut du héros */
 .progress-label {
   font-size: var(--type-label-l);
   color: inherit;
@@ -415,7 +415,16 @@ a { color: inherit; }
   align-items: center;
   gap: var(--esp-10);
 }
-.tab-summary { margin: 0 0 var(--esp-16); font-size: var(--type-body-s); color: var(--on-surface-variant); font-weight: 600; }
+/* Carte héros d'un onglet Matériel ou Achats : même habillage que celle du Budget (filet bleu, liseré, dégradé), titre, montant et résumé dedans */
+.tab-hero { margin-bottom: var(--esp-16); }
+.tab-hero-title { display: flex; align-items: center; gap: var(--esp-8); margin: 0; font-family: var(--font-body); font-size: var(--type-label-m); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+.tab-hero-title::before { content: ""; width: 3px; height: 14px; border-radius: 2px; background: var(--primary); flex: none; }
+.tab-hero-title .ico { width: 20px; height: 20px; }
+.tab-hero-amount { font-family: var(--font-display); font-size: var(--type-display-m); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-top: var(--esp-12); }
+.tab-hero-sub { margin: var(--esp-6) 0 0; font-size: var(--type-body-m); color: var(--on-surface-variant); font-weight: 600; }
+.tab-hero-bar { height: 8px; border-radius: var(--shape-full); background: var(--outline-variant); margin-top: var(--esp-12); overflow: hidden; }
+.tab-hero-bar i { display: block; height: 100%; width: 0; border-radius: var(--shape-full); background: var(--primary); }
+.tab-hero-note { margin: var(--esp-10) 0 0; font-size: var(--type-body-s); color: var(--on-surface-variant); }
 .section-note { font-size: var(--type-body-s); color: var(--on-surface-faint); }
 
 /* ---------- Cards / lists ---------- */
@@ -1135,7 +1144,8 @@ body.has-send-bar .toast { bottom: calc(140px + var(--bas-barre)); }
 /* Sur grand écran, les listes d'articles gardent une largeur de lecture (le prix reste près du nom) */
 @media (min-width: 840px) {
   #pc-components-list, #screens-list, #periph-list, #mobilier-list, #outils-bureau-list, #achats-list,
-  #panel-pc > .section-head, #panel-periph > .section-head, #panel-mobilier > .section-head, #panel-achats > .section-head { max-width: 56rem; }
+  #panel-pc > .section-head, #panel-periph > .section-head, #panel-mobilier > .section-head, #panel-achats > .section-head,
+  #panel-pc > .tab-hero, #panel-periph > .tab-hero, #panel-mobilier > .tab-hero, #panel-achats > .tab-hero { max-width: 56rem; }
 }
 .fold > .card, .fold > .table-scroll { margin: 0; }
 #screens-note.section-note { margin-top: var(--esp-12); }   /* la note ne colle plus à la carte du dessus */

@@ -105,7 +105,7 @@ test("les cartes ont toutes le même arrondi (12 px) et la même marge intérieu
   const fautifs = [];
   for (const onglet of ["budget", "pc", "achats", "risques", "reglages"]) {
     await ouvrir(page, onglet);
-    const r = await page.locator(".card, .progress-card, .stat-tile, .timeline-card, .since-visit, .crit-banner").evaluateAll((els) =>
+    const r = await page.locator(".card, .progress-card, .tab-hero, .stat-tile, .timeline-card, .since-visit, .crit-banner").evaluateAll((els) =>
       els.filter((e) => e.getBoundingClientRect().width > 0).map((e) => [e.className.split(" ")[0], getComputedStyle(e).borderTopLeftRadius]));
     for (const [cls, rayon] of r) if (rayon !== "12px") fautifs.push(`${onglet} .${cls} : ${rayon}`);
   }
@@ -333,4 +333,17 @@ test("barre de destinations : tient en largeur même avec le texte à 200 %, san
   }));
   expect(r.coupes, `libellés qui débordent de leur case : ${r.coupes.join(", ")}`).toEqual([]);
   expect(r.pageLarge, "la page défile latéralement").toBeLessThanOrEqual(1);
+});
+
+// Matériel (PC, Périphériques, Mobilier) et Achats ouvrent, comme le Budget, par une carte héros : titre, montant, ligne de résumé.
+test("Matériel et Achats ouvrent par une carte héros comme le Budget", async ({ page }) => {
+  for (const [onglet, titre] of [["pc", "Composants PC"], ["periph", "Écrans et périphériques"], ["mobilier", "Bureau IKEA & Mobilier"], ["achats", "Achats par boutique"]]) {
+    await ouvrir(page, onglet);
+    const hero = page.locator(`#panel-${onglet} .tab-hero`);
+    await expect(hero, `${onglet} : pas de carte héros`).toBeVisible();
+    await expect(hero.getByRole("heading", { level: 2, name: titre }), `${onglet} : titre`).toBeVisible();
+    await expect(hero.locator(".tab-hero-amount"), `${onglet} : montant`).toContainText("€");
+    await expect(hero.locator(".tab-hero-sub"), `${onglet} : résumé`).not.toBeEmpty();
+    expect(await hero.evaluate((e) => getComputedStyle(e).borderTopLeftRadius), `${onglet} : arrondi`).toBe("12px");
+  }
 });
