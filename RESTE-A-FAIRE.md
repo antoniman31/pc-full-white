@@ -10,7 +10,6 @@ ne pas sur-construire.
 
 L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
 
-- [ ] **Relire le relevé de prix du 16/12/2026** (PR #118), puis dire « go » ou « ferme ».
 - [ ] **S26, barre du bas et « Réglages »** : en portrait et en paysage, dans Chrome et depuis l'icône installée.
 - [ ] **S26, budget** : les barres sont remplies ; dans Matériel › PC, glisser vers la droite ne change pas d'onglet.
 - [ ] **S26 ou PC, Réglages › À propos** : pas de « version inconnue ».
