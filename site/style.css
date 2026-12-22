@@ -43,32 +43,25 @@
    color-scheme, posé plus bas. Une seule palette à maintenir au lieu de deux
    blocs à garder synchronisés. En sombre, les teintes de texte s'éclaircissent
    au lieu de s'assombrir ; les ratios sont mesurés par axe-core sur les deux.
-   Le fond de page sombre reste un noir pur (#000, écran OLED). Depuis la refonte « bento » (23/12/2026), les cartes
-   et les tuiles posées dessus sont teintées (--paper, --tone-*) au lieu d'être noires : elles se détachent par leur
-   teinte, en plus du contour. Les teintes des tuiles sont des fonds de texte : chaque texte posé dessus a ses
-   ratios mesurés, en clair comme en sombre. */
+   Le fond de page sombre reste un noir pur (#000, écran OLED). Depuis la refonte « filet » (23/12/2026), calée sur les
+   autres dépôts d'Antoni (fond noir, cartes à peine plus claires, filet de 1 px, un seul accent) : les cartes ne sont
+   plus teintées, la couleur ne sert qu'à l'accent et aux états (ok, à surveiller, danger). */
 :root {
   /* Couleurs de marque */
   --am31-blue: #5493FF;        /* non textuel uniquement */
-  --am31-blue-dark: light-dark(#2d4bd8, #9db1ff);   /* texte et fond des éléments actifs ; 6,75:1 sur carte en clair, 9,0:1 en sombre */
-  --am31-blue-pale: light-dark(#e6eaff, #141a3a);
+  --am31-blue-dark: light-dark(#2a62c9, #8db8ff);   /* texte et fond des éléments actifs : le bleu AM.31, assombri en clair, éclairci en sombre */
+  --am31-blue-pale: light-dark(#eaf1ff, #0a1528);
   --logo-contour: #2464c0;       /* bleu d'origine du logo AM.31 : contour (graphique, 3:1 minimum) */
   --logo-remplissage: #4aabff;   /* bleu d'origine du logo AM.31 : remplissage */
-  --am31-blue-line: light-dark(#d4dbff, #2b3566);
+  --am31-blue-line: light-dark(#d7e6ff, #203a66);
 
   /* Neutres */
-  --ink: light-dark(#1b1b2f, #eceaff);
-  --ink-soft: light-dark(#4a4a63, #bcbdd6);
-  --ink-faint: light-dark(#5d5d78, #a0a2bf);        /* 4,89:1 au plus bas, sur la tuile violette en clair ; 4,72:1 sur la tuile jaune en sombre */
-  --paper: light-dark(#ffffff, #11121c);            /* fond des cartes */
-  --paper-off: light-dark(#f3f1fb, #000000);        /* fond de page */
-  --paper-line: light-dark(#e0dcf0, #2a2c44);
-
-  /* Tuiles teintées du budget (une couleur = un sens). Fonds de texte : --ink, --ink-soft et --ink-faint y gardent 4,5:1. */
-  --tone-vert: light-dark(#d9f5e3, #173a29);        /* acheté, validé */
-  --tone-orange: light-dark(#ffe1d6, #4a2a20);      /* écart, dépassement */
-  --tone-violet: light-dark(#e4defc, #2a2650);      /* totaux, neutre */
-  --tone-jaune: light-dark(#fff1c9, #43361a);       /* à surveiller */
+  --ink: light-dark(#12182b, #e2e8f0);
+  --ink-soft: light-dark(#4a5468, #b4bccd);
+  --ink-faint: light-dark(#636b7f, #98a1b5);        /* texte tertiaire */
+  --paper: light-dark(#ffffff, #0b0b12);            /* fond des cartes */
+  --paper-off: light-dark(#f7f9fc, #000000);        /* fond de page */
+  --paper-line: light-dark(#dbe2ee, #23233d);        /* filet de 1 px : c'est lui qui délimite une carte */
 
   /* Statuts — chaque teinte foncée est lisible sur son fond pâle */
   --ok-green: light-dark(#0f6b47, #5fd6a2);         /* 5,93:1 sur --ok-green-pale en clair (était #1fa971, 2,74:1) */
@@ -122,13 +115,13 @@
 
   /* Formes (rôles Material 3) */
   --shape-xs: 4px;     /* pastilles de statut, case à cocher, point du logo */
-  --shape-s: 12px;     /* groupes de checklist, bandeaux de résultat */
-  --shape-m: 24px;     /* cartes et tuiles */
-  --shape-l: 28px;     /* carte de progression */
+  --shape-s: 8px;      /* icônes de liste, fiches, bandeaux de résultat */
+  --shape-m: 12px;     /* cartes et tuiles */
+  --shape-l: 16px;     /* fenêtres (schéma du flux d'air) */
   --shape-full: 999px; /* onglets, tags, barre de progression */
 
   /* Élévation : deux niveaux seulement */
-  --elev-1: 0 1px 2px light-dark(rgba(18, 24, 43, 0.04), transparent), 0 8px 24px -12px light-dark(rgba(18, 24, 43, 0.10), transparent); /* cartes */
+  --elev-1: none; /* cartes : séparées par leur filet de 1 px, sans ombre */
   --elev-2: 0 2px 6px light-dark(rgba(18, 24, 43, 0.06), transparent), 0 20px 40px -16px light-dark(rgba(84, 147, 255, 0.22), transparent); /* au-dessus du reste */
   --elev-barre: 0 -2px 8px light-dark(rgba(0, 0, 0, 0.12), transparent);   /* barre d'envoi fixée en bas */
   --ombre-defilement: rgba(0, 0, 0, 0.22);  /* bords d'un tableau qui défile : signale qu'il reste à voir */
@@ -371,22 +364,13 @@ a { color: inherit; }
 }
 
 .progress-card {
-  background: var(--primary);                  /* carte héros : l'accent plein, texte --on-accent (6,75:1 en clair, 9,0:1 en sombre) */
-  color: var(--on-accent);
-  border: 0;
+  background: var(--surface);                  /* carte héros : une carte comme les autres, mise en avant par son filet bleu */
+  color: var(--on-surface);
+  border: 1px solid var(--primary);
   border-radius: var(--shape-m);
   padding: calc(var(--card-pad) + var(--esp-10)) calc(var(--card-pad) + var(--esp-8));
-  box-shadow: var(--elev-1);
   position: relative;
   overflow: hidden;
-}
-.progress-card::before {
-  content: "";
-  position: absolute;
-  top: -60%; right: -10%;
-  width: 340px; height: 340px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--on-accent) 16%, transparent) 0%, transparent 70%);
-  pointer-events: none;
 }
 .progress-label {
   font-size: var(--type-label-l);
@@ -553,9 +537,9 @@ a { color: inherit; }
 /* ---------- Risk / decision cards ---------- */
 .risk-item { padding: var(--esp-14) var(--esp-18); border-radius: var(--shape-m); background: var(--surface); border: 1px solid var(--outline-variant); }
 #risks-list.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par risque, teintée selon l'impact */
-.risk-item:has(.tag.risk-high) { background: var(--tone-orange); border-color: transparent; }
-.risk-item:has(.tag.risk-medium) { background: var(--tone-jaune); border-color: transparent; }
-.risk-item:has(.tag.risk-low) { background: var(--tone-vert); border-color: transparent; }
+.risk-item:has(.tag.risk-high) { border-color: var(--risk-red); }
+.risk-item:has(.tag.risk-medium) { border-color: var(--warn-amber); }
+.risk-item:has(.tag.risk-low) { border-color: var(--ok-green); }
 .risk-top { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-12); margin-bottom: var(--esp-5); }
 .risk-title { font-weight: 600; font-size: var(--type-body-m); }
 .risk-mitigation { font-size: var(--type-body-s); color: var(--on-surface-variant); }
@@ -670,10 +654,8 @@ a { color: inherit; }
 
 /* ---------- Parité avec les PDF : cartes, donut, avancement, récap ---------- */
 .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-12); margin: 0 0 var(--esp-20); }
-.timeline-card { min-width: 0; overflow-wrap: anywhere; border: 0; border-radius: var(--shape-m); padding: var(--esp-12) var(--card-pad); }
-.timeline-card.tl-0 { background: var(--tone-jaune); }
+.timeline-card { min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--shape-m); padding: var(--esp-12) var(--card-pad); }
 .timeline-card.tl-0 .timeline-year { color: var(--warn-amber); }
-.timeline-card.tl-1 { background: var(--tone-violet); }
 .timeline-card.tl-1 .timeline-year { color: var(--primary); }
 .timeline-year { font-family: var(--font-display); font-weight: 700; font-size: var(--type-title-l); line-height: 1.1; }
 .timeline-title { font-weight: 600; font-size: var(--type-body-m); margin-top: var(--esp-4); }
@@ -730,7 +712,7 @@ a { color: inherit; }
 .item-ecart { display: flex; gap: var(--esp-8); align-items: flex-start; margin: var(--esp-8) 0; padding: var(--esp-10) var(--esp-12); border-radius: var(--shape-s); background: var(--warn-amber-pale); color: var(--warn-amber); font-size: var(--type-body-s); font-weight: 600; }
 .item-ecart .ico { width: 18px; height: 18px; flex: none; margin-top: var(--esp-1); }
 .item-usage { margin: 0 0 var(--esp-8); padding: var(--esp-10) var(--esp-12); border-radius: var(--shape-s); background: var(--layer-hover); font-size: var(--type-body-s); }
-.fiche { margin: var(--esp-4) 0 var(--esp-8); padding: 0 var(--esp-12); border-radius: var(--shape-s); background: var(--tone-violet); }   /* la fiche technique, posée sur sa teinte */
+.fiche { margin: var(--esp-4) 0 var(--esp-8); padding: 0 var(--esp-12); border-radius: var(--shape-s); background: var(--surface-dim); border: 1px solid var(--outline-variant); }   /* la fiche technique, posée sur sa teinte */
 .fiche summary { display: flex; align-items: center; min-height: var(--touch-min); font-weight: 600; font-size: var(--type-body-m); color: var(--primary); cursor: pointer; }
 .fiche summary:focus-visible { background-color: var(--layer-focus); border-radius: var(--shape-s); }
 .fiche-grp { margin: var(--esp-12) 0 var(--esp-2); font-size: var(--type-label-m); font-weight: 700; color: var(--on-surface-variant); }
@@ -821,8 +803,8 @@ a { color: inherit; }
 .item-head { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 24px; align-items: center; column-gap: var(--esp-12); min-height: 64px; padding: var(--esp-10) var(--esp-16); cursor: pointer; list-style: none; }
 .item-trail { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--esp-4) var(--esp-8); }
 .item-head::-webkit-details-marker { display: none; }
-.item-head .item-icon { width: 48px; height: 48px; border-radius: var(--shape-s); background: var(--tone-violet); color: var(--primary); display: flex; align-items: center; justify-content: center; }
-.item-card.is-done .item-head .item-icon { background: var(--tone-vert); color: var(--ok-green); }
+.item-head .item-icon { width: 48px; height: 48px; border-radius: var(--shape-s); background: var(--primary-container); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+.item-card.is-done .item-head .item-icon { background: var(--ok-green-pale); color: var(--ok-green); }
 .item-body { padding: 0 var(--esp-16) var(--esp-12) 76px; }
 .item-chips { display: flex; flex-wrap: wrap; gap: var(--esp-6); margin: 0 0 var(--esp-10); }
 .chip { display: inline-block; padding: var(--esp-3) var(--esp-10); border-radius: 999px; background: var(--primary-container); color: var(--primary); font-size: var(--type-label-m); font-weight: 600; }
@@ -879,14 +861,14 @@ body.has-send-bar { padding-bottom: 80px; }
 
 /* ---------- Budget : barre segmentée, tuiles ---------- */
 .seg-wrap { position: relative; margin: var(--esp-30) 0 var(--esp-10); }
-.seg-bar { display: flex; gap: var(--esp-2); height: 22px; border-radius: var(--shape-full); overflow: hidden; background: var(--surface); border: 0; }   /* piste claire posée sur la carte héros : les segments gardent leur couleur */
+.seg-bar { display: flex; gap: var(--esp-2); height: 22px; border-radius: var(--shape-full); overflow: hidden; background: var(--outline-variant); border: 0; }   /* piste grise posée sur la carte héros : les segments gardent leur couleur */
 .seg { height: 100%; transform-origin: left; animation: seg-grow 0.4s cubic-bezier(.16, 1, .3, 1) both; }
 .seg.pc { background: var(--cat-pc); }
 .seg.periph { background: var(--cat-periph); }
 .seg.mob { background: var(--cat-mob); }
 @keyframes seg-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.seg-limit { position: absolute; top: -8px; bottom: -6px; width: 0; border-left: 2px dashed var(--on-accent); z-index: 1; }   /* la limite devient blanche : le rouge se perd sur l'accent */
-.seg-limit span { position: absolute; top: -20px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: var(--type-label-s); font-weight: 700; color: var(--on-accent); }
+.seg-limit { position: absolute; top: -8px; bottom: -6px; width: 0; border-left: 2px dashed var(--on-surface); z-index: 1; }   /* trait pointillé de la limite, dans la couleur du texte */
+.seg-limit span { position: absolute; top: -20px; left: 0; transform: translateX(-50%); white-space: nowrap; font-size: var(--type-label-s); font-weight: 700; color: var(--on-surface); }
 .seg-limit.is-right span { transform: translateX(-100%); }
 .seg-legend { display: flex; flex-wrap: wrap; gap: var(--esp-6) var(--esp-16); list-style: none; margin: 0 0 var(--esp-16); padding: 0; font-size: var(--type-label-m); color: inherit; }
 .seg-legend .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: var(--esp-5); }
@@ -895,14 +877,12 @@ body.has-send-bar { padding-bottom: 80px; }
 .seg-legend .dot.mob { background: var(--cat-mob); }
 .seg-legend b { font-family: var(--font-mono); color: inherit; }
 .stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-10); position: relative; margin: var(--esp-12) 0 var(--esp-16); }
-.stat-tile { min-width: 0; overflow-wrap: anywhere; background: var(--tone-jaune); border: 0; border-radius: var(--shape-m); padding: var(--esp-12) var(--esp-14); }
-.stat-tile:nth-child(1) { background: var(--tone-vert); }       /* acheté */
-.stat-tile:nth-child(2) { background: var(--tone-violet); }     /* total */
+.stat-tile { min-width: 0; overflow-wrap: anywhere; background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--shape-m); padding: var(--esp-12) var(--esp-14); }
 .stat-tile .l { font-size: var(--type-label-m); font-weight: 600; color: var(--on-surface-variant); }
 .stat-tile .v { font-family: var(--font-mono); font-weight: 700; font-size: var(--type-title-l); margin-top: var(--esp-2); }
 .stat-tile .s { font-size: var(--type-label-s); color: var(--on-surface-variant); margin-top: var(--esp-2); }
 .stat-tile.margin .v { color: var(--ok-green); }
-.stat-tile.neg { background: var(--tone-orange); }
+.stat-tile.neg { border-color: var(--risk-red); }
 .stat-tile.neg .v { color: var(--risk-red); }
 @media (max-width: 599px) { .stat-tiles { grid-template-columns: 1fr 1fr; } .stat-tile .v { font-size: var(--type-title-m); } }
 

@@ -209,7 +209,7 @@ test("les éléments interactifs réagissent au survol par une couche d'état", 
 
 // --- Lot 3 : thème sombre ------------------------------------------------------
 const fond = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const CLAIR = "rgb(243, 241, 251)";   // --paper-off en clair (refonte bento, 23/12/2026)
+const CLAIR = "rgb(247, 249, 252)";   // --paper-off en clair (refonte « filet », 23/12/2026)
 const SOMBRE = "rgb(0, 0, 0)";        // noir pur (écran OLED) en sombre
 
 test.describe("thème sombre (préférence système)", () => {
@@ -564,14 +564,14 @@ test.describe("thème sombre : fond de page noir pur pour écran OLED, cartes te
     await page.addInitScript(() => { try { localStorage.setItem("pcfw-theme", "dark"); } catch { /* ignoré */ } });
   });
 
-  test("le fond de page est noir pur, la barre du navigateur aussi, les cartes sont teintées", async ({ page }) => {
+  test("le fond de page est noir pur, la barre du navigateur aussi, les cartes sont à peine plus claires", async ({ page }) => {
     await attendreRendu(page);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect.poll(() => fond(page)).toBe("rgb(0, 0, 0)");
-    // Depuis la refonte bento, une carte n'est plus noire : elle se détache du fond par sa teinte (--paper) et son contour.
-    expect(await page.locator(".fold > summary").first().evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(17, 18, 28)");
-    // La carte héros du Budget est l'accent plein (--primary en sombre : #9db1ff), pas une carte ordinaire.
-    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(157, 177, 255)");
+    // Depuis la refonte « filet », une carte n'est pas noire pur : elle est à peine plus claire que le fond (--paper) et délimitée par son filet.
+    expect(await page.locator(".fold > summary").first().evaluate(el => getComputedStyle(el).backgroundColor)).toBe("rgb(11, 11, 18)");
+    // La carte héros du Budget est une carte comme les autres, mise en avant par un filet bleu (--primary en sombre : #8db8ff).
+    expect(await page.locator(".progress-card").evaluate(el => getComputedStyle(el).borderTopColor)).toBe("rgb(141, 184, 255)");
     expect(await page.locator('meta[name="theme-color"]').getAttribute("content")).toBe("rgb(0, 0, 0)");
   });
 

@@ -91,12 +91,9 @@ Dans `JOURNAL.md`, avec leur date.
 - [ ] Mode avion, puis ouvre l'application : la page s'affiche avec le bandeau « Hors ligne : les prix affichés datent du … ». Réseau remis : le bandeau disparaît après rechargement.
 - [ ] L'écran de lancement est noir ; en thème clair, note si le flash sombre te gêne (le manifeste ne peut fixer qu'une couleur).
 
-## Refonte « bento » (23/12/2026)
+## Refonte « filet » (23/12/2026)
 
-- [x] Lot 1 : jetons de couleurs et de formes (clair et sombre).
-- [x] Lot 2 : Budget (carte héros, tuiles teintées).
-- [x] Lot 3 : Matériel et fiches techniques.
-- [x] Lot 4 : Achats et Suivi (Historique, Workflow, Risques).
-- [x] Lot 5 : Réglages.
-- [ ] À vérifier sur le S26 après le lot 1 : le fond lavande en clair, la carte sombre `#11121c` sur le noir, les coins plus ronds ; dis si l'accent indigo te plaît ou s'il faut revenir au bleu AM.31.
+Le bento (tuiles pastel, indigo) a été remplacé le jour même par un design calé sur tes autres dépôts : noir, filet de 1 px, bleu AM.31 (histoire dans `JOURNAL.md`).
 
+- [x] Jetons de couleurs et de formes, Budget, Matériel, Achats, Suivi, Réglages (une seule PR : les jetons changent tout d'un coup).
+- [ ] À vérifier sur le S26 : la carte sombre `#0b0b12` sur le noir et son filet, la carte du budget encadrée de bleu, les risques à filet coloré, les chiffres en texte agrandi ; dis si la densité te va ou s'il faut aérer.
