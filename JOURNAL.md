@@ -357,3 +357,10 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Écart avec la maquette : les tuiles du budget restent quatre (acheté, total, marge, marge PC), en grille 2 × 2 sur téléphone, car la maquette n'en montrait que trois ; l'icône du matériel reste à 48 px (la maquette en montrait 52) pour garder la grille d'origine.
 - Test de marge intérieure des cartes (`coherence.spec.mjs`) mis à jour de 16 à 20 px.
 
+### Refonte « filet », cohérence de toutes les cartes — 23/12/2026
+
+- Demande d'Antoni : la même direction artistique sur toutes les cartes que sur la page Budget. Maquettes validées (Achats, Workflow, Risques, Réglages, clair et sombre), puis appliquées.
+- Règle : les grandes cartes (`.card-pad`, phases du workflow, « depuis ta dernière visite », points critiques) ont un liseré d'accent de 3 px en haut, rouge pour les points critiques. Les conteneurs de lignes (produits, boutiques, risques) n'en ont pas : un liseré sur chaque ligne ferait un sapin.
+- Première carte de l'onglet avec filet bleu et dégradé discret : Réglages (Apparence), Suivi › Historique (reste à acheter), Suivi › Workflow (phase 0). Les onglets Matériel, Achats et Risques n'ont que des lignes de liste : pas de carte à mettre en avant, ils n'ont donc pas de dégradé (les maquettes y montraient une carte d'en-tête qui n'existe pas dans le site).
+- Titres de sous-section et de carte (`.section-title.sub`, `.sub-title`) : capitales espacées bleues précédées de la barre d'accent, comme « À acheter ». Les grands titres de page gardent leur style.
+
