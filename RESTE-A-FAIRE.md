@@ -40,6 +40,10 @@ Recherches sur le web, sources dans la conversation ; rien n'a été acheté ni 
 - [ ] **IKEA France** : stock du bureau UTESPELARE (réf. 105.715.32) et de la chaise MATCHSPEL gris clair (réf. 905.715.28 en Allemagne et en Lettonie, à vérifier sur la fiche française) à contrôler sur ikea.fr ou en magasin. La chaise est marquée « dernière chance d'achat » en Lettonie. Les budgets (219 € et 179 €) viennent d'un devis réel d'Antoni : à garder.
 - [ ] **Enceintes** : le Z407 n'existe pas en blanc en France (graphite ou noir, 109,99 € chez Logitech, soit environ 54 € de plus). Antoni garde le Z207 blanc.
 - [ ] **Achat de la RAM et du CPU en juin 2027** : décision d'Antoni, sans plafond de prix. Les prévisions placent le pic de tension de la RAM jusqu'au deuxième trimestre 2027 ; le prix du jour sera à regarder au moment de l'achat.
+- [ ] **IA locale et GPU** : Antoni ne sait pas encore quelle taille de modèle viser. Les 16 Go de la RTX 5070 Ti suffisent pour de petits modèles (7 à 14 milliards de paramètres) ; au-delà, ils sont justes et une carte de 24 Go serait à comparer (la 5070 Ti Super n'a pas de date). À trancher avant l'achat du GPU.
+- [ ] **Windows 11 Pro à 9,99 €** : Antoni garde la clé OEM. C'est une clé revendue par un tiers, pas une licence Microsoft : elle peut être révoquée. Noter le vendeur et garder la preuve d'achat.
+- [ ] **Stockage** : SSD 2 To plus HDD 5 To pour l'instant ; un second SSD plus tard. Nombre d'emplacements M.2 libres de la B850-A non vérifié.
+- [ ] **Marge** : Antoni accepte un dépassement du budget si les prix montent d'ici juin 2027 (aujourd'hui -26 € vs la prime, -495 € sur le PC seul). Pas de liste de coupes prévue.
 
 ## Améliorations du site
 

@@ -388,5 +388,6 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Rien ne remet la config en cause. Zen 6 est attendu en 2027, probablement après le Computex 2027, sans X3D confirmé : le 9800X3D reste le choix, la B850-A est annoncée compatible. Les RTX 50 Super sont en attente du GDDR7, sans date. Le DDR5 reste très cher jusqu'en 2027 au moins.
 - Décisions d'Antoni : boîtier C8 blanc simple sans ventilos ; plan de ventilos gardé ; pas de hub pour l'instant ; bras ONKRON à 8 kg par bras ; Z207 gardé ; RAM et CPU achetés au prix du jour en juin 2027, sans plafond ; budgets IKEA gardés.
 - Ajouts : la veille du site (`watch_list`, texte seulement : RTX Super, pénurie mémoire, Zen 6) et la section « Constats de la recherche du 22/12/2026 » de `RESTE-A-FAIRE.md`.
+- Autres décisions d'Antoni, même séance : taille de modèle d'IA locale pas encore décidée (16 Go de GPU à confirmer avant l'achat) ; clé Windows 11 Pro OEM à 9,99 € gardée, avec le risque noté ; second SSD plus tard ; dépassement de budget accepté si les prix montent.
 - À signaler : les entrées du journal et la section « Refonte filet » de `RESTE-A-FAIRE.md` écrites pour les lots de design portent par erreur la date du 23/12/2026 ; la date réelle était le 22/12/2026 (heure de Paris). Non corrigé ici (une PR, un sujet).
 
