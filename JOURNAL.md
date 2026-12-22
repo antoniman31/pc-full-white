@@ -292,6 +292,15 @@ Test : `tests/unit/couleurs.mjs` refuse un espacement en dur et un jeton absent 
 
 Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
 
+### Relevé des prix : vendeurs hors Union européenne écartés — 22/12/2026
+
+Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88 €, prix d'un vendeur kényan (`xiaomihomekenya.co.ke`) renvoyé par Google Shopping. Le garde-fou des 70 % de la médiane ne l'arrêtait pas. Sur le « ok » d'Antoni : relevé corrigé dans sa PR (lampe à 56,76 €, Amazon.fr) et filtre ajouté au robot.
+
+- Le pays se lit à l'extension du nom du marchand ; un nom qui ne dit rien est gardé. Pour un `.com`, une liste nommée : Microless (Dubaï) pour l'instant.
+- Le filtre vaut aussi pour les offres mémorisées 14 jours, sinon le vendeur reviendrait au relevé suivant.
+- Les vendeurs de l'Union (`.de`, `.it`…) restent acceptés : pas de douane.
+- Trois tests, vus échouer sur l'ancien code.
+
 ### PWA installable et ouverte sans réseau — 22/12/2026
 
 - Antoni revient sur l'abandon du 16/11 (« l'installer n'apporterait rien avant l'achat ») : manifeste, icônes, service worker, bandeau hors ligne et carte « Application » dans Réglages.
@@ -300,4 +309,3 @@ Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md
 - `stamp_assets.py` écrit dans `sw.js` la liste des fichiers gardés et une empreinte de l'ensemble (nom du cache) ; `--check` en CI échoue si c'est périmé.
 - Tests : `tests/pwa.spec.mjs` (5), avec les service workers autorisés ; tous les autres tournent avec les service workers bloqués. Les trois tests qui touchent le comportement de la page (hors ligne, API GitHub, bouton Installer) ont été vus échouer sur l'ancien `app.js`.
 - Non testé : l'invite d'installation de Chrome (elle n'existe pas dans le navigateur de test ; seule la logique du bouton est simulée) et l'ouverture réelle sur le S26.
-

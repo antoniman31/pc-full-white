@@ -12,6 +12,7 @@ Choix assumés :
 - La clé ne sort jamais d'ici : ni dans un log, ni dans le rapport, ni dans un message d'erreur.
 """
 
+import re
 from dataclasses import dataclass
 from urllib.parse import quote, urlsplit
 
@@ -119,6 +120,23 @@ def _best_link(item: dict) -> str:
     return ""
 
 
+# Un vendeur hors Union européenne n'est pas une offre comparable : port, droits de douane et TVA s'ajoutent.
+# Google Shopping en renvoie pourtant avec gl=fr (lampe à 42,88 € chez un vendeur kényan, relevé du 16/12/2026).
+UE = set("at be bg hr cy cz de dk ee es fi fr gr hu ie it lt lu lv mt nl pl pt ro se si sk eu mc".split())
+GENERIQUES = {"ai", "co", "io", "me", "tv"}       # extensions de pays vendues à tout le monde : ne disent rien du vendeur
+# En .com, le nom ne dit pas le pays : liste à compléter quand un relevé en montre un autre.
+HORS_UE = ("microless",)                          # Dubaï
+_EXTENSION = re.compile(r"[a-z0-9-]{2,}\.([a-z]{2})(?![a-z0-9.-])")
+
+
+def outside_eu(merchant: str) -> bool:
+    """Vrai si le nom du marchand (souvent son domaine) le situe hors de l'Union européenne.
+    Un nom qui ne dit rien (« Topbiz ») est gardé : dans le doute, on n'écarte pas."""
+    name = merchant.lower()
+    return (any(ext not in UE | GENERIQUES for ext in _EXTENSION.findall(name))
+            or norm(name).startswith(HORS_UE))
+
+
 def to_results(offers: list[ShopOffer], cfg: dict, skip_merchants: set[str],
                suffix: str = SUFFIX) -> list[SourceResult]:
     """Offres valides sous forme de relevés, un par marchand (le moins cher), hors marchands déjà lus."""
@@ -126,6 +144,8 @@ def to_results(offers: list[ShopOffer], cfg: dict, skip_merchants: set[str],
     best: dict[str, ShopOffer] = {}
     for o in offers:
         if any(not has_token(o.title, m) for m in match) or any(has_token(o.title, x) for x in exclude):
+            continue
+        if outside_eu(o.merchant):
             continue
         key = norm(o.merchant)
         if key in skip_merchants or any(key.startswith(s) or s.startswith(key) for s in skip_merchants if s):
@@ -137,14 +157,16 @@ def to_results(offers: list[ShopOffer], cfg: dict, skip_merchants: set[str],
 
 
 def sample_rejected(offers: list[ShopOffer], cfg: dict, limit: int = 5) -> list[str]:
-    """Quelques offres écartées par le nom (titre + prix), pour comprendre une recherche qui ne retient rien."""
+    """Quelques offres écartées par le nom ou le vendeur (titre + prix), pour comprendre une recherche qui ne retient rien."""
     match, exclude = cfg.get("match", []), cfg.get("exclude", [])
     out = []
     for o in offers:
         missing = [m for m in match if not has_token(o.title, m)]
         banned = [x for x in exclude if has_token(o.title, x)]
-        if missing or banned:
-            why = f"manque {', '.join(missing)}" if missing else f"contient {', '.join(banned)}"
+        foreign = outside_eu(o.merchant)
+        if missing or banned or foreign:
+            why = (f"manque {', '.join(missing)}" if missing else f"contient {', '.join(banned)}" if banned
+                   else f"vendeur hors Union européenne : {o.merchant}")
             out.append(f"{o.title[:70]} ({o.price:g} €, {why})")
         if len(out) >= limit:
             break

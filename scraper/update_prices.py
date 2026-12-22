@@ -282,6 +282,8 @@ def remembered(item: dict, results: list, today: date, labels: dict[str, str]) -
         if (not (external or retry) or o.get("price") is None or o.get("seen", "") < limit or o.get("seen", "") > today.isoformat()
                 or not str(o.get("url", "")).startswith("https://") or o["url"] in urls):
             continue
+        if external and shopping.outside_eu(label):     # mémorisée avant le filtre : elle ne doit pas revenir
+            continue
         key = norm(label)
         if any(key.startswith(p) or p.startswith(key) for p in present if p):
             continue
