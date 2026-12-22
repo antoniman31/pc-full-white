@@ -342,3 +342,10 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Réglages avait déjà pris le style des cartes par les jetons du lot 1. Reste le sélecteur de thème (et celui de l'affichage de l'historique) : trois pastilles séparées de même largeur au lieu d'un bloc soudé ; la pastille choisie en accent plein.
 - Fin de la refonte : les cinq lots sont fusionnés. Non fait volontairement : la maquette desktop (déduite au code, au choix d'Antoni), l'écran Historique (graphiques) et les badges en lettres (icônes Material gardées).
 
+### Refonte « filet » : le design calé sur les autres dépôts — 23/12/2026
+
+- Antoni trouvait le bento (tuiles pastel, coins de 24 px, indigo) trop éloigné de ses autres dépôts. Lecture de game-library, Bricks_List, menu-cantine-pwa et AM31_Tracker : fond noir pur, cartes à peine plus claires, filet de 1 px au lieu d'ombres ou d'aplats, un seul accent, coins de 8 à 16 px.
+- Choix d'Antoni : bleu AM.31 (`#2a62c9` en clair, `#8db8ff` en sombre pour le texte), aucune police d'affichage (Inter ou police système, aucun fichier ajouté), cartes noires à filet de 1 px et coins de 12 px, variante B (carte du budget encadrée de bleu, tuiles compactes), icônes Material gardées plutôt que des abréviations de trois lettres.
+- Fait dans `style.css` seulement : jetons de couleurs et de formes réécrits, jetons `--tone-*` supprimés, carte héros du budget devenue une carte à filet bleu, tuiles, risques (filet rouge, ambre ou vert selon l'impact), fiches et frise sans fond teinté, ombre des cartes retirée. Structure HTML inchangée.
+- Tests mis à jour sur les nouvelles valeurs (fond clair `#f7f9fc`, carte sombre `#0b0b12`, arrondi 12 px, filet bleu du héros), aucun supprimé ni affaibli.
+
