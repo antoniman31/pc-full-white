@@ -382,3 +382,13 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Texte du résumé : le montant passe dans `#hero-<onglet>`, `#summary-<onglet>` garde « à acheter · N acheté(s) sur M » (Achats : « N articles à acheter · M boutiques »). Le test « s'ouvrent sur un résumé » est adapté à ce découpage, sans rien contrôler de moins ; un test « carte héros » (titre, montant, résumé, arrondi 12 px) a été vu échouer avant le code.
 - Écrans non vus regardés : formulaire d'ajout, fiche dépliée, récapitulatif et graphique de l'historique, en clair et en sombre : rien à corriger.
 
+### Recherche sur ce qui reste à acheter — 22/12/2026
+
+- Antoni a demandé s'il fallait changer des composants ou des périphériques, puis de chercher sur tout ce qui n'est pas acheté. Recherches sur le web (sources dans la conversation), sans achat ni modification des produits ni des prix.
+- Rien ne remet la config en cause. Zen 6 est attendu en 2027, probablement après le Computex 2027, sans X3D confirmé : le 9800X3D reste le choix, la B850-A est annoncée compatible. Les RTX 50 Super sont en attente du GDDR7, sans date. Le DDR5 reste très cher jusqu'en 2027 au moins.
+- Décisions d'Antoni : boîtier C8 blanc simple sans ventilos ; plan de ventilos gardé ; pas de hub pour l'instant ; bras ONKRON à 8 kg par bras ; Z207 gardé ; RAM et CPU achetés au prix du jour en juin 2027, sans plafond ; budgets IKEA gardés.
+- Ajouts : la veille du site (`watch_list`, texte seulement : RTX Super, pénurie mémoire, Zen 6) et la section « Constats de la recherche du 22/12/2026 » de `RESTE-A-FAIRE.md`.
+- Autres décisions d'Antoni, même séance : taille de modèle d'IA locale pas encore décidée (16 Go de GPU à confirmer avant l'achat) ; clé Windows 11 Pro OEM à 9,99 € gardée, avec le risque noté ; second SSD plus tard ; dépassement de budget accepté si les prix montent.
+- Écran principal : Antoni garde le Xiaomi G Pro 27Qi après comparaison avec des mini-LED moins chers et des QD-OLED plus chers (sources dans la conversation).
+- À signaler : les entrées du journal et la section « Refonte filet » de `RESTE-A-FAIRE.md` écrites pour les lots de design portent par erreur la date du 23/12/2026 ; la date réelle était le 22/12/2026 (heure de Paris). Non corrigé ici (une PR, un sujet).
+
