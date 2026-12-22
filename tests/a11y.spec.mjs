@@ -500,7 +500,8 @@ test("PC, Périphériques et Mobilier s'ouvrent sur un résumé de l'onglet", as
   await attendreRendu(page);
   for (const onglet of ["pc", "periph", "mobilier"]) {
     await ouvrirOnglet(page, onglet);
-    await expect(page.locator(`#summary-${onglet}`)).toContainText(/Reste à acheter .+ · \d+ achetés? sur \d+/);
+    await expect(page.locator(`#hero-${onglet}`)).toContainText(/\d.*€/);   // le reste à acheter, en grand dans la carte héros
+    await expect(page.locator(`#summary-${onglet}`)).toContainText(/à acheter · \d+ achetés? sur \d+/);
   }
 });
 

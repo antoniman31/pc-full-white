@@ -1227,7 +1227,8 @@ function renderAchats() {
           ${r.best ? `<a class="shop-link" href="${esc(r.best.url)}" target="_blank" rel="noopener noreferrer">Voir ${ICO("out")}<span class="sr-only"> l'offre : ${esc(r.item.name)} chez ${esc(shop)}</span></a>` : ""}
         </div>`).join("")}</div>
     </section>`).join("");
-  document.getElementById("summary-achats").textContent = `${n} article${n > 1 ? "s" : ""} à acheter · ${fmtEUR(total)} · ${groups.size} boutique${groups.size > 1 ? "s" : ""}`;
+  document.getElementById("hero-achats").textContent = fmtEUR(total);
+  document.getElementById("summary-achats").textContent = `${n} article${n > 1 ? "s" : ""} à acheter · ${groups.size} boutique${groups.size > 1 ? "s" : ""}`;
   const ecart = round2(d.budget_summary.remaining_to_buy - total);
   document.getElementById("achats-note").textContent = Math.abs(ecart) >= 0.5
     ? `Somme des articles : ${fmtEUR(total)}. Budget : ${fmtEUR(d.budget_summary.remaining_to_buy)} (écart de ${fmtEUR(Math.abs(ecart))} : arrondi des relevés).`
@@ -1328,8 +1329,11 @@ function renderTabSummaries() {
     // Même chiffre que l'en-tête de l'onglet : pc_total et mobilier_2026_total sont des totaux relevés.
     const exact = { pc: d.budget_summary.pc_total, mobilier: d.budget_summary.mobilier_2026_total }[id];
     const remaining = exact ?? left.reduce((s, i) => s + priceOf(i), 0);
-    el.textContent = `Reste à acheter ${fmtEUR(remaining)} · ` +
-      `${bought} acheté${bought > 1 ? "s" : ""} sur ${items.length}`;
+    document.getElementById(`hero-${id}`).textContent = fmtEUR(remaining);
+    el.textContent = `à acheter · ${bought} acheté${bought > 1 ? "s" : ""} sur ${items.length}`;
+    // Avancement : la part déjà achetée ou en main, posée par le CSSOM (la CSP interdit style="").
+    const fait = items.filter(i => i.status === "bought" || i.status === "owned_external").length;
+    document.getElementById(`hero-bar-${id}`).style.width = `${items.length ? Math.round(fait / items.length * 100) : 0}%`;
   }
 }
 

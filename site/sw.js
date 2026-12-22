@@ -6,11 +6,11 @@
 // modifier à la main, la CI le vérifie.
 
 // >>> généré par scripts/stamp_assets.py
-const VERSION = "f12295ad68";
+const VERSION = "02bfc673ef";
 const PRECACHE = [
   "./",
-  "style.css?v=9d1accc625",
-  "app.js?v=a705c64f87",
+  "style.css?v=f64eb47020",
+  "app.js?v=2aeb00883c",
   "manifest.webmanifest",
   "favicon.svg",
   "airflow-antec-c8.webp",

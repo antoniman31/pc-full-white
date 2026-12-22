@@ -374,3 +374,11 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Note sous les écrans (Périphériques) : marge au-dessus.
 - Non touché : la largeur des listes de Matériel sur grand écran. La règle `max-width: 56rem` existe déjà (mesure à 1280 px : 986 px de large, à cause de la taille de texte de base) ; je n'ai pas resserré sans demande.
 
+### Matériel et Achats : carte héros comme le Budget — 23/12/2026
+
+- Antoni : Achats et Matériel ne sont pas cohérents avec les autres écrans. Écart relevé sur les captures : Budget, Suivi et Réglages sont faits de cartes encadrées avec liseré et une première carte mise en avant ; Matériel et Achats étaient des listes à plat, avec un résumé en petit texte et un gros titre en police d'affichage. Direction validée sur un prototype injecté dans le vrai site.
+- Chaque onglet (PC, Périphériques, Mobilier, Achats) ouvre maintenant par une carte héros `.tab-hero` : titre en capitales bleues avec barre, montant en grand, ligne de résumé, barre d'avancement (sauf Achats, qui garde sa phrase sur la boutique la moins chère). Même habillage que `.progress-card` du Budget (une seule règle CSS partagée).
+- Le gros titre de page disparaît de ces onglets (il est dans la carte) ; les sous-titres « Écrans » et « Périphériques » restent pour séparer les deux listes.
+- Texte du résumé : le montant passe dans `#hero-<onglet>`, `#summary-<onglet>` garde « à acheter · N acheté(s) sur M » (Achats : « N articles à acheter · M boutiques »). Le test « s'ouvrent sur un résumé » est adapté à ce découpage, sans rien contrôler de moins ; un test « carte héros » (titre, montant, résumé, arrondi 12 px) a été vu échouer avant le code.
+- Écrans non vus regardés : formulaire d'ajout, fiche dépliée, récapitulatif et graphique de l'historique, en clair et en sombre : rien à corriger.
+
