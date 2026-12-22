@@ -414,3 +414,8 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Six articles restent sans fiche, faute de source sûre : Hagibis Mini IPS 3,5", rallonge UGREEN TRRS, multiprise, tapis, station JoyGeek 4-en-1, support MSI otuiaim (Amazon répond 503).
 - Aucun prix ni produit modifié. Les chiffres de description absents des nouvelles fiches (casque : 40 mm, 36 Ω, 20 Hz à 20 kHz) peuvent faire afficher « description à vérifier » sur la carte : normal, ils n'étaient pas sourcés.
 
+### Fiches des produits hors budget — 22/12/2026
+
+- Antoni ne veut pas de fiche pour ce qui est déjà acheté (Hagibis, rallonge, multiprise, tapis, JoyGeek) : il ne reste que le support MSI.
+- Cinq fiches ajoutées aux produits hors budget, saisies à la main avec la source dite dans chacune : onduleur APC BR1500G-FR, webcam Insta360 Link 2C, Divoom Timebox-Evo, Kensington VeriMark Desktop 2.0 et Flexbar. Elles viennent de recherches (revendeurs et presse autant que constructeurs), pas de pages lues en entier.
+

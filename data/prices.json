@@ -3964,33 +3964,264 @@
       "icon": "⚡",
       "name": "Onduleur APC BR1500G-FR",
       "price": 300,
-      "utility": "Protection coupures/surtensions · 10 ans"
+      "utility": "Protection coupures/surtensions · 10 ans",
+      "fiche": {
+        "source": "LDLC et fiche Bechtle (pas de fiche se.com complète trouvée), lues par recherche",
+        "manuelle": true,
+        "url": "https://www.ldlc.pro/fiche/PB00108648.html",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Modèle",
+                "APC Back-UPS Pro BR1500G-FR"
+              ],
+              [
+                "Type",
+                "Line-interactive, sinusoïde approchée"
+              ],
+              [
+                "Puissance",
+                "1500 VA / 865 W"
+              ],
+              [
+                "Tension d'entrée",
+                "230 V"
+              ]
+            ]
+          },
+          {
+            "titre": "Prises et batterie",
+            "lignes": [
+              [
+                "Prises",
+                "6 CEE 7/5 (LDLC) : 3 secourues et protégées, 3 protégées seulement"
+              ],
+              [
+                "Autonomie",
+                "Environ 5,5 min à 865 W, 16 min à 430 W (LDLC)"
+              ],
+              [
+                "Batterie",
+                "Plomb scellée ; recharge type 8 h"
+              ]
+            ]
+          },
+          {
+            "titre": "Boîtier",
+            "lignes": [
+              [
+                "Dimensions",
+                "Environ 30,1 × 11,2 × 38 cm"
+              ],
+              [
+                "Poids",
+                "12,7 à 12,8 kg selon la source"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "icon": "📷",
       "name": "Webcam Insta360 Link 2C Blanc Arctique",
       "price": 169.99,
-      "utility": "4K · cadrage IA · HDR · full white"
+      "utility": "4K · cadrage IA · HDR · full white",
+      "fiche": {
+        "source": "Insta360 (annonce officielle) et B&H, lues par recherche",
+        "manuelle": true,
+        "url": "https://www.insta360.com/blog/news/insta360-announces-new-link-2-and-2c.html",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Image",
+            "lignes": [
+              [
+                "Capteur",
+                "1/2 pouce"
+              ],
+              [
+                "Résolution",
+                "4K à 30, 25 ou 24 images/s ; 1080p jusqu'à 60 images/s"
+              ],
+              [
+                "Champ",
+                "79,5° en diagonale (B&H)"
+              ],
+              [
+                "Mise au point",
+                "Automatique (B&H)"
+              ]
+            ]
+          },
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Monture",
+                "Sans nacelle motorisée, contrairement à la Link 2"
+              ],
+              [
+                "Couleur",
+                "Seul le noir trouvé : la version Blanc Arctique n'est pas confirmée"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "icon": "🎨",
       "name": "Divoom Timebox-Evo",
       "price": 41.9,
-      "utility": "Pixel art LED · noir"
+      "utility": "Pixel art LED · noir",
+      "fiche": {
+        "source": "Divoom (page produit) et revendeurs, lues par recherche",
+        "manuelle": true,
+        "url": "https://divoom.com/de/products/divoom-timebox-evo",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Écran et son",
+            "lignes": [
+              [
+                "Écran",
+                "16 × 16 LED en façade"
+              ],
+              [
+                "Haut-parleur",
+                "6 W réglé par DSP, évent basses"
+              ],
+              [
+                "Connexion",
+                "Bluetooth 5.0, entrée AUX et carte SD (revendeur)"
+              ]
+            ]
+          },
+          {
+            "titre": "Batterie et boîtier",
+            "lignes": [
+              [
+                "Batterie",
+                "2500 mAh, environ 6 h (revendeurs)"
+              ],
+              [
+                "Dimensions",
+                "98,5 × 98,5 × 38 mm (revendeur)"
+              ],
+              [
+                "Poids",
+                "316 g (revendeur)"
+              ],
+              [
+                "Recharge",
+                "USB-C ou micro-USB selon les sources : lire la boîte"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "icon": "🔒",
       "name": "Kensington VeriMark Desktop 2.0 (K64741WW)",
       "price_min": 70,
       "price_max": 80,
-      "utility": "Windows Hello empreinte · USB-C/USB-A · alternative Face ID"
+      "utility": "Windows Hello empreinte · USB-C/USB-A · alternative Face ID",
+      "fiche": {
+        "source": "Kensington (page produit et communiqué) et revendeurs, lues par recherche",
+        "manuelle": true,
+        "url": "https://www.kensington.com/p/products/data-protection/fingerprint-security-keys/verimark-desktop-20-fingerprint-key-windows-hello-windows-hello-for-business/",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Produit",
+            "lignes": [
+              [
+                "Référence",
+                "K64741WW"
+              ],
+              [
+                "Capteur",
+                "Lecture à 360°, comparaison dans le capteur"
+              ],
+              [
+                "Connexion",
+                "Câble de 1,2 m, USB-C avec adaptateur USB-A"
+              ],
+              [
+                "Systèmes",
+                "Windows Hello, Intel et ARM ; sécurité de connexion renforcée sous Windows 11 à jour"
+              ]
+            ]
+          },
+          {
+            "titre": "Autres",
+            "lignes": [
+              [
+                "FIDO",
+                "FIDO U2F et FIDO2 (annoncé par un revendeur)"
+              ],
+              [
+                "Garantie",
+                "2 ans limitée"
+              ]
+            ]
+          }
+        ]
+      }
     },
     {
       "icon": "🎛️",
       "name": "Flexbar (Enilinx)",
       "price_min": 155,
       "price_max": 165,
-      "utility": "Touch bar 2K AMOLED programmable · macros · monitoring perfs PC · précommande"
+      "utility": "Touch bar 2K AMOLED programmable · macros · monitoring perfs PC · précommande",
+      "fiche": {
+        "source": "Tom's Guide et AppleInsider (presse fin 2024), lues par recherche",
+        "manuelle": true,
+        "url": "https://www.tomsguide.com/computing/peripherals/macbook-pro-touch-bar-makes-a-return-in-flexbar-its-now-better-than-you-remember-it",
+        "date": "2026-12-22",
+        "groupes": [
+          {
+            "titre": "Écran",
+            "lignes": [
+              [
+                "Taille",
+                "10 pouces, 2170 × 60 pixels"
+              ],
+              [
+                "Dalle",
+                "OLED ou AMOLED selon la source"
+              ],
+              [
+                "Commande",
+                "Tactile, sans boutons physiques"
+              ]
+            ]
+          },
+          {
+            "titre": "Boîtier et connexion",
+            "lignes": [
+              [
+                "Matière",
+                "Alliage d'aluminium"
+              ],
+              [
+                "Dimensions",
+                "Environ 27,4 × 1,5 × 0,8 cm (10,8 × 0,6 × 0,3 pouce)"
+              ],
+              [
+                "Connexion",
+                "USB-C"
+              ]
+            ]
+          }
+        ]
+      }
     }
   ],
   "workflow_phases": [
