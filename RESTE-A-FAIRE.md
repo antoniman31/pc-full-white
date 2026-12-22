@@ -96,7 +96,7 @@ Dans `JOURNAL.md`, avec leur date.
 - [x] Lot 1 : jetons de couleurs et de formes (clair et sombre).
 - [x] Lot 2 : Budget (carte héros, tuiles teintées).
 - [x] Lot 3 : Matériel et fiches techniques.
-- [ ] Lot 4 : Achats et Suivi (Historique, Workflow, Risques).
+- [x] Lot 4 : Achats et Suivi (Historique, Workflow, Risques).
 - [ ] Lot 5 : Réglages.
 - [ ] À vérifier sur le S26 après le lot 1 : le fond lavande en clair, la carte sombre `#11121c` sur le noir, les coins plus ronds ; dis si l'accent indigo te plaît ou s'il faut revenir au bleu AM.31.
 

@@ -551,8 +551,11 @@ a { color: inherit; }
 .tag.risk-low { background: var(--ok-green-pale); color: var(--ok-green); }
 
 /* ---------- Risk / decision cards ---------- */
-.risk-item { padding: var(--esp-14) var(--esp-18); border-bottom: 1px solid var(--outline-variant); }
-.risk-item:last-child { border-bottom: none; }
+.risk-item { padding: var(--esp-14) var(--esp-18); border-radius: var(--shape-m); background: var(--surface); border: 1px solid var(--outline-variant); }
+#risks-list.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par risque, teintée selon l'impact */
+.risk-item:has(.tag.risk-high) { background: var(--tone-orange); border-color: transparent; }
+.risk-item:has(.tag.risk-medium) { background: var(--tone-jaune); border-color: transparent; }
+.risk-item:has(.tag.risk-low) { background: var(--tone-vert); border-color: transparent; }
 .risk-top { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-12); margin-bottom: var(--esp-5); }
 .risk-title { font-weight: 600; font-size: var(--type-body-m); }
 .risk-mitigation { font-size: var(--type-body-s); color: var(--on-surface-variant); }
@@ -563,9 +566,8 @@ a { color: inherit; }
 .decision-choice { font-size: var(--type-body-s); font-weight: 700; color: var(--primary); text-align: right; }
 
 /* ---------- Phase timeline ---------- */
-.phase-list { display: flex; flex-direction: column; }
-.phase-card { border-bottom: 1px solid var(--outline-variant); }
-.phase-card:last-child { border-bottom: none; }
+.phase-list.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par phase */
+.phase-card { background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--shape-m); overflow: hidden; }
 
 /* L'en-tête est le bouton de dépliage : il porte aria-expanded et toute la
    zone cliquable, la carte n'est plus qu'un conteneur. */
@@ -811,7 +813,7 @@ a { color: inherit; }
 .group-head:first-child { margin-top: 0; }
 .group-title { margin: 0; font-size: var(--type-title-s); font-weight: 700; color: var(--on-surface-variant); }
 .group-total { font-family: var(--font-mono); font-size: var(--type-label-l); font-weight: 600; color: var(--on-surface-variant); }
-.item-cards.card { display: grid; gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par produit, au lieu d'un bloc rayé */
+.item-cards.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par produit, au lieu d'un bloc rayé */
 .item-card { background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--shape-m); overflow: hidden; }
 .item-card[open] { background-image: linear-gradient(var(--layer-hover), var(--layer-hover)); }
 /* Grille : icône | nom | prix (+ pastille) | chevron. Le chevron garde sa colonne quel que soit la taille du texte ;
@@ -973,8 +975,8 @@ body.has-send-bar { padding-bottom: 80px; }
 .shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-12); margin: 0 0 var(--esp-8); }
 .shop-name { font-family: var(--font-display); font-weight: 700; font-size: var(--type-title-m); margin: 0; }
 .shop-total { font-family: var(--font-mono); font-weight: 700; }
-.shop-row { display: flex; align-items: center; gap: var(--esp-10); padding: var(--esp-10) var(--esp-14); border-bottom: 1px solid var(--outline-variant); }
-.shop-row:last-child { border-bottom: none; }
+.shop-group > .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--esp-8); background: transparent; border: 0; }   /* une carte par article */
+.shop-row { display: flex; align-items: center; gap: var(--esp-10); padding: var(--esp-10) var(--esp-14); background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--shape-m); }
 .shop-item { flex: 1; min-width: 0; font-weight: 600; font-size: var(--type-body-m); }
 .shop-item span { display: block; font-weight: 400; font-size: var(--type-label-m); color: var(--on-surface-variant); }
 .shop-price { font-family: var(--font-mono); font-weight: 700; font-size: var(--type-body-m); white-space: nowrap; }
