@@ -317,3 +317,10 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - En sombre, une carte n'est plus noire : `--paper` devient `#11121c` ; seul le fond de page reste `#000`. Un peu moins d'économie OLED, assumé. Les tests qui fixaient « carte noire » et l'ancien fond clair ont été remplacés par le nouveau contrat (page noire pure, carte teintée), pas supprimés.
 - Contrastes mesurés avant d'écrire : le plus bas est 4,72:1 (texte discret sur la tuile jaune en sombre) ; axe-core passe sur tous les onglets, clair et sombre.
 
+### Refonte « bento », lot 2 : Budget — 23/12/2026
+
+- Carte « Reste à acheter » en carte héros : accent plein (`--primary`), texte `--on-accent`, piste claire sous les segments de couleur, limite en trait blanc (le rouge se perdait sur l'accent).
+- Les quatre tuiles sortent de la carte et prennent une teinte chacune : acheté vert, total violet, marges jaune, orange quand la marge est négative. Les cartes 2026 et 2027 reprennent jaune et violet.
+- Arrondi de la carte héros : 24 px comme les autres cartes (28 px dans la maquette), pour que le test de cohérence des arrondis continue de tenir sans exception.
+- Tests : le contrôle du thème sombre vérifie maintenant une carte ordinaire (`rgb(17, 18, 28)`) et la carte héros (accent `rgb(157, 177, 255)`). Un débordement à 840 px (tuiles sorties de la carte) corrigé par `min-width: 0` sur les tuiles.
+
