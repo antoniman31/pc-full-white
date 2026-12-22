@@ -96,4 +96,4 @@ Dans `JOURNAL.md`, avec leur date.
 Le bento (tuiles pastel, indigo) a été remplacé le jour même par un design calé sur tes autres dépôts : noir, filet de 1 px, bleu AM.31 (histoire dans `JOURNAL.md`).
 
 - [x] Jetons de couleurs et de formes, Budget, Matériel, Achats, Suivi, Réglages (une seule PR : les jetons changent tout d'un coup).
-- [ ] À vérifier sur le S26 : la carte sombre `#0b0b12` sur le noir et son filet, la carte du budget encadrée de bleu, les risques à filet coloré, les chiffres en texte agrandi ; dis si la densité te va ou s'il faut aérer.
+- [ ] À vérifier sur le S26 : la carte sombre `#0b0b12` sur le noir et son filet, la carte du budget encadrée de bleu, les risques à filet coloré, les chiffres en texte agrandi ; la nouvelle densité (cartes plus aérées, liserés colorés) : dis si elle te va.

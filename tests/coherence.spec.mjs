@@ -112,7 +112,7 @@ test("les cartes ont toutes le même arrondi (12 px) et la même marge intérieu
   expect(fautifs, fautifs.join("\n")).toEqual([]);
   await page.setViewportSize({ width: 412, height: 900 });
   const pad = await page.locator(".card-pad").first().evaluate((e) => getComputedStyle(e).paddingLeft);
-  expect(pad).toBe("16px");
+  expect(pad).toBe("20px");   // --card-pad : 20 px depuis la refonte aérée (23/12/2026), partout
 });
 
 test("les titres n'utilisent plus d'emoji : ce sont des pictogrammes du même jeu", async ({ page }) => {
