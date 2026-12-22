@@ -392,3 +392,9 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Écran principal : Antoni garde le Xiaomi G Pro 27Qi après comparaison avec des mini-LED moins chers et des QD-OLED plus chers (sources dans la conversation).
 - À signaler : les entrées du journal et la section « Refonte filet » de `RESTE-A-FAIRE.md` écrites pour les lots de design portent par erreur la date du 23/12/2026 ; la date réelle était le 22/12/2026 (heure de Paris). Non corrigé ici (une PR, un sujet).
 
+### Montage des ventilos dans le C8 confirmé — 22/12/2026
+
+- Antoni a envoyé le schéma Antec du C8 (emplacements de ventilos et de radiateurs). Il montre en bas 3×140 mm, sur le côté 3×120 mm, à l'arrière 1×140 mm et, en haut, un radiateur de 360 mm : le plan de ventilos et l'AIO 360 tiennent.
+- L'alerte posée plus tôt le même jour venait d'une fiche Newegg qui ne donnait que les ventilos de 160 mm pour le bas : elle était incomplète. La ligne de `RESTE-A-FAIRE.md` est cochée.
+- Reste ouvert sur les ventilos : le courant maximum des connecteurs de la B850-A et des P14 Pro Reverse.
+
