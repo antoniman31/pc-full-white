@@ -44,6 +44,7 @@ Recherches sur le web, sources dans la conversation ; rien n'a été acheté ni 
 - [ ] **Windows 11 Pro à 9,99 €** : Antoni garde la clé OEM. C'est une clé revendue par un tiers, pas une licence Microsoft : elle peut être révoquée. Noter le vendeur et garder la preuve d'achat.
 - [ ] **Stockage** : SSD 2 To plus HDD 5 To pour l'instant ; un second SSD plus tard. Nombre d'emplacements M.2 libres de la B850-A non vérifié.
 - [ ] **Marge** : Antoni accepte un dépassement du budget si les prix montent d'ici juin 2027 (aujourd'hui -26 € vs la prime, -495 € sur le PC seul). Pas de liste de coupes prévue.
+- [ ] **Écran principal** : Antoni garde le Xiaomi G Pro 27Qi (296,53 €), priorité à l'image (jeux solo, films). Alternatives vues et écartées pour l'instant : KTC M27T6 (VA mini-LED, environ 220-270 €, sans test complet), AOC Q27G3XMN (mini-LED, prix contradictoire), QD-OLED 240 Hz à environ 379-386 € (AOC Q27G41ZDF, Lenovo Legion 27Q-10). Reconfirmer le prix du Xiaomi avant l'achat : 299 € au lancement, 349 € chez Fnac.
 
 ## Améliorations du site
 
