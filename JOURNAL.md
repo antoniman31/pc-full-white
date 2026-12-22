@@ -349,3 +349,11 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Fait dans `style.css` seulement : jetons de couleurs et de formes réécrits, jetons `--tone-*` supprimés, carte héros du budget devenue une carte à filet bleu, tuiles, risques (filet rouge, ambre ou vert selon l'impact), fiches et frise sans fond teinté, ombre des cartes retirée. Structure HTML inchangée.
 - Tests mis à jour sur les nouvelles valeurs (fond clair `#f7f9fc`, carte sombre `#0b0b12`, arrondi 12 px, filet bleu du héros), aucun supprimé ni affaibli.
 
+### Refonte « filet », retouche : plus d'air et un peu de relief — 23/12/2026
+
+- Retour d'Antoni sur le rendu : « trop plat » et « trop dense ». Maquette en trois variantes (actuel, aéré, aéré avec relief) ; il a choisi la troisième.
+- Air : marge intérieure des cartes 16 → 20 px (`--card-pad`), écart entre cartes du matériel 8 → 12 px, lignes du matériel 64 → 72 px, écart des tuiles du budget 10 → 12 px.
+- Relief, sans ombre ni police d'affichage : liseré d'accent en haut de la carte du budget avec un dégradé discret, liseré coloré en haut de chaque tuile (vert pour acheté et marge, rouge pour un dépassement, bleu sinon), titres de groupe en capitales espacées précédés d'une barre bleue.
+- Écart avec la maquette : les tuiles du budget restent quatre (acheté, total, marge, marge PC), en grille 2 × 2 sur téléphone, car la maquette n'en montrait que trois ; l'icône du matériel reste à 48 px (la maquette en montrait 52) pour garder la grille d'origine.
+- Test de marge intérieure des cartes (`coherence.spec.mjs`) mis à jour de 16 à 20 px.
+
