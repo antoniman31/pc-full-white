@@ -65,7 +65,7 @@ Le 1er et le 15 de chaque mois à 7 h UTC, ou à la main (*Actions → Relevé d
 
 **État de vérification.** À chaque relevé (hors essai et sélection partielle), chaque article suivi reçoit `verif` dans `prices.json` : `{date, etat, raison}`, avec `etat` = `verifie` (prix confirmé par assez de sites), `a_confirmer` (1 source sur 2 requises, variation trop forte…), `sans_reponse` ou `sans_source`. Seul `verifie` compte comme une vérification. Le résumé du relevé commence par la liste des articles non vérifiés et leur raison. Un renommage fait depuis le site (`data/changes.json`) marque l'article « produit modifié » : ses sources ne sont plus lues tant que ce renommage reste dans `changes.json`.
 
-**Google Shopping et Amazon (SerpApi).** Pour les articles que les fiches directes ne confirment pas (Cdiscount, Darty et Fnac interdisent les robots, Materiel.net refuse GitHub, Amazon n'a pas d'API ouverte). Forfait gratuit de 250 recherches par mois ; au plus 40 par passage (25 Shopping, 15 Amazon, Amazon en dernier recours). Une offre vue il y a moins de 14 jours reste valable si le vendeur ne ressort pas aujourd'hui (« mémorisée » dans le rapport). Les produits de référence génériques (`auto: false`) ne sont jamais écrits sans ton accord. Activation : secret de dépôt `SERPAPI_KEY` (*Settings → Secrets and variables → Actions*). Sans lui, le complément est désactivé sans rien casser.
+**Google Shopping et Amazon (SerpApi).** Pour les articles que les fiches directes ne confirment pas (Cdiscount, Darty et Fnac interdisent les robots, Materiel.net refuse GitHub, Amazon n'a pas d'API ouverte). Forfait gratuit de 250 recherches par mois ; au plus 40 par passage (25 Shopping, 15 Amazon, Amazon en dernier recours). Une offre vue il y a moins de 14 jours reste valable si le vendeur ne ressort pas aujourd'hui (« mémorisée » dans le rapport). Un vendeur situé hors de l'Union européenne d'après son nom (`.co.ke`, `.co.uk`…, ou la liste `HORS_UE` de `shopping.py` pour un `.com`) est écarté : port, douane et TVA s'ajouteraient. Les produits de référence génériques (`auto: false`) ne sont jamais écrits sans ton accord. Activation : secret de dépôt `SERPAPI_KEY` (*Settings → Secrets and variables → Actions*). Sans lui, le complément est désactivé sans rien casser.
 
 **Modes manuels** (champ *mode*) :
 
@@ -134,7 +134,7 @@ npx playwright test                                # ~415 tests, environ 4 minut
 
 | Tests | Nombre | Rôle |
 |---|---|---|
-| `scraper/tests` (Python) | 176 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
+| `scraper/tests` (Python) | 179 | extraction, concordance, recalcul des totaux, changements, Shopping, fiches techniques |
 | `tests/unit` (Node) | 21 | nettoyage des changements locaux, calcul du budget |
 | `tests/*.spec.mjs` (Playwright, bureau et mobile) | ~415 | accessibilité (axe, clair et sombre), clavier, cohérence visuelle, envoi, relevé, fraîcheur, politique de sécurité |
 
