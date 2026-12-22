@@ -364,3 +364,13 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Première carte de l'onglet avec filet bleu et dégradé discret : Réglages (Apparence), Suivi › Historique (reste à acheter), Suivi › Workflow (phase 0). Les onglets Matériel, Achats et Risques n'ont que des lignes de liste : pas de carte à mettre en avant, ils n'ont donc pas de dégradé (les maquettes y montraient une carte d'en-tête qui n'existe pas dans le site).
 - Titres de sous-section et de carte (`.section-title.sub`, `.sub-title`) : capitales espacées bleues précédées de la barre d'accent, comme « À acheter ». Les grands titres de page gardent leur style.
 
+### Passe de cohérence après captures de tous les écrans — 23/12/2026
+
+- Captures des 9 écrans, clair et sombre, à 390 et 1280 px : le style de #135 tient partout. Six écarts corrigés dans `style.css`.
+- Décisions clés (Suivi › Risques) : sur téléphone, la valeur recouvrait le libellé « Mobilier ». Les deux passent maintenant l'un sous l'autre quand ils ne tiennent pas côte à côte, sans couper de mot.
+- Articles achetés ou possédés : la pastille passe sous le prix, le nom ne s'étale plus sur 5 à 7 lignes.
+- Tuiles du Budget : le montant ne se coupe plus avant son €, deux tuiles par ligne à partir de 840 px.
+- Titres de boutique (Achats) : même titre de groupe que « À acheter » (capitales bleues avec barre).
+- Note sous les écrans (Périphériques) : marge au-dessus.
+- Non touché : la largeur des listes de Matériel sur grand écran. La règle `max-width: 56rem` existe déjà (mesure à 1280 px : 986 px de large, à cause de la taille de texte de base) ; je n'ai pas resserré sans demande.
+
