@@ -331,3 +331,9 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - La fiche technique repliable s'affiche sur sa teinte violette. Contrastes vérifiés par axe-core sur tous les onglets.
 - Un échec isolé de `finitions.spec.mjs:36` (première colonne figée du tableau d'historique) sous charge de la suite complète ; il passe deux fois de suite seul et l'écran n'est pas touché par ce lot : relance, pas de cause trouvée à ce stade, à surveiller.
 
+### Refonte « bento », lot 4 : Achats et Suivi — 23/12/2026
+
+- Achats : une carte par article (au lieu d'un bloc rayé par boutique). Suivi › Workflow : une carte par phase. Suivi › Risques : une carte par risque, teintée selon l'impact (orange élevé, jaune moyen, vert faible), via `:has()` sur la pastille d'impact, sans toucher au JavaScript.
+- Historique n'a pas changé : ses graphiques et son tableau de chaleur portent déjà leurs propres couleurs, les remettre à plat aurait demandé de la logique, hors périmètre d'un lot de style.
+- Un débordement à 320 px, vu échouer, venait des lignes de grille qui refusaient de descendre sous leur contenu : `grid-template-columns: minmax(0, 1fr)` sur les quatre conteneurs en grille (Matériel, Achats, Workflow, Risques).
+
