@@ -310,46 +310,46 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Tests : `tests/pwa.spec.mjs` (5), avec les service workers autorisés ; tous les autres tournent avec les service workers bloqués. Les trois tests qui touchent le comportement de la page (hors ligne, API GitHub, bouton Installer) ont été vus échouer sur l'ancien `app.js`.
 - Non testé : l'invite d'installation de Chrome (elle n'existe pas dans le navigateur de test ; seule la logique du bouton est simulée) et l'ouverture réelle sur le S26.
 
-### Refonte « bento », lot 1 : jetons de couleurs et de formes — 23/12/2026
+### Refonte « bento », lot 1 : jetons de couleurs et de formes — 22/12/2026
 
 - Antoni choisit la direction C (tuiles arrondies, teintes pastel) après quatre maquettes (A cockpit mono, B papier, C bento, D console RGB). Fond sombre : noir pur gardé pour la page, cartes et tuiles teintées par-dessus ; badges des listes : icônes Material gardées ; version PC (≥ 600 px) déduite au code, sans maquette. Chantier par lots, une PR chacun : 1 jetons, 2 Budget, 3 Matériel et fiches, 4 Achats et Suivi, 5 Réglages.
 - Lot 1 (`style.css` seulement) : accent indigo `#2d4bd8` (clair) / `#9db1ff` (sombre) à la place du bleu AM.31 foncé, fond de page lavande en clair, encre et séparateurs recalés, formes plus rondes (`--shape-s` 12, `--shape-m` 24, `--shape-l` 28 px), quatre jetons de tuile (`--tone-vert`, `-orange`, `-violet`, `-jaune`) prêts pour les lots suivants.
 - En sombre, une carte n'est plus noire : `--paper` devient `#11121c` ; seul le fond de page reste `#000`. Un peu moins d'économie OLED, assumé. Les tests qui fixaient « carte noire » et l'ancien fond clair ont été remplacés par le nouveau contrat (page noire pure, carte teintée), pas supprimés.
 - Contrastes mesurés avant d'écrire : le plus bas est 4,72:1 (texte discret sur la tuile jaune en sombre) ; axe-core passe sur tous les onglets, clair et sombre.
 
-### Refonte « bento », lot 2 : Budget — 23/12/2026
+### Refonte « bento », lot 2 : Budget — 22/12/2026
 
 - Carte « Reste à acheter » en carte héros : accent plein (`--primary`), texte `--on-accent`, piste claire sous les segments de couleur, limite en trait blanc (le rouge se perdait sur l'accent).
 - Les quatre tuiles sortent de la carte et prennent une teinte chacune : acheté vert, total violet, marges jaune, orange quand la marge est négative. Les cartes 2026 et 2027 reprennent jaune et violet.
 - Arrondi de la carte héros : 24 px comme les autres cartes (28 px dans la maquette), pour que le test de cohérence des arrondis continue de tenir sans exception.
 - Tests : le contrôle du thème sombre vérifie maintenant une carte ordinaire (`rgb(17, 18, 28)`) et la carte héros (accent `rgb(157, 177, 255)`). Un débordement à 840 px (tuiles sorties de la carte) corrigé par `min-width: 0` sur les tuiles.
 
-### Refonte « bento », lot 3 : Matériel et fiches — 23/12/2026
+### Refonte « bento », lot 3 : Matériel et fiches — 22/12/2026
 
 - Chaque produit devient sa propre carte arrondie (au lieu d'un bloc rayé), avec un espace entre les cartes ; le conteneur `.item-cards` reste une `.card` transparente pour que la règle « toutes les cartes ont le même arrondi » tienne sans exception.
 - Icône de ligne passée de 36 à 48 px, dans un carré teinté (violet, vert une fois acheté) ; les icônes Material restent (choix d'Antoni), pas d'abréviations en lettres.
 - La fiche technique repliable s'affiche sur sa teinte violette. Contrastes vérifiés par axe-core sur tous les onglets.
 - Un échec isolé de `finitions.spec.mjs:36` (première colonne figée du tableau d'historique) sous charge de la suite complète ; il passe deux fois de suite seul et l'écran n'est pas touché par ce lot : relance, pas de cause trouvée à ce stade, à surveiller.
 
-### Refonte « bento », lot 4 : Achats et Suivi — 23/12/2026
+### Refonte « bento », lot 4 : Achats et Suivi — 22/12/2026
 
 - Achats : une carte par article (au lieu d'un bloc rayé par boutique). Suivi › Workflow : une carte par phase. Suivi › Risques : une carte par risque, teintée selon l'impact (orange élevé, jaune moyen, vert faible), via `:has()` sur la pastille d'impact, sans toucher au JavaScript.
 - Historique n'a pas changé : ses graphiques et son tableau de chaleur portent déjà leurs propres couleurs, les remettre à plat aurait demandé de la logique, hors périmètre d'un lot de style.
 - Un débordement à 320 px, vu échouer, venait des lignes de grille qui refusaient de descendre sous leur contenu : `grid-template-columns: minmax(0, 1fr)` sur les quatre conteneurs en grille (Matériel, Achats, Workflow, Risques).
 
-### Refonte « bento », lot 5 : Réglages — 23/12/2026
+### Refonte « bento », lot 5 : Réglages — 22/12/2026
 
 - Réglages avait déjà pris le style des cartes par les jetons du lot 1. Reste le sélecteur de thème (et celui de l'affichage de l'historique) : trois pastilles séparées de même largeur au lieu d'un bloc soudé ; la pastille choisie en accent plein.
 - Fin de la refonte : les cinq lots sont fusionnés. Non fait volontairement : la maquette desktop (déduite au code, au choix d'Antoni), l'écran Historique (graphiques) et les badges en lettres (icônes Material gardées).
 
-### Refonte « filet » : le design calé sur les autres dépôts — 23/12/2026
+### Refonte « filet » : le design calé sur les autres dépôts — 22/12/2026
 
 - Antoni trouvait le bento (tuiles pastel, coins de 24 px, indigo) trop éloigné de ses autres dépôts. Lecture de game-library, Bricks_List, menu-cantine-pwa et AM31_Tracker : fond noir pur, cartes à peine plus claires, filet de 1 px au lieu d'ombres ou d'aplats, un seul accent, coins de 8 à 16 px.
 - Choix d'Antoni : bleu AM.31 (`#2a62c9` en clair, `#8db8ff` en sombre pour le texte), aucune police d'affichage (Inter ou police système, aucun fichier ajouté), cartes noires à filet de 1 px et coins de 12 px, variante B (carte du budget encadrée de bleu, tuiles compactes), icônes Material gardées plutôt que des abréviations de trois lettres.
 - Fait dans `style.css` seulement : jetons de couleurs et de formes réécrits, jetons `--tone-*` supprimés, carte héros du budget devenue une carte à filet bleu, tuiles, risques (filet rouge, ambre ou vert selon l'impact), fiches et frise sans fond teinté, ombre des cartes retirée. Structure HTML inchangée.
 - Tests mis à jour sur les nouvelles valeurs (fond clair `#f7f9fc`, carte sombre `#0b0b12`, arrondi 12 px, filet bleu du héros), aucun supprimé ni affaibli.
 
-### Refonte « filet », retouche : plus d'air et un peu de relief — 23/12/2026
+### Refonte « filet », retouche : plus d'air et un peu de relief — 22/12/2026
 
 - Retour d'Antoni sur le rendu : « trop plat » et « trop dense ». Maquette en trois variantes (actuel, aéré, aéré avec relief) ; il a choisi la troisième.
 - Air : marge intérieure des cartes 16 → 20 px (`--card-pad`), écart entre cartes du matériel 8 → 12 px, lignes du matériel 64 → 72 px, écart des tuiles du budget 10 → 12 px.
@@ -357,14 +357,14 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Écart avec la maquette : les tuiles du budget restent quatre (acheté, total, marge, marge PC), en grille 2 × 2 sur téléphone, car la maquette n'en montrait que trois ; l'icône du matériel reste à 48 px (la maquette en montrait 52) pour garder la grille d'origine.
 - Test de marge intérieure des cartes (`coherence.spec.mjs`) mis à jour de 16 à 20 px.
 
-### Refonte « filet », cohérence de toutes les cartes — 23/12/2026
+### Refonte « filet », cohérence de toutes les cartes — 22/12/2026
 
 - Demande d'Antoni : la même direction artistique sur toutes les cartes que sur la page Budget. Maquettes validées (Achats, Workflow, Risques, Réglages, clair et sombre), puis appliquées.
 - Règle : les grandes cartes (`.card-pad`, phases du workflow, « depuis ta dernière visite », points critiques) ont un liseré d'accent de 3 px en haut, rouge pour les points critiques. Les conteneurs de lignes (produits, boutiques, risques) n'en ont pas : un liseré sur chaque ligne ferait un sapin.
 - Première carte de l'onglet avec filet bleu et dégradé discret : Réglages (Apparence), Suivi › Historique (reste à acheter), Suivi › Workflow (phase 0). Les onglets Matériel, Achats et Risques n'ont que des lignes de liste : pas de carte à mettre en avant, ils n'ont donc pas de dégradé (les maquettes y montraient une carte d'en-tête qui n'existe pas dans le site).
 - Titres de sous-section et de carte (`.section-title.sub`, `.sub-title`) : capitales espacées bleues précédées de la barre d'accent, comme « À acheter ». Les grands titres de page gardent leur style.
 
-### Passe de cohérence après captures de tous les écrans — 23/12/2026
+### Passe de cohérence après captures de tous les écrans — 22/12/2026
 
 - Captures des 9 écrans, clair et sombre, à 390 et 1280 px : le style de #135 tient partout. Six écarts corrigés dans `style.css`.
 - Décisions clés (Suivi › Risques) : sur téléphone, la valeur recouvrait le libellé « Mobilier ». Les deux passent maintenant l'un sous l'autre quand ils ne tiennent pas côte à côte, sans couper de mot.
@@ -374,7 +374,7 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - Note sous les écrans (Périphériques) : marge au-dessus.
 - Non touché : la largeur des listes de Matériel sur grand écran. La règle `max-width: 56rem` existe déjà (mesure à 1280 px : 986 px de large, à cause de la taille de texte de base) ; je n'ai pas resserré sans demande.
 
-### Matériel et Achats : carte héros comme le Budget — 23/12/2026
+### Matériel et Achats : carte héros comme le Budget — 22/12/2026
 
 - Antoni : Achats et Matériel ne sont pas cohérents avec les autres écrans. Écart relevé sur les captures : Budget, Suivi et Réglages sont faits de cartes encadrées avec liseré et une première carte mise en avant ; Matériel et Achats étaient des listes à plat, avec un résumé en petit texte et un gros titre en police d'affichage. Direction validée sur un prototype injecté dans le vrai site.
 - Chaque onglet (PC, Périphériques, Mobilier, Achats) ouvre maintenant par une carte héros `.tab-hero` : titre en capitales bleues avec barre, montant en grand, ligne de résumé, barre d'avancement (sauf Achats, qui garde sa phrase sur la boutique la moins chère). Même habillage que `.progress-card` du Budget (une seule règle CSS partagée).
@@ -402,4 +402,9 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 
 - Question d'Antoni : les ARCTIC BioniX de 2026 sont-ils disponibles ? Oui : les BioniX P12 et P14 A-RGB sont sortis en août 2026 (120 et 140 mm, noir et blanc, à l'unité ou en pack de trois, montage modulaire en guirlande), vendus sur la boutique ARCTIC et chez plusieurs revendeurs.
 - Ils se placent sous la gamme Pro et ne sont pas des Reverse. Aucune version Reverse-blade trouvée : la ligne de veille de `watch_list` le dit, le plan P12/P14 Pro Reverse reste le bon. Aucun produit ni prix modifié.
+
+### Dates des entrées de design corrigées — 22/12/2026
+
+- Les dix entrées de la refonte de design (lots « bento », « filet », cohérence, cartes héros) et le titre de la section « Refonte filet » de `RESTE-A-FAIRE.md` portaient « 23/12/2026 » ; la date réelle, en heure de Paris, était le 22/12/2026. Remplacées, rien d'autre modifié.
+- Restent à corriger : le commentaire de `tests/coherence.spec.mjs` (ligne 115) et celui de `tests/a11y.spec.mjs` (ligne 212), qui citent « 23/12/2026 ». Pas touchés ici : changer un fichier de test relance la CI lourde pour une date dans un commentaire.
 
