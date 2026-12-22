@@ -398,3 +398,8 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - L'alerte posée plus tôt le même jour venait d'une fiche Newegg qui ne donnait que les ventilos de 160 mm pour le bas : elle était incomplète. La ligne de `RESTE-A-FAIRE.md` est cochée.
 - Reste ouvert sur les ventilos : le courant maximum des connecteurs de la B850-A et des P14 Pro Reverse.
 
+### Veille BioniX précisée — 22/12/2026
+
+- Question d'Antoni : les ARCTIC BioniX de 2026 sont-ils disponibles ? Oui : les BioniX P12 et P14 A-RGB sont sortis en août 2026 (120 et 140 mm, noir et blanc, à l'unité ou en pack de trois, montage modulaire en guirlande), vendus sur la boutique ARCTIC et chez plusieurs revendeurs.
+- Ils se placent sous la gamme Pro et ne sont pas des Reverse. Aucune version Reverse-blade trouvée : la ligne de veille de `watch_list` le dit, le plan P12/P14 Pro Reverse reste le bon. Aucun produit ni prix modifié.
+
