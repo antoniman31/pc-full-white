@@ -134,6 +134,22 @@ class Filtrage(unittest.TestCase):
         direct = to_results([o], {"match": ["z207"], "exclude": []}, set(), suffix="")
         self.assertEqual(direct[0].retailer, "Amazon.fr")
 
+    def test_vendeurs_hors_union_europeenne_reconnus_au_nom(self):
+        for nom in ("xiaomihomekenya.co.ke", "Amazon.co.uk - Seller", "Digitec.ch", "Microless.com", "microless"):
+            self.assertTrue(shopping.outside_eu(nom), nom)
+        for nom in ("Amazon.fr - Seller", "myOEM.de", "eKeys.it", "eBay DE", "Premiumcdkeys.com", "Boulanger", "shop.eu",
+                    "BUT Marketplace", "Kaufland.fr - Digital-Sell", "S.A. Dupont"):
+            self.assertFalse(shopping.outside_eu(nom), nom)
+
+    def test_vendeur_hors_union_europeenne_ecarte_et_dit_dans_le_journal(self):
+        # Relevé du 16/12/2026 : la lampe passait à 42,88 € à cause d'un vendeur kényan.
+        cfg = {"match": ["z207"], "exclude": []}
+        offers = [shopping.ShopOffer("Logitech Z207 Blanc", "xiaomihomekenya.co.ke", 42.88, "https://g/1"),
+                  shopping.ShopOffer("Logitech Z207 Blanc", "Amazon.fr - Seller", 56.76, "https://g/2")]
+        self.assertEqual([r.value for r in to_results(offers, cfg, set())], [56.76])
+        self.assertEqual(shopping.sample_rejected(offers, cfg),
+                         ["Logitech Z207 Blanc (42.88 €, vendeur hors Union européenne : xiaomihomekenya.co.ke)"])
+
     def test_quantite_multiplie_le_prix_unitaire(self):
         res = to_results(self.offers()[:2], {"match": ["z207"], "exclude": [], "qty": 3}, set())
         self.assertEqual(res[0].value, 162.0)
@@ -286,6 +302,13 @@ class Passage(unittest.TestCase):
         res = run(d, {"items": {"enceintes": cfg}}, f, TODAY, log=lambda *_: None)
         self.assertEqual(res.decisions["enceintes"].new, 55.0)
         self.assertFalse(any(o["retailer"].startswith("Fnac") for o in item["offers"]))
+
+    def test_offre_memorisee_d_un_vendeur_hors_union_europeenne_est_oubliee(self):
+        d, item, pages, cfg = self.memo("2026-10-30", label="xiaomihomekenya.co.ke (via Google Shopping)")
+        f, _, _ = make_fetcher(pages)
+        res = run(d, {"items": {"enceintes": cfg}}, f, TODAY, log=lambda *_: None)
+        self.assertEqual(res.decisions["enceintes"].new, 55.0)
+        self.assertFalse(any("kenya" in o["retailer"] for o in item["offers"]))
 
     def test_offre_du_jour_du_meme_marchand_remplace_la_memorisee(self):
         d, item, pages, cfg = self.memo("2026-10-30")
