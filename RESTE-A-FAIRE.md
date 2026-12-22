@@ -2,7 +2,7 @@
 
 > Anciennement `TODO.md` (renommé le 16/11/2026, règle commune des dépôts). L'histoire et les décisions sont dans `JOURNAL.md`.
 
-Liste de travail courte, pas un journal. Dernière mise à jour : 10/12/2026.
+Liste de travail courte, pas un journal. Dernière mise à jour : 22/12/2026.
 Le projet est un suivi de budget et de montage pour un achat en mai-juin 2027 :
 ne pas sur-construire.
 
@@ -29,6 +29,17 @@ L'essentiel d'abord ; le détail et les points plus anciens restent dans les sec
 - [ ] Prix à reconfirmer : lampe Xiaomi 1S, outils Amazon, type de licence Windows 11 Pro, velcro (7,77 € saisi, une seule source) et support otuiaim (22,14 € lu sur la fiche Amazon B0CXY4NBK6 le 10/12/2026, à relire avant l'achat : le relevé ne lit pas Amazon).
 - [ ] Prix non vérifiés (décision du 10/12/2026 : vraiment tous) : fait pour le G Pro 27Qi (fiche Pixmania), l'OS et le support MSI (recherche SerpApi). **À faire** : choisir deux produits précis (tournevis magnétique, serre-câbles blancs) à la place de « outils de montage ». **À vérifier au prochain relevé** (lance un « Essai » dans Réglages) : boîtier, ventilos SIDE, lampe, velcro, clips, OS et support MSI ne passent que par les recherches SerpApi, aucune fiche directe lisible n'ayant été trouvée.
 - [x] Relevé automatique le 1er et le 15 (dernier : 15/11, 21 prix vérifiés sur 26 articles couverts, 29 à suivre).
+
+## Constats de la recherche du 22/12/2026 (ce qui reste à acheter)
+
+Recherches sur le web, sources dans la conversation ; rien n'a été acheté ni modifié dans les produits.
+
+- [ ] **Montage des ventilos dans le C8** : le boîtier est le blanc simple, sans ventilos (confirmé). Les fiches du C8 donnent 2 emplacements de 160 mm en bas et 1 de 140 mm à l'arrière, alors que le plan prévoit 3 ventilos de 140 mm en bas et 3 de 120 mm sur le côté. Antoni garde son plan : à confirmer avec le manuel Antec avant d'acheter.
+- [ ] **Connecteurs ventilo de la B850-A** : le manuel liste CHA_FAN1 à 4, CPU_FAN, CPU_OPT et AIO_PUMP (7). Il reste environ 5 connecteurs pour 7 ventilos ; les P12 Pro Reverse sont limités à 2 par port de 1 A, et le courant maximum des connecteurs de la carte et des P14 Pro Reverse n'est pas trouvé. ARCTIC vend un hub de ventilos (jusqu'à 10 ventilos) et fournit un répartiteur avec les P14 Pro Reverse. Les Reverse n'acceptent que le PWM. Antoni préfère ne pas ajouter de hub pour l'instant.
+- [ ] **Bras ONKRON G160-W** : 8 kg par bras et 16 kg au total (source la plus cohérente), pas 10 kg. Le G Pro 27Qi pèse 3,9 kg sans pied (6 kg avec) : il passe. VESA du 27Qi à confirmer (75×75 ou 100×100), le bras accepte les deux.
+- [ ] **IKEA France** : stock du bureau UTESPELARE (réf. 105.715.32) et de la chaise MATCHSPEL gris clair (réf. 905.715.28 en Allemagne et en Lettonie, à vérifier sur la fiche française) à contrôler sur ikea.fr ou en magasin. La chaise est marquée « dernière chance d'achat » en Lettonie. Les budgets (219 € et 179 €) viennent d'un devis réel d'Antoni : à garder.
+- [ ] **Enceintes** : le Z407 n'existe pas en blanc en France (graphite ou noir, 109,99 € chez Logitech, soit environ 54 € de plus). Antoni garde le Z207 blanc.
+- [ ] **Achat de la RAM et du CPU en juin 2027** : décision d'Antoni, sans plafond de prix. Les prévisions placent le pic de tension de la RAM jusqu'au deuxième trimestre 2027 ; le prix du jour sera à regarder au moment de l'achat.
 
 ## Améliorations du site
 

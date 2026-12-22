@@ -4017,9 +4017,10 @@
   ],
   "watch_list": [
     "Version Reverse-blade du BioniX P12/P14 (si sortie → switch complet du lineup ventilos)",
-    "RTX 5070 Ti Super 24Go — attendue CES 2027",
-    "Pénurie mémoire RAM/SSD — hausse continue, analyses évoquant plusieurs années",
-    "Disponibilité A24i 2026 (délai d'expédition signalé chez certains revendeurs)"
+    "RTX 5070 Ti Super 24Go — prête chez les partenaires mais en attente (GDDR7 3Go trop cher), aucune date annoncée",
+    "Pénurie mémoire RAM/SSD — prix très hauts jusqu'en 2027 au moins ; RAM et CPU achetés au prix du jour en juin 2027, sans plafond fixé",
+    "Disponibilité A24i 2026 (délai d'expédition signalé chez certains revendeurs)",
+    "Zen 6 (Olympic Ridge) attendu en 2027, probablement après le Computex 2027 ; version X3D non confirmée. La B850-A (BIOS 64 Mo) est annoncée compatible AM5/Zen 6"
   ],
   "budget_rules": [
     {
