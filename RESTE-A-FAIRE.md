@@ -107,7 +107,7 @@ Dans `JOURNAL.md`, avec leur date.
 - [ ] Mode avion, puis ouvre l'application : la page s'affiche avec le bandeau « Hors ligne : les prix affichés datent du … ». Réseau remis : le bandeau disparaît après rechargement.
 - [ ] L'écran de lancement est noir ; en thème clair, note si le flash sombre te gêne (le manifeste ne peut fixer qu'une couleur).
 
-## Refonte « filet » (23/12/2026)
+## Refonte « filet » (22/12/2026)
 
 Le bento (tuiles pastel, indigo) a été remplacé le jour même par un design calé sur tes autres dépôts : noir, filet de 1 px, bleu AM.31 (histoire dans `JOURNAL.md`).
 
