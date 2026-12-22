@@ -43,24 +43,32 @@
    color-scheme, posé plus bas. Une seule palette à maintenir au lieu de deux
    blocs à garder synchronisés. En sombre, les teintes de texte s'éclaircissent
    au lieu de s'assombrir ; les ratios sont mesurés par axe-core sur les deux.
-   Le sombre est un noir pur (#000, écran OLED) : les cartes se distinguent par un contour,
-   pas par une ombre ni par un gris plus clair. */
+   Le fond de page sombre reste un noir pur (#000, écran OLED). Depuis la refonte « bento » (23/12/2026), les cartes
+   et les tuiles posées dessus sont teintées (--paper, --tone-*) au lieu d'être noires : elles se détachent par leur
+   teinte, en plus du contour. Les teintes des tuiles sont des fonds de texte : chaque texte posé dessus a ses
+   ratios mesurés, en clair comme en sombre. */
 :root {
   /* Couleurs de marque */
   --am31-blue: #5493FF;        /* non textuel uniquement */
-  --am31-blue-dark: light-dark(#2a62c9, #8db8ff);   /* texte et fond des éléments actifs ; 5,40:1 en clair, 7,2:1 en sombre */
-  --am31-blue-pale: light-dark(#eaf1ff, #0a1528);
+  --am31-blue-dark: light-dark(#2d4bd8, #9db1ff);   /* texte et fond des éléments actifs ; 6,75:1 sur carte en clair, 9,0:1 en sombre */
+  --am31-blue-pale: light-dark(#e6eaff, #141a3a);
   --logo-contour: #2464c0;       /* bleu d'origine du logo AM.31 : contour (graphique, 3:1 minimum) */
   --logo-remplissage: #4aabff;   /* bleu d'origine du logo AM.31 : remplissage */
-  --am31-blue-line: light-dark(#d7e6ff, #203a66);
+  --am31-blue-line: light-dark(#d4dbff, #2b3566);
 
   /* Neutres */
-  --ink: light-dark(#12182b, #e8ecf5);
-  --ink-soft: light-dark(#4a5468, #b4bccd);
-  --ink-faint: light-dark(#636b7f, #98a1b5);        /* 5,05:1 en clair (était #8b93a7, 3,08:1), 6,5:1 en sombre */
-  --paper: light-dark(#ffffff, #000000);
-  --paper-off: light-dark(#f7f9fc, #000000);
-  --paper-line: light-dark(#e7ebf3, #2e3547);
+  --ink: light-dark(#1b1b2f, #eceaff);
+  --ink-soft: light-dark(#4a4a63, #bcbdd6);
+  --ink-faint: light-dark(#5d5d78, #a0a2bf);        /* 4,89:1 au plus bas, sur la tuile violette en clair ; 4,72:1 sur la tuile jaune en sombre */
+  --paper: light-dark(#ffffff, #11121c);            /* fond des cartes */
+  --paper-off: light-dark(#f3f1fb, #000000);        /* fond de page */
+  --paper-line: light-dark(#e0dcf0, #2a2c44);
+
+  /* Tuiles teintées du budget (une couleur = un sens). Fonds de texte : --ink, --ink-soft et --ink-faint y gardent 4,5:1. */
+  --tone-vert: light-dark(#d9f5e3, #173a29);        /* acheté, validé */
+  --tone-orange: light-dark(#ffe1d6, #4a2a20);      /* écart, dépassement */
+  --tone-violet: light-dark(#e4defc, #2a2650);      /* totaux, neutre */
+  --tone-jaune: light-dark(#fff1c9, #43361a);       /* à surveiller */
 
   /* Statuts — chaque teinte foncée est lisible sur son fond pâle */
   --ok-green: light-dark(#0f6b47, #5fd6a2);         /* 5,93:1 sur --ok-green-pale en clair (était #1fa971, 2,74:1) */
@@ -72,7 +80,7 @@
   --risk-red-line: light-dark(#f3caca, #4d1d21);
 
   /* Texte posé sur un fond --am31-blue-dark : blanc en clair, quasi noir sur le bleu pâle du thème sombre */
-  --on-accent: light-dark(#ffffff, #0f1420);
+  --on-accent: light-dark(#ffffff, #0b1030);
   --nav-bg: light-dark(rgba(255, 255, 255, 0.86), rgba(0, 0, 0, 0.94));
 
   /* Catégories du budget (donut, légende, barre d'avancement). Non textuelles :
@@ -114,9 +122,9 @@
 
   /* Formes (rôles Material 3) */
   --shape-xs: 4px;     /* pastilles de statut, case à cocher, point du logo */
-  --shape-s: 8px;      /* groupes de checklist, bandeaux de résultat */
-  --shape-m: 12px;     /* cartes */
-  --shape-l: 16px;     /* carte de progression */
+  --shape-s: 12px;     /* groupes de checklist, bandeaux de résultat */
+  --shape-m: 24px;     /* cartes et tuiles */
+  --shape-l: 28px;     /* carte de progression */
   --shape-full: 999px; /* onglets, tags, barre de progression */
 
   /* Élévation : deux niveaux seulement */

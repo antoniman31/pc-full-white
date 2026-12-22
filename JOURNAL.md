@@ -309,3 +309,11 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 - `stamp_assets.py` écrit dans `sw.js` la liste des fichiers gardés et une empreinte de l'ensemble (nom du cache) ; `--check` en CI échoue si c'est périmé.
 - Tests : `tests/pwa.spec.mjs` (5), avec les service workers autorisés ; tous les autres tournent avec les service workers bloqués. Les trois tests qui touchent le comportement de la page (hors ligne, API GitHub, bouton Installer) ont été vus échouer sur l'ancien `app.js`.
 - Non testé : l'invite d'installation de Chrome (elle n'existe pas dans le navigateur de test ; seule la logique du bouton est simulée) et l'ouverture réelle sur le S26.
+
+### Refonte « bento », lot 1 : jetons de couleurs et de formes — 23/12/2026
+
+- Antoni choisit la direction C (tuiles arrondies, teintes pastel) après quatre maquettes (A cockpit mono, B papier, C bento, D console RGB). Fond sombre : noir pur gardé pour la page, cartes et tuiles teintées par-dessus ; badges des listes : icônes Material gardées ; version PC (≥ 600 px) déduite au code, sans maquette. Chantier par lots, une PR chacun : 1 jetons, 2 Budget, 3 Matériel et fiches, 4 Achats et Suivi, 5 Réglages.
+- Lot 1 (`style.css` seulement) : accent indigo `#2d4bd8` (clair) / `#9db1ff` (sombre) à la place du bleu AM.31 foncé, fond de page lavande en clair, encre et séparateurs recalés, formes plus rondes (`--shape-s` 12, `--shape-m` 24, `--shape-l` 28 px), quatre jetons de tuile (`--tone-vert`, `-orange`, `-violet`, `-jaune`) prêts pour les lots suivants.
+- En sombre, une carte n'est plus noire : `--paper` devient `#11121c` ; seul le fond de page reste `#000`. Un peu moins d'économie OLED, assumé. Les tests qui fixaient « carte noire » et l'ancien fond clair ont été remplacés par le nouveau contrat (page noire pure, carte teintée), pas supprimés.
+- Contrastes mesurés avant d'écrire : le plus bas est 4,72:1 (texte discret sur la tuile jaune en sombre) ; axe-core passe sur tous les onglets, clair et sombre.
+
