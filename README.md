@@ -11,11 +11,11 @@ HTML, CSS et JS sans framework · Python (relevé des prix) · GitHub Actions et
 - **Rien ne part en ligne sans relecture** : le relevé des prix et tes modifications passent par une Pull Request, jamais par un commit direct sur `main`.
 - **Tes achats et modifications restent dans ton navigateur** jusqu'à ce que tu les envoies.
 
-```
-revendeurs ──► relevé (Actions, 1er et 15) ──► PR « prix » ──┐
-                                                             ├─► fusion ──► data/prices.json ──► GitHub Pages ──► site
-navigateur ──► « Envoyer » ──► PR site-changes/… ────────────┘
- (achats, prix saisis)          (data/changes.json)
+```mermaid
+flowchart LR
+  R["revendeurs"] --> L["relevé (Actions, 1er et 15)"] --> PR["PR « prix »"] --> F["fusion"]
+  N["navigateur (achats, prix saisis)"] -->|« Envoyer »| C["PR site-changes/…<br/>data/changes.json"] --> F
+  F --> J["data/prices.json"] --> G["GitHub Pages"] --> S["site"]
 ```
 
 ## Fonctionnalités
@@ -88,38 +88,35 @@ Carte ouverte : trois chiffres clés tirés de la fiche, le moins cher en bloc �
 
 ## Structure
 
-```
-pc-full-white/
-├── data/
-│   ├── prices.json          # source de vérité
-│   └── changes.json         # changements envoyés depuis le site
-├── site/
-│   ├── index.html           # page unique, sprite d'icônes, politique de sécurité
-│   ├── style.css            # design system Full White (Material 3)
-│   ├── app.js               # génère tout depuis prices.json
-│   ├── sw.js                # service worker : page et prix gardés pour l'ouverture sans réseau
-│   ├── manifest.webmanifest # nom, couleurs et icônes de l'application installée
-│   ├── icons/               # icônes PNG (ventilo ARGB), refaites par scripts/icones_pwa.mjs
-│   └── fonts/               # polices auto-hébergées
-├── scraper/                 # relevé : update_prices.py, sources.json, retailers.json,
-│   └── tests/               #   extract / fetch / aggregate / recompute / shopping / discover / changes / specs
-├── scripts/
-│   ├── check_prices.py      # recalcule les totaux, refuse un JSON incohérent
-│   ├── apply_changes.py     # applique changes.json à prices.json
-│   ├── stamp_assets.py      # numéros de version des fichiers + empreinte de la politique de sécurité + liste de sw.js
-│   └── icones_pwa.mjs       # redessine les icônes de l'application (à lancer seulement si le dessin change)
-├── tests/                   # Playwright (15 fichiers) ; unit/ : logique pure, sans navigateur
-├── docs/                    # archive : anciens PDFs (Sauvegarde, LITE, Workflow)
-├── .github/workflows/
-│   ├── checks.yml           # données, tests du scraper, tests de logique, accessibilité
-│   ├── update-prices.yml    # relevé le 1er et le 15 + modes manuels
-│   └── site-changes.yml     # applique et rafraîchit les PR site-changes/…
-├── SPEC.md                  # spécification accessibilité / Material 3
-├── RESTE-A-FAIRE.md         # ce qui reste
-├── JOURNAL.md               # histoire et décisions
-├── CLAUDE.md                # règles de travail
-└── index.html               # redirection vers site/
-```
+- `data/`
+  - `prices.json` : source de vérité
+  - `changes.json` : changements envoyés depuis le site
+- `site/`
+  - `index.html` : page unique, sprite d'icônes, politique de sécurité
+  - `style.css` : design system Full White (Material 3)
+  - `app.js` : génère tout depuis prices.json
+  - `sw.js` : service worker : page et prix gardés pour l'ouverture sans réseau
+  - `manifest.webmanifest` : nom, couleurs et icônes de l'application installée
+  - `icons/` : icônes PNG (ventilo ARGB), refaites par scripts/icones_pwa.mjs
+  - `fonts/` : polices auto-hébergées
+- `scraper/` : relevé : update_prices.py, sources.json, retailers.json
+  - `tests/` : extract / fetch / aggregate / recompute / shopping / discover / changes / specs
+- `scripts/`
+  - `check_prices.py` : recalcule les totaux, refuse un JSON incohérent
+  - `apply_changes.py` : applique changes.json à prices.json
+  - `stamp_assets.py` : numéros de version des fichiers + empreinte de la politique de sécurité + liste de sw.js
+  - `icones_pwa.mjs` : redessine les icônes de l'application (à lancer seulement si le dessin change)
+- `tests/` : Playwright (15 fichiers) ; unit/ : logique pure, sans navigateur
+- `docs/` : archive : anciens PDFs (Sauvegarde, LITE, Workflow)
+- `.github/workflows/`
+  - `checks.yml` : données, tests du scraper, tests de logique, accessibilité
+  - `update-prices.yml` : relevé le 1er et le 15 + modes manuels
+  - `site-changes.yml` : applique et rafraîchit les PR site-changes/…
+- `SPEC.md` : spécification accessibilité / Material 3
+- `RESTE-A-FAIRE.md` : ce qui reste
+- `JOURNAL.md` : histoire et décisions
+- `CLAUDE.md` : règles de travail
+- `index.html` : redirection vers site/
 
 ## Développer
 
