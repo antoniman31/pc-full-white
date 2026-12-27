@@ -423,3 +423,7 @@ Le relevé du 16/12/2026 (PR #118) faisait passer la lampe de 57,12 € à 42,88
 
 - Antoni laisse le support de rangement MSI Pulse 17 sans fiche technique : la ligne de `RESTE-A-FAIRE.md` sur les fiches est cochée. Les points « à confirmer » qu'elle liste restent à lire au moment de l'achat ou sur les boîtes.
 
+
+### Plus de dessins en caractères dans les documents — 27/12/2026
+
+Demande d'Antoni (règle commune : jamais d'ASCII). Les schémas sont en Mermaid, que GitHub affiche en image, les arborescences en listes. Les anciennes entrées de ce journal restent telles quelles.
