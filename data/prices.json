@@ -2,8 +2,8 @@
   "meta": {
     "project": "PC Full White",
     "owner": "AntoniMan31",
-    "last_verified": "2026-12-16",
-    "next_verification": "2027-01-01",
+    "last_verified": "2027-01-01",
+    "next_verification": "2027-01-15",
     "currency": "EUR",
     "prime_limit": 5200,
     "pc_limit": 3775,
@@ -12,25 +12,25 @@
     "gpu_watch": "Veille mensuelle GPU : revérifier prix/dispo Eagle ICE (1 699,99 €), alt. ASUS TUF White standard et Zotac Solid Core OC White · plafond 1 479 €",
     "workflow_subtitle": "6 phases · Gaming · Dev Android · IA locale · Mai-Juin 2027",
     "last_run": {
-      "date": "2026-12-16",
+      "date": "2027-01-01",
       "tracked": 23,
-      "verified": 17,
-      "updated": 5,
+      "verified": 18,
+      "updated": 8,
       "searches": {
-        "used": 13,
+        "used": 17,
         "budget": 40
       }
     }
   },
   "budget_summary": {
     "already_bought": 421.18,
-    "remaining_to_buy": 5226.01,
-    "total_complete": 5647.19,
-    "margin_vs_prime": -26.01,
-    "pc_total": 4270.24,
-    "pc_margin": -495.24,
-    "mobilier_2026_total": 469.52,
-    "periph_2027_remaining": 4756.49
+    "remaining_to_buy": 5284.89,
+    "total_complete": 5706.07,
+    "margin_vs_prime": -84.89,
+    "pc_total": 4298.63,
+    "pc_margin": -523.63,
+    "mobilier_2026_total": 467.75,
+    "periph_2027_remaining": 4817.14
   },
   "pc_components": [
     {
@@ -39,20 +39,32 @@
       "icon": "🖥️",
       "name": "CPU",
       "model": "AMD Ryzen 7 9800X3D · 8c/16t · 4.7/5.2 GHz · AM5",
-      "price": 489.99,
+      "price": 499.99,
       "status": "to_buy",
       "offers": [
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wpr_puis_ref_est_in20025379.html",
-          "price": 489.99,
-          "seen": "2026-12-16"
+          "price": 499.99,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Grosbill",
+          "url": "https://www.grosbill.com/processeur/amd-ryzen-7-9800x3d-148505.aspx",
+          "price": 504.95,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Cybertek",
+          "url": "https://www.cybertek.fr/processeur/amd-ryzen-7-9800x3d-148505.aspx",
+          "price": 514.95,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00650664.html",
-          "price": 499.95,
-          "seen": "2026-12-16"
+          "price": 519.95,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -61,13 +73,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00650664.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -230,27 +242,21 @@
       "icon": "🧩",
       "name": "Carte mère",
       "model": "ASUS ROG STRIX B850-A GAMING WIFI7 NEO · ATX AM5 blanc · 5Gb LAN · BIOS 64Mo",
-      "price": 257.99,
+      "price": 302.9,
       "status": "to_buy",
       "note": "Vendeur tiers (Amazon, Azerty NL) : prix à reconfirmer",
       "offers": [
         {
-          "retailer": "Amazon.fr (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=ASUS%20ROG%20STRIX%20B850-A%20GAMING%20WIFI7%20NEO&prds=catalogid:2524760012608721142,productid:4319560497892923705,headlineOfferDocid:3636078539136490253,imageDocid:16249239152047269745,rds:PC_15904353775695249753%7CPROD_PC_15904353775695249753,gpcid:15904353775695249753,mid:576462916763566762,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 257.99,
-          "seen": "2026-12-16"
-        },
-        {
           "retailer": "PC&Co",
           "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
-          "price": 301.9,
-          "seen": "2026-12-16"
+          "price": 302.9,
+          "seen": "2027-01-01"
         },
         {
-          "retailer": "eBay DE (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=ASUS%20ROG%20STRIX%20B850-A%20GAMING%20WIFI7%20NEO&prds=productid:13424033889089115151,headlineOfferDocid:13424033889089115151,imageDocid:8308481356288651734,rds:PC_15904353775695249753%7CPROD_PC_15904353775695249753,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 436.99,
-          "seen": "2026-12-16"
+          "retailer": "Alternate.fr (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ASUS%20ROG%20STRIX%20B850-A%20GAMING%20WIFI7%20NEO&prds=catalogid:2524760012608721142,productid:4319560497892923705,headlineOfferDocid:774821242232996362,imageDocid:18394892895901749158,rds:PC_15904353775695249753%7CPROD_PC_15904353775695249753,gpcid:15904353775695249753,mid:576462916763566762,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 352,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Amazon.fr",
@@ -259,13 +265,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "PC&Co",
         "url": "https://pcandco.fr/carte-mere/16125-asus-rog-strix-b850-a-gaming-wifi7-neo-amd-b850-emplacement-am5-atx-4711636446518.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Caractéristiques",
@@ -645,21 +651,26 @@
       "icon": "💾",
       "name": "RAM",
       "model": "Corsair Vengeance RGB 32Go DDR5-6000 CL38 · CMH32GX5M2D6000Z38W",
-      "price": 720,
+      "price": 696,
       "status": "to_buy",
       "note": "1 seule source (Amazon.fr) : prix à confirmer",
       "offers": [
         {
+          "retailer": "DropReference (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=CMH32GX5M2D6000Z38W&prds=productid:3960331876209293392,headlineOfferDocid:3960331876209293392,imageDocid:11862067141071662653,rds:PC_12362079697327430581%7CPROD_PC_12362079697327430581,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 696,
+          "seen": "2027-01-01"
+        },
+        {
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Corsair-Vengeance-Ddr5-6000mt-cmh32gx5m2d6000z38w/dp/B0H9YNXFG6/",
-          "price": 722.05,
-          "seen": "2026-12-16"
+          "price": 732.69,
+          "seen": "2027-01-01"
         }
       ],
       "verif": {
-        "date": "2026-12-16",
-        "etat": "a_confirmer",
-        "raison": "1 source valide sur 2 requises"
+        "date": "2027-01-01",
+        "etat": "verifie"
       },
       "fiche": {
         "source": "fiche d'un revendeur (1fodiscount) : pas de page Corsair trouvée pour ce modèle",
@@ -747,13 +758,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ssd_puis_ref_est_in20014575.html",
           "price": 579.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00512964.html",
           "price": 599.95,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -762,13 +773,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00512964.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1048,13 +1059,25 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_wgfx_pcie_puis_ref_est_in20027237.html",
           "price": 1699.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Grosbill",
+          "url": "https://www.grosbill.com/carte-graphique/gigabyte-geforce-rtx-5070-ti-eagle-oc-ice-sff-16g-151252.aspx",
+          "price": 1699.99,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Cybertek",
+          "url": "https://www.cybertek.fr/carte-graphique/gigabyte-geforce-rtx-5070-ti-eagle-oc-ice-sff-16g-151252.aspx",
+          "price": 1739.9,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00666549.html",
           "price": 1739.95,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -1063,13 +1086,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00666549.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1272,7 +1295,7 @@
           "retailer": "Amazon.fr",
           "url": "https://www.amazon.fr/-/en/Antec-C8-White-Aluminum-Included/dp/B0D7ZGB5BB/",
           "price": 134.38,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Grosbill",
@@ -1291,13 +1314,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00661921.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1349,7 +1372,7 @@
               ],
               [
                 "Format de carte mère",
-                "E-ATX · Mini ITX · Micro ATX · ATX"
+                "ATX · Micro ATX · Mini ITX · E-ATX"
               ],
               [
                 "Alimentation Fournie",
@@ -1371,10 +1394,6 @@
               [
                 "Couleur de la facade",
                 "Aluminium"
-              ],
-              [
-                "Filtres à poussiere",
-                "1"
               ],
               [
                 "Ecran intégré",
@@ -1539,13 +1558,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_ali_puis_ref_est_in20028130.html",
           "price": 129.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00677515.html",
           "price": 134.95,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -1554,13 +1573,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00677515.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1714,25 +1733,25 @@
           "retailer": "Grosbill",
           "url": "https://www.grosbill.com/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
           "price": 99.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_reliq_puis_ref_est_in20028061.html",
           "price": 104.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Cybertek",
           "url": "https://www.cybertek.fr/watercooling/arctic-liquid-freezer-iii-pro-360-a-rgb-360mm-blanc-155164.aspx",
           "price": 104.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00686389.html",
           "price": 109.95,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -1741,13 +1760,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00686389.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -1881,17 +1900,29 @@
           "retailer": "1fodiscount (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:13994273963942838976,headlineOfferDocid:13994273963942838976,imageDocid:11621355129479910999,rds:PC_2516907047521473479%7CPROD_PC_2516907047521473479,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 31.78,
-          "seen": "2026-12-08"
+          "seen": "2027-01-01"
         },
         {
-          "retailer": "Topbiz (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:9714339091430296480,headlineOfferDocid:9714339091430296480,imageDocid:9778699005373411147,rds:PC_685308149863123241%7CPROD_PC_685308149863123241,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 39.49,
-          "seen": "2026-12-08"
+          "retailer": "GreaTecno (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:8919719075060507944,headlineOfferDocid:8919719075060507944,imageDocid:6452362744935773128,rds:PC_2516907047521473479%7CPROD_PC_2516907047521473479,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 37.01,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Allovente (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:9200693467647705206,headlineOfferDocid:9200693467647705206,imageDocid:11989359925241585845,rds:PC_2516907047521473479%7CPROD_PC_2516907047521473479,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 39.9,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Pixel 404 - Informatique & Gaming (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ARCTIC%20P12%20Pro%20Reverse%20A-RGB%20blanc%20120%20mm&prds=productid:4399448103009060367,headlineOfferDocid:4399448103009060367,imageDocid:15978112562844149764,rds:PC_2516907047521473479%7CPROD_PC_2516907047521473479,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 39.9,
+          "seen": "2027-01-01"
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "usage": "CHA_FAN 3 · ARGB n°3",
@@ -2003,13 +2034,13 @@
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20030417.html",
           "price": 44.97,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00716214.html",
           "price": 47.85,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -2018,13 +2049,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00716214.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -2130,13 +2161,13 @@
           "retailer": "LDLC",
           "url": "https://www.ldlc.com/en/product/PB00699283.html",
           "price": 15.95,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "TopAchat",
           "url": "https://www.topachat.com/pages/detail2_cat_est_micro_puis_rubrique_est_w_tu_ven_puis_ref_est_in20029261.html",
           "price": 15.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Materiel.net",
@@ -2145,13 +2176,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "LDLC",
         "url": "https://www.ldlc.com/fiche/PB00699283.html",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -2249,61 +2280,85 @@
       "icon": "🪟",
       "name": "OS",
       "model": "Windows 11 Pro OEM",
-      "price": 9.99,
+      "price": 7.47,
       "status": "to_buy",
       "note": "Garder la facture · prix à reconfirmer",
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "offers": [
         {
-          "retailer": "Destock Informatique (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:7210650900666929692,headlineOfferDocid:7210650900666929692,imageDocid:1845889960319296780,rds:PC_8784266793398814927%7CPROD_PC_8784266793398814927,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 9.99,
-          "seen": "2026-12-10"
+          "retailer": "Tu Codigo Digital (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:13139307294776165355,headlineOfferDocid:13139307294776165355,imageDocid:13270851598161432095,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 7.47,
+          "seen": "2027-01-01"
         },
         {
-          "retailer": "Eu Informatique (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:14489989375183600803,headlineOfferDocid:14489989375183600803,imageDocid:7396720834471728651,rds:PC_11023735655028891464%7CPROD_PC_11023735655028891464,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 9.99,
-          "seen": "2026-12-10"
-        },
-        {
-          "retailer": "Premiumcdkeys.com (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:9950015432678726174,productid:6875011110733303701,headlineOfferDocid:14658094996024767657,imageDocid:17918725095985327473,rds:PC_15838717919977853440%7CPROD_PC_15838717919977853440,gpcid:15838717919977853440,mid:576462897674115102,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 10.99,
-          "seen": "2026-12-10"
+          "retailer": "Livecards (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:10875651620628237218,productid:4408084334819366189,headlineOfferDocid:3731271913108606962,imageDocid:8054832347742901579,rds:PC_1503925784254907504%7CPROD_PC_1503925784254907504,gpcid:1503925784254907504,mid:576462914495627343,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 7.95,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "myOEM.de (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7609242860081056802,productid:8795279070938092803,headlineOfferDocid:13533891290853710137,imageDocid:4255021948387764887,rds:PC_10708000364463169744%7CPROD_PC_10708000364463169744,gpcid:10708000364463169744,mid:576462563295235792,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 11.99,
-          "seen": "2026-12-10"
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:5735814691585471542,headlineOfferDocid:5735814691585471542,imageDocid:4255021948387764887,rds:PC_3781839875896386284%7CPROD_PC_3781839875896386284,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 8.95,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Techbox (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:6910746878374137391,productid:2397841229727708610,headlineOfferDocid:3613556291398244908,imageDocid:7833605822640510042,rds:PC_7308988296942043194%7CPROD_PC_7308988296942043194,gpcid:7308988296942043194,mid:576462892662636137,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.39,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Eu Informatique (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:14489989375183600803,headlineOfferDocid:14489989375183600803,imageDocid:7396720834471728651,rds:PC_8784266793398814927%7CPROD_PC_8784266793398814927,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.99,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "DigitalKeys24 (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:17934131356061173866,headlineOfferDocid:17934131356061173866,imageDocid:2581388773649456633,rds:PC_18093240918346390622%7CPROD_PC_18093240918346390622,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.99,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Destock Informatique (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:7210650900666929692,headlineOfferDocid:7210650900666929692,imageDocid:1845889960319296780,rds:PC_8784266793398814927%7CPROD_PC_8784266793398814927,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 9.99,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "CD-Keys.online (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:16425789415699845157,headlineOfferDocid:16425789415699845157,imageDocid:1426368022262069303,rds:PC_5735753226730279581%7CPROD_PC_5735753226730279581,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 11,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "OfficeLicense24 (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:18220029181848915848,headlineOfferDocid:18220029181848915848,imageDocid:2581388773649456633,rds:PC_1503925784254907504%7CPROD_PC_1503925784254907504,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 14.24,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "eKeys.it (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:1890947212360956412,headlineOfferDocid:1890947212360956412,imageDocid:15793266614599252098,rds:PC_13709616785873932%7CPROD_PC_13709616785873932,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 14.99,
-          "seen": "2026-12-10"
+          "seen": "2027-01-01"
         },
         {
-          "retailer": "Darty (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7790386968744523379,productid:16066589586725637439,headlineOfferDocid:16543930245935351524,imageDocid:18143906554897879061,rds:PC_12279900301459397288%7CPROD_PC_12279900301459397288,gpcid:12279900301459397288,mid:576462892664446879,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 15.81,
-          "seen": "2026-12-10"
-        },
-        {
-          "retailer": "Keytive (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=catalogid:7609242860081056802,productid:8795279070938092803,headlineOfferDocid:3461146086477725149,imageDocid:4255021948387764887,rds:PC_10708000364463169744%7CPROD_PC_10708000364463169744,gpcid:10708000364463169744,mid:576462563295235792,pvt:hg&hl=fr&gl=fr&udm=28",
+          "retailer": "nordkeyfr (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:13730604598225675129,headlineOfferDocid:13730604598225675129,imageDocid:13325970827993470694,rds:PC_10708000364463169744%7CPROD_PC_10708000364463169744,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 17,
-          "seen": "2026-12-10"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Kaufland.fr - Digital-Sell (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:10872852048265395260,headlineOfferDocid:10872852048265395260,imageDocid:12167160300560623935,rds:CID_7633448380439075631%7CPROD_CID_7633448380439075631,pvt:hg&hl=fr&gl=fr&udm=28",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Windows%2011%20Pro%20licence%20OEM%2064%20bits&prds=productid:10872852048265395260,headlineOfferDocid:10872852048265395260,imageDocid:12167160300560623935,rds:PC_768323502843412888%7CPROD_PC_768323502843412888,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 17.58,
-          "seen": "2026-12-10"
+          "seen": "2027-01-01"
         }
       ],
       "fiche": {
@@ -2349,7 +2404,7 @@
       "status": "to_buy",
       "note": "prix à reconfirmer",
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "sans_source"
       },
       "fiche": {
@@ -2387,16 +2442,16 @@
       "status": "to_buy",
       "note": "Prix lu sur la fiche Amazon le 10/12/2026 (22,14 €, Prime, en stock). Amazon n'est pas lisible par le relevé : relire le prix avant l'achat.",
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "a_confirmer",
-        "raison": "variation de +54%, à confirmer à la main"
+        "raison": "prix saisi à la main : à confirmer"
       },
       "offers": [
         {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=otuiaim%20support%20rangement%20sous%20bureau%20acier%203%20pi%C3%A8ces&prds=productid:5944435588285305958,headlineOfferDocid:5944435588285305958,imageDocid:16465298625250380248,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 33.99,
-          "seen": "2026-12-16"
+          "url": "https://www.google.fr/search?ibp=oshop&q=otuiaim%20support%20rangement%20sous%20bureau%20acier%203%20pi%C3%A8ces&prds=productid:17414800037893442786,headlineOfferDocid:17414800037893442786,imageDocid:17290074697604022317,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 17.99,
+          "seen": "2027-01-01"
         }
       ],
       "usage": "Fixé sous le plateau",
@@ -2510,7 +2565,7 @@
       "id": "gpro27qi",
       "name": "Xiaomi G Pro 27Qi 2026",
       "role": "Principal · centre",
-      "price": 296.53,
+      "price": 314,
       "status": "to_buy",
       "specs": {
         "Dalle": "27\" QHD 2560×1440 · Fast IPS + Mini LED 1152 zones",
@@ -2520,16 +2575,16 @@
       },
       "offers": [
         {
-          "retailer": "Powerplanet (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20G%20Pro%2027Qi%202026&prds=catalogid:9930917133366970786,productid:14843640226305860084,headlineOfferDocid:12322088439735452762,imageDocid:3396624718580294947,rds:PC_1153801673861733834%7CPROD_PC_1153801673861733834,gpcid:1153801673861733834,mid:576462916262336806,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 296.53,
-          "seen": "2026-12-08"
+          "retailer": "Cdiscount (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20G%20Pro%2027Qi%202026&prds=catalogid:9930917133366970786,productid:14843640226305860084,headlineOfferDocid:8116702702757262466,imageDocid:16818526806146781489,rds:PC_1153801673861733834%7CPROD_PC_1153801673861733834,gpcid:1153801673861733834,mid:576462916262336806,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 314,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Pixmania",
           "url": "https://www.pixmania.com/fr/fr/moniteur-de-jeu-mini-led-xiaomi-g-pro-27qi-2026-ela6394eu-655676.html",
-          "price": 374,
-          "seen": "2026-12-16"
+          "price": 353.37,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Cdiscount",
@@ -2538,13 +2593,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Xiaomi",
         "url": "https://www.mi.com/global/product/xiaomi-mini-led-gaming-monitor-g-pro-27qi/specs/",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Display specifications",
@@ -2672,7 +2727,7 @@
       "id": "a24i",
       "name": "Xiaomi A24i 2026",
       "role": "Secondaire · vertical gauche",
-      "price": 74.99,
+      "price": 90,
       "status": "to_buy",
       "specs": {
         "Dalle": "23,8\" FHD 1920×1080 · IPS · 144 Hz · 6 ms",
@@ -2681,22 +2736,16 @@
       },
       "offers": [
         {
-          "retailer": "achatmoinscher (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=catalogid:15048340717242213188,productid:1779005280760328984,headlineOfferDocid:11400114598502606027,imageDocid:9500780310981453926,rds:PC_12421892333285511351%7CPROD_PC_12421892333285511351,gpcid:12421892333285511351,mid:576462581222386765,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 74.99,
-          "seen": "2026-12-08"
-        },
-        {
-          "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=catalogid:8406049283864842336,productid:6155366962318035998,headlineOfferDocid:9032918388900954631,imageDocid:15508282471888651502,rds:PC_602078047441632412%7CPROD_PC_602078047441632412,gpcid:602078047441632412,mid:576462898588727795,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 78.02,
-          "seen": "2026-12-08"
-        },
-        {
           "retailer": "DropReference (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=productid:5902404945649373046,headlineOfferDocid:5902404945649373046,imageDocid:4650658471639445045,rds:PC_12421892333285511351%7CPROD_PC_12421892333285511351,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 116,
-          "seen": "2026-12-08"
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=productid:5902404945649373046,headlineOfferDocid:5902404945649373046,imageDocid:18220172409751939953,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 90,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Cdiscount (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Monitor%20A24i%2023,8&prds=catalogid:8406049283864842336,productid:6155366962318035998,headlineOfferDocid:10231191679687722102,imageDocid:2638123085505598182,rds:PC_602078047441632412%7CPROD_PC_602078047441632412,gpcid:602078047441632412,mid:576462898588727795,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 94,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Darty",
@@ -2715,13 +2764,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Xiaomi",
         "url": "https://www.mi.com/global/product/xiaomi-monitor-a24i-2026/specs/",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Specifications",
@@ -2833,15 +2882,15 @@
       "offers": [
         {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=ONKRON%20G160%20support%20double%20%C3%A9cran%20blanc&prds=catalogid:2512599716563894523,productid:18297745193040022432,headlineOfferDocid:5823959293005633992,imageDocid:10287259044799819698,rds:PC_171650150891139054%7CPROD_PC_171650150891139054,gpcid:12035968057088474291,mid:576462915929282801,pvt:hg&hl=fr&gl=fr&udm=28",
+          "url": "https://www.google.fr/search?ibp=oshop&q=ONKRON%20G160%20support%20double%20%C3%A9cran%20blanc&prds=catalogid:2512599716563894523,productid:18297745193040022432,headlineOfferDocid:5823959293005633992,imageDocid:10287259044799819698,rds:PC_12035968057088474291%7CPROD_PC_12035968057088474291,gpcid:12035968057088474291,mid:576462915929282801,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 58.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "ONKRON",
           "url": "https://onkron.fr/products/g160-blanc-support-de-bureau-pour-2-ecrans-pc-de-13-a-32-et-10-kg-max-chacun",
           "price": 60.99,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Darty",
@@ -2855,7 +2904,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
@@ -2991,21 +3040,21 @@
       "id": "enceintes",
       "icon": "🔊",
       "name": "Enceintes Logitech Z207 blanche",
-      "price": 55.74,
+      "price": 55.52,
       "status": "to_buy",
       "note": "2.0 · 5 W RMS (10 W crête) · alimentation secteur (cordon 1,75 m) · Bluetooth + jack 3,5 mm fourni · 90×124×241 mm · rectangulaires",
       "offers": [
         {
           "retailer": "Rue du Commerce",
           "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
-          "price": 55.74,
-          "seen": "2026-12-16"
+          "price": 55.52,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Pixmania",
           "url": "https://www.pixmania.com/fr/fr/enceintes-z207-blanc-140677.html",
-          "price": 69.94,
-          "seen": "2026-12-16"
+          "price": 63.91,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Cdiscount",
@@ -3024,13 +3073,13 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
         "source": "Rue du Commerce",
         "url": "https://www.rueducommerce.fr/produit/logitech-z207-34421995",
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "groupes": [
           {
             "titre": "Informations générales",
@@ -3429,11 +3478,11 @@
           "retailer": "IKEA",
           "url": "https://www.ikea.com/fr/fr/p/-10571532/",
           "price": 219,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "verifie"
       },
       "fiche": {
@@ -3557,8 +3606,9 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
-        "etat": "verifie"
+        "date": "2027-01-01",
+        "etat": "sans_reponse",
+        "raison": "aucune source exploitable"
       },
       "fiche": {
         "source": "IKEA France (fiche produit)",
@@ -3703,15 +3753,27 @@
       "icon": "💡",
       "name": "Lampe",
       "model": "Xiaomi Mi LED Desk Lamp 1S blanc · Ra 90 · HomeKit",
-      "price": 56.76,
+      "price": 54.99,
       "status": "to_buy",
       "note": "prix à reconfirmer",
       "offers": [
         {
+          "retailer": "Cdiscount (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:10809808048481876933,imageDocid:1041631267617773651,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,gpcid:1729153417917890984,mid:576462912436108612,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 54.99,
+          "seen": "2027-01-01"
+        },
+        {
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
-          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:4067941824628577543,imageDocid:11137104577691948988,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,gpcid:1729153417917890984,mid:576462912436108612,pvt:hg&hl=fr&gl=fr&udm=28",
-          "price": 56.76,
-          "seen": "2026-12-16"
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=catalogid:14205281756871226421,productid:13107357778192391028,headlineOfferDocid:4067941824628577543,imageDocid:1041631267617773651,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,gpcid:1729153417917890984,mid:576462912436108612,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 59,
+          "seen": "2027-01-01"
+        },
+        {
+          "retailer": "Red Gsm (via Google Shopping)",
+          "url": "https://www.google.fr/search?ibp=oshop&q=Xiaomi%20Mi%20LED%20Desk%20Lamp%201S&prds=productid:11357934719991181304,headlineOfferDocid:11357934719991181304,imageDocid:250366761420501172,rds:PC_1729153417917890984%7CPROD_PC_1729153417917890984,pvt:hg&hl=fr&gl=fr&udm=28",
+          "price": 59.9,
+          "seen": "2027-01-01"
         },
         {
           "retailer": "Cdiscount",
@@ -3730,9 +3792,8 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
-        "etat": "a_confirmer",
-        "raison": "1 source valide sur 2 requises"
+        "date": "2027-01-01",
+        "etat": "verifie"
       },
       "fiche": {
         "source": "Xiaomi (pages produit mi.com, versions globale et espagnole ; fermées aux robots, lues par recherche)",
@@ -3838,7 +3899,7 @@
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "sans_reponse",
         "raison": "aucune source exploitable"
       },
@@ -3888,11 +3949,11 @@
           "retailer": "Amazon.fr - Seller (via Google Shopping)",
           "url": "https://www.google.fr/search?ibp=oshop&q=50%20clips%20c%C3%A2ble%20adh%C3%A9sif%203M%20organisateur&prds=productid:114417531864378830,headlineOfferDocid:114417531864378830,imageDocid:3151219232061491351,pvt:hg&hl=fr&gl=fr&udm=28",
           "price": 8.79,
-          "seen": "2026-12-16"
+          "seen": "2027-01-01"
         }
       ],
       "verif": {
-        "date": "2026-12-16",
+        "date": "2027-01-01",
         "etat": "a_confirmer",
         "raison": "1 source valide sur 2 requises"
       },
@@ -4610,24 +4671,30 @@
       "label": "16/12",
       "pc_total": 4270,
       "budget_total": 5647
+    },
+    {
+      "date": "2027-01-01",
+      "label": "01/01",
+      "pc_total": 4299,
+      "budget_total": 5706
     }
   ],
   "price_history_components": [
     {
       "component": "CPU 9800X3D",
       "ref": 367,
-      "current": 489.99,
-      "evolution": 122.99,
+      "current": 499.99,
+      "evolution": 132.99,
       "trend": "up",
       "series": [
         367,
-        544.99,
         404.99,
         404.99,
         404.99,
         434.99,
         434.99,
-        489.99
+        489.99,
+        499.99
       ],
       "refs": [
         "cpu"
@@ -4636,18 +4703,18 @@
     {
       "component": "CM B850-A WIFI7 NEO",
       "ref": 270,
-      "current": 257.99,
-      "evolution": -12.01,
-      "trend": "down",
+      "current": 302.9,
+      "evolution": 32.9,
+      "trend": "up",
       "series": [
         270,
         252.9,
-        252.9,
         256.9,
         256.9,
         257.99,
         257.99,
-        257.99
+        257.99,
+        302.9
       ],
       "refs": [
         "cm"
@@ -4656,8 +4723,8 @@
     {
       "component": "RAM Vengeance C30W",
       "ref": 549,
-      "current": 720,
-      "evolution": 171,
+      "current": 696,
+      "evolution": 147,
       "trend": "up",
       "series": [
         549,
@@ -4665,9 +4732,9 @@
         669.84,
         669.84,
         669.84,
-        669.84,
         720,
-        720
+        720,
+        696
       ],
       "refs": [
         "ram"
@@ -4683,8 +4750,8 @@
         570,
         529.99,
         529.99,
-        529.99,
         539.39,
+        579.99,
         579.99,
         579.99,
         579.99
@@ -4701,7 +4768,7 @@
       "trend": "up",
       "series": [
         1079,
-        1469.99,
+        1699.99,
         1699.99,
         1699.99,
         1699.99,
@@ -4726,7 +4793,7 @@
         126.92,
         126.92,
         126.92,
-        126.92,
+        134.38,
         134.38
       ],
       "refs": [
@@ -4743,8 +4810,8 @@
         99,
         129.99,
         129.99,
-        129.99,
         119.99,
+        129.99,
         129.99,
         129.99,
         129.99
@@ -4763,10 +4830,10 @@
         99.75,
         99.99,
         99.99,
-        99.99,
         97.64,
         104.99,
         104.99,
+        99.99,
         99.99
       ],
       "refs": [
@@ -4781,10 +4848,10 @@
       "trend": "up",
       "series": [
         76,
-        92.7,
         92.52,
         92.52,
         88.29,
+        92.7,
         92.7,
         92.7,
         92.7
@@ -4861,23 +4928,23 @@
   ],
   "price_history_dates": [
     "Réf.",
-    "01/11",
     "13/11",
     "15/11",
     "28/11",
     "08/12",
     "10/12",
-    "16/12"
+    "16/12",
+    "01/01"
   ],
   "price_history_total_series": [
     3249,
-    3978,
     4068,
     4072,
     4065,
     4158,
     4213,
-    4270
+    4270,
+    4299
   ],
   "purchase_recap": [
     {
@@ -4899,7 +4966,7 @@
     {
       "label": "Lampe Xiaomi Mi LED Desk Lamp 1S blanc",
       "when": "Phase 0 · 2026",
-      "price": 56.76,
+      "price": 54.99,
       "refs": [
         "lampe"
       ]
@@ -4915,7 +4982,7 @@
     {
       "label": "PC complet (tous composants + OS + outils + support MSI)",
       "when": "Phase 1 · 2027",
-      "price": 4270.24,
+      "price": 4298.63,
       "refs": [
         "pc_total"
       ]
@@ -4923,7 +4990,7 @@
     {
       "label": "Xiaomi G Pro 27Qi 2026",
       "when": "Phase 1 · 2027",
-      "price": 296.53,
+      "price": 314,
       "refs": [
         "gpro27qi"
       ]
@@ -4931,7 +4998,7 @@
     {
       "label": "Xiaomi A24i 2026",
       "when": "Phase 2 · 2027",
-      "price": 74.99,
+      "price": 90,
       "refs": [
         "a24i"
       ]
@@ -4947,7 +5014,7 @@
     {
       "label": "Enceintes Logitech Z207 blanc",
       "when": "Phase 3 · 2027",
-      "price": 55.74,
+      "price": 55.52,
       "refs": [
         "enceintes"
       ]
